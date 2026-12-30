@@ -1,0 +1,17 @@
+%PHARLAP%\BC3\LIB\C0PHDLL %PHARLAP%\BC3\LIB\FPDMY  +
+dawn          +
+dawnutl       +
+dawnrout      +
+dawncomm      +
+dawnzap       +
+dawncomb      +
+dawntime      +
+dawnmons      +
+dawnmap       +
+dawnhapp      +
+dawnitms      +
+dawnmine
+..\cptdawn
+..\cptdawn /m
+%PHARLAP%\BC3\LIB\PHAPI N:\BORLANDC\LIB\MATHH GALIMP MSGIMP GSBLIMP /Twd /s /n
+..\cptdawn
