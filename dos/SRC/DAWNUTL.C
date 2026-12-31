@@ -75,7 +75,6 @@ players, and a message to the others that tells how the player came in,
 unless the system user is invisible or invtmr is above 1.
 This is the twin of enter_room (11:18B9), which lets the holder of the
 sysop key see in the dark; here the player's class 6 does.
-Original address: 2:0000.
 */
 void enter_room_dark_by_class(int room,           /*   the room entered           */
                               struct advent* plr, /*   the player's record */
@@ -207,7 +206,6 @@ after "M: ", one, two, or a comma separated list.  A monster's kind
 (sic) The mark is taken from the room's monster at the same place in the
 room's list, not from the visible one, so with an unseen monster in the
 room a mark can belong to the wrong name.
-Original address: 2:041C.
 */
 void list_visible_monsters(int roomno) /*   the room */
 {
@@ -328,7 +326,6 @@ The pack screen: "Pack Screen / You are carrying" and the list of what the
 player carries.  A dead player carries nothing (the flag ghost is 1);
 the classes 3 and 4 add their spellbook to the list.  The list ends the
 line and the text is sent.  Called with the current player's record.
-Original address: 2:0943.
 */
 STATIC void show_pack_screen(void) {
   setmbk(vmb);
@@ -354,7 +351,6 @@ zero the gold of the current player (gold) follows as "and N gold
 pieces".  The line is ended.
 (sic) The gold printed is that of the current player, not of the player
 passed in.
-Original address: 2:09ED.
 */
 STATIC void list_pack_items(
     struct advent* plr, /*   the player whose things are listed */
@@ -391,7 +387,6 @@ Like the routine above, for a class that has a spellbook: the things are
 listed, each followed by a comma, and the line ends with " your spellbook
 and N gold pieces" when the second parameter is not zero, else with " and"
 (when the player carries something) and " your spellbook.".
-Original address: 2:0AFE.
 */
 STATIC void list_pack_with_spellbook(
     struct advent* plr, /*   the player whose things are listed */
@@ -435,7 +430,6 @@ sentence that goes on, each text without the leading blank and with a
 trailing one.  When the second parameter is not zero the gold of that
 other player follows as "and N gold pieces"; the line ends with a full
 stop.
-Original address: 2:0C28.
 */
 STATIC void list_other_pack_items(
     struct advent* plr, /*   the player whose things are listed */
@@ -472,7 +466,6 @@ What a player keeps in his locker: "In your locker you see " and the
 list.  A dead player (ghost is 1) sees nothing there; with no items in
 the locker (the count at nlocker is 0) the text says so.  The text is sent.
 Called with the current player's record.
-Original address: 2:0D39.
 */
 STATIC void show_locker(void) {
   setmbk(vmb);
@@ -491,7 +484,6 @@ STATIC void show_locker(void) {
 Names the items in a player's locker: the count is at nlocker and the list
 of items at +0x11E.  One item is named alone, two with "and" between, more
 than two each followed by a comma.  The line ends with a full stop.
-Original address: 2:0DBC.
 */
 STATIC void list_locker_items(struct advent* plr) /*   the player */
 {
@@ -522,7 +514,6 @@ Looks for a player in the same room as the current one whose name (+0x5A)
 is the word typed.  Goes through the records of all the channels, using
 oadvtr and othusn as the cursor.  Returns 1 when one is found (the
 cursor then stays on him), else 0.
-Original address: 2:0E91.
 */
 int find_player_in_room(char* stg) /*   the name typed                     */
 {
@@ -540,7 +531,6 @@ int find_player_in_room(char* stg) /*   the name typed                     */
 Is a player of that character name (+0x1E) anywhere in the game?  The
 record is left in oadvtr, the second player pointer.  Returns 1 if
 found.  Players with no room (-1) are not counted.
-Original address: 2:0F3D.
 */
 int find_player_by_name(char* stg) /*   the name typed                     */
 {
@@ -556,7 +546,6 @@ int find_player_by_name(char* stg) /*   the name typed                     */
 Does the player in oadvtr carry that item?  Looks through his first
 list of carried items (count nploots, items from gploots), with lootno as
 the counter.  Nothing calls it.
-Original address: 2:0FDB.
 */
 STATIC int target_carries_item(struct loot* itum) /*   the item */
 {
@@ -571,7 +560,6 @@ STATIC int target_carries_item(struct loot* itum) /*   the item */
 /*
 Finds an item in a player's pack (the first list, nploots) by name.
 Returns the item, or NULL.
-Original address: 2:104D.
 */
 STATIC struct loot* find_item_in_pack(struct advent* plr, /*   the player */
                                       char* stg)          /*   the name typed          */
@@ -586,7 +574,6 @@ STATIC struct loot* find_item_in_pack(struct advent* plr, /*   the player */
 
 /*
 Finds an item in the pack of the current player by name.
-Original address: 2:10D3.
 */
 struct loot* find_item_in_my_pack(char* stg) /*   the name typed */
 {
@@ -596,7 +583,6 @@ struct loot* find_item_in_my_pack(char* stg) /*   the name typed */
 /*
 Finds an item in a player's second list (count nlocker, items from +0x11E,
 the locker) by name.  Returns the item, or NULL.
-Original address: 2:10FB.
 */
 STATIC struct loot* find_item_in_locker(struct advent* plr, /*   the player */
                                         char* stg) /*   the name typed */
@@ -612,7 +598,6 @@ STATIC struct loot* find_item_in_locker(struct advent* plr, /*   the player */
 /*
 Finds an item in the second list of the current player by name.
 Nothing calls it.
-Original address: 2:1181.
 */
 struct loot* find_item_in_my_locker(char* stg) /*   the name typed */
 {
@@ -621,7 +606,6 @@ struct loot* find_item_in_my_locker(char* stg) /*   the name typed */
 
 /*
 Finds an item lying in a room by name.  Returns the item, or NULL.
-Original address: 2:11A9.
 */
 STATIC struct loot* find_item_in_room(struct advrroom* room, /*   the room */
                                       char* stg) /*   the name typed */
@@ -636,7 +620,6 @@ STATIC struct loot* find_item_in_room(struct advrroom* room, /*   the room */
 
 /*
 Finds a monster standing in a room by name.  Returns the monster, or NULL.
-Original address: 2:122A.
 */
 STATIC struct creep* find_monster_in_room(
     struct advrroom* room, /*   the room                           */
@@ -652,7 +635,6 @@ STATIC struct creep* find_monster_in_room(
 
 /*
 A second copy of the monster finder above, the same code word for word.
-Original address: 2:12AE.
 */
 STATIC struct creep* find_monster_in_room_2(
     struct advrroom* room, /*   the room                           */
@@ -668,7 +650,6 @@ STATIC struct creep* find_monster_in_room_2(
 
 /*
 Finds an item lying in the current room by name.  Nothing calls it.
-Original address: 2:1332.
 */
 struct loot* find_item_here(char* stg) /*   the name typed */
 {
@@ -677,7 +658,6 @@ struct loot* find_item_here(char* stg) /*   the name typed */
 
 /*
 Finds a monster in the current room by name.
-Original address: 2:135A.
 */
 struct creep* find_monster_here(char* stg) /*   the name typed */
 {
@@ -687,7 +667,6 @@ struct creep* find_monster_here(char* stg) /*   the name typed */
 /*
 Finds a monster in the current room by name, through the second copy of
 the finder.  Nothing calls it.
-Original address: 2:1382.
 */
 struct creep* find_monster_here_2(char* stg) /*   the name typed */
 {
@@ -697,7 +676,6 @@ struct creep* find_monster_here_2(char* stg) /*   the name typed */
 /*
 Takes an item out of a player's pack (the first list): the last item
 moves into the gap, with its value (lootval).
-Original address: 2:13AA.
 */
 STATIC void remove_pack_item(
     struct advent* plr, /*   the player                         */
@@ -712,7 +690,6 @@ STATIC void remove_pack_item(
 /*
 Takes an item out of the first list of the current player.  The item
 routines call it to use up the item they were given (lootno).
-Original address: 2:141C.
 */
 void remove_my_pack_item(int lootino) /*   the number of the item in the pack */
 {
@@ -722,7 +699,6 @@ void remove_my_pack_item(int lootino) /*   the number of the item in the pack */
 /*
 Takes an item out of a player's second list (nlocker): the last item
 moves into the gap, with its value (lockval).
-Original address: 2:1441.
 */
 STATIC void remove_locker_item(
     struct advent* plr, /*   the player                         */
@@ -737,7 +713,6 @@ STATIC void remove_locker_item(
 /*
 Takes an item out of the second list of the current player.  Nothing
 calls it.
-Original address: 2:14B3.
 */
 void remove_my_locker_item(
     int lootino) /*   the number of the item in the list */
@@ -747,7 +722,6 @@ void remove_my_locker_item(
 
 /*
 Takes an item out of a room: the last item moves into the gap.
-Original address: 2:14D8.
 */
 STATIC void remove_room_item(
     struct advrroom* room, /*   the room                           */
@@ -761,7 +735,6 @@ STATIC void remove_room_item(
 
 /*
 Takes a monster out of a room: the last monster moves into the gap.
-Original address: 2:1522.
 */
 STATIC void remove_room_monster(
     struct advrroom* room, /*   the room                           */
@@ -775,7 +748,6 @@ STATIC void remove_room_monster(
 
 /*
 Takes an item out of the current room.
-Original address: 2:156C.
 */
 void remove_current_room_item(
     int lootino) /*   the number of the item in the room */
@@ -785,7 +757,6 @@ void remove_current_room_item(
 
 /*
 Takes a monster out of the current room.
-Original address: 2:1591.
 */
 void remove_current_room_monster(
     int crpino) /*   the number of the monster in it    */
@@ -796,7 +767,6 @@ void remove_current_room_monster(
 /*
 Puts an item into a player's pack (the first list) with the value kept
 for it.
-Original address: 2:15B6.
 */
 STATIC void put_pack_item(struct advent* plr, /*   the player */
                           struct loot* itum,  /*   the item  */
@@ -808,7 +778,6 @@ STATIC void put_pack_item(struct advent* plr, /*   the player */
 
 /*
 Puts an item into the pack of the current player.
-Original address: 2:15FE.
 */
 void put_my_pack_item(struct loot* itum, /*   the item */
                       int value) /*   the value kept for the item        */
@@ -818,7 +787,6 @@ void put_my_pack_item(struct loot* itum, /*   the item */
 
 /*
 Puts an item into a player's second list with the value kept for it.
-Original address: 2:1629.
 */
 STATIC void put_locker_item(struct advent* plr, /*   the player */
                             struct loot* itum,  /*   the item  */
@@ -831,7 +799,6 @@ STATIC void put_locker_item(struct advent* plr, /*   the player */
 /*
 Puts an item into the second list of the current player.  Nothing calls
 it.
-Original address: 2:1671.
 */
 void put_my_locker_item(struct loot* itum, /*   the item */
                         int value) /*   the value kept for the item        */
@@ -841,7 +808,6 @@ void put_my_locker_item(struct loot* itum, /*   the item */
 
 /*
 Puts an item into a room.
-Original address: 2:169C.
 */
 void put_room_item(struct advrroom* room, /*   the room */
                    struct loot* itum) /*   the item                           */
@@ -851,7 +817,6 @@ void put_room_item(struct advrroom* room, /*   the room */
 
 /*
 Puts a monster into a room.
-Original address: 2:16C9.
 */
 void put_room_monster(struct advrroom* room, /*   the room */
                       struct creep* crp)     /*   the monster     */
@@ -861,7 +826,6 @@ void put_room_monster(struct advrroom* room, /*   the room */
 
 /*
 Puts an item into the current room.
-Original address: 2:16F6.
 */
 void put_current_room_item(struct loot* itum) /*   the item */
 {
@@ -870,7 +834,6 @@ void put_current_room_item(struct loot* itum) /*   the item */
 
 /*
 Puts a monster into the current room.  Nothing calls it.
-Original address: 2:171E.
 */
 STATIC void put_current_room_monster(struct creep* crp) /*   the monster */
 {
@@ -880,14 +843,12 @@ STATIC void put_current_room_monster(struct creep* crp) /*   the monster */
 /*
 The default room routine, named by 618 of the 651 rooms of the room
 table: does nothing and answers 1.
-Original address: 2:1746.
 */
 int default_room_routine(void) { return (1); }
 
 /*
 Sends what is in the output buffer to every other player in the current
 player's room, then clears it.
-Original address: 2:1751.
 */
 void send_to_my_room_others(void) {
   int i, room;
@@ -907,7 +868,6 @@ void send_to_my_room_others(void) {
 /*
 Tells the others in the room "<name> is <text>" (the name at +0x5A), the
 text taking the player's sex word (4:0000).
-Original address: 2:17C2.
 */
 void tell_room_is_his_her(char* stg) /*   the text, with a %s for the sex    */
 {
@@ -918,7 +878,6 @@ void tell_room_is_his_her(char* stg) /*   the text, with a %s for the sex    */
 
 /*
 The same with the other sex word (4:0028).  Nothing calls it.
-Original address: 2:1819.
 */
 STATIC void tell_room_is_him_her(
     char* stg) /*   the text, with a %s for the sex    */
@@ -931,7 +890,6 @@ STATIC void tell_room_is_him_her(
 /*
 Sends what is in the output buffer to every player in a room, then
 clears it.
-Original address: 2:1870.
 */
 void send_to_room(int room) /*   the room                           */
 {
@@ -948,7 +906,6 @@ void send_to_room(int room) /*   the room                           */
 
 /*
 Shows a message to the current player.  Nothing calls it.
-Original address: 2:18C2.
 */
 STATIC void tell_player_message(int sendit) /*   the message number */
 {
@@ -960,7 +917,6 @@ STATIC void tell_player_message(int sendit) /*   the message number */
 Sends the output buffer to the players in the rooms next to the current
 one, north, south, east and west, when they are not the player's own
 room.
-Original address: 2:18E7.
 */
 void send_to_next_rooms(void) {
   if (advlptr->north != -1 && advlptr->north != advptr->advrroom) {
@@ -995,7 +951,6 @@ its own place:
    the items 30, 31, 84 and 88 are refused in the demo version (the flag
    is_registered is 0), the four demo-flag tests of this routine.
 Anything else gets the text NOWERT.
-Original address: 2:19FD.
 */
 void wear_command(void) {
   drop_article_words();
@@ -1341,7 +1296,6 @@ ghost, 2:311C) and the others in the room are told so.  Otherwise he is saved
 and the others are told; with a constitution under 14 he also loses his
 pack, his gold and what he wore.  A saved player reappears in room 18,
 confused, and is told so.
-Original address: 2:2596.
 */
 void revive_or_ghost_player(struct advent* plr) /*   the player who is dead */
 {
@@ -1581,7 +1535,6 @@ void revive_or_ghost_player(struct advent* plr) /*   the player who is dead */
 /*
 2:311C  The current player is dead: he is told, he becomes a ghost (the word
 at ghost is 1) and the words at stone and blind are cleared.
-Original address: 2:311C.
 */
 void make_player_ghost(void) {
   setmbk(vmb);
@@ -1595,7 +1548,6 @@ void make_player_ghost(void) {
 /*
 2:318A  The second player is dead: the same as 2:311C for the target of a
 blow or spell (oadvtr).  Nothing calls it.
-Original address: 2:318A.
 */
 STATIC void make_target_ghost(void) {
   setmbk(vmb);
@@ -1617,7 +1569,6 @@ take the charisma).  An ability under 3 leaves him dead (a ghost, 2:318A).
 Otherwise he is saved; with a constitution under 14 he also loses his pack,
 his gold and what he wore.  A saved player reappears in room 18, confused.
 Nothing calls it.
-Original address: 2:31F8.
 */
 void revive_or_ghost_target(void) {
   int a = throw_dice(1, 6); /* which ability is lost                */
@@ -1874,7 +1825,6 @@ void revive_or_ghost_target(void) {
 /*
 2:3F2D  The skill experience of the current player is halved, for each
 skill whose rank is above 1; then 2:668A runs.
-Original address: 2:3F2D.
 */
 STATIC void halve_player_skill_totals(void) {
   /* the fighting, thief, wizard, martial arts, archery, priest totals */
@@ -1903,7 +1853,6 @@ STATIC void halve_player_skill_totals(void) {
 2:40CC  A player at damned equal to 5 is told that he is damned (message
 802): his alignment (align) is set to 5 and the damned flag is cleared.
 Nothing calls it.
-Original address: 2:40CC.
 */
 STATIC void tell_player_damned(void) {
   setmbk(vmb);
@@ -1925,7 +1874,6 @@ above 0) only hears that he is blind, and one in the dark (the same test as
 description text takes the marker characters M, P and $ (a blank for each that
 does not apply); then come the monsters and the other players in the room, and
 the player grows older by one.
-Original address: 2:4138.
 */
 int show_room_again(int room, /*   the room to show                   */
                     struct advent* plr) /*   the player's record */
@@ -2019,7 +1967,6 @@ chosen by the player's mood.  While the player's mood1 is 1 the text of
 room 501 is shown instead of the room's own (and the blank markers become
 stars); while mood2 is 1 the text of room 502 is shown (with tildes).
 Nothing calls it.
-Original address: 2:4419.
 */
 int show_room_by_mood(int room, /*   the room to show                   */
                       struct advent* plr) /*   the player's record */
@@ -2172,7 +2119,6 @@ int show_room_by_mood(int room, /*   the room to show                   */
 1000, 2000 and so on, each twice the one before, up to 4096000; more than
 that is rank 14.  The six twins of the other skills follow in the file
 and differ only in the two fields.  Nothing calls it.
-Original address: 2:48D8.
 */
 STATIC void set_fight_rank(void) {
   /* under 500: rank 0 */
@@ -2242,7 +2188,6 @@ STATIC void set_fight_rank(void) {
 (thief_exp, a signed long), by the same bands as 2:48D8: the ranks 0 to 13
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
-Original address: 2:4D16.
 */
 STATIC void set_thief_rank(void) {
   /* under 500: rank 0 */
@@ -2312,7 +2257,6 @@ STATIC void set_thief_rank(void) {
 total (martial_exp, a signed long), by the same bands as 2:48D8: the ranks 0 to
 13 are the bands from 0, 500, 1000, 2000 and so on, each twice the one before,
 up to 4096000; more than that is rank 14. Nothing calls it.
-Original address: 2:5154.
 */
 STATIC void set_martial_rank(void) {
   /* under 500: rank 0 */
@@ -2382,7 +2326,6 @@ STATIC void set_martial_rank(void) {
 (archery_exp, a signed long), by the same bands as 2:48D8: the ranks 0 to 13
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
-Original address: 2:5592.
 */
 STATIC void set_archery_rank(void) {
   /* under 500: rank 0 */
@@ -2452,7 +2395,6 @@ STATIC void set_archery_rank(void) {
 (wizard_exp, a signed long), by the same bands as 2:48D8: the ranks 0 to 13
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
-Original address: 2:59D0.
 */
 STATIC void set_wizard_rank(void) {
   /* under 500: rank 0 */
@@ -2522,7 +2464,6 @@ STATIC void set_wizard_rank(void) {
 (psionic_exp, a signed long), by the same bands as 2:48D8: the ranks 0 to 13
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
-Original address: 2:5E0E.
 */
 STATIC void set_psionic_rank(void) {
   /* under 500: rank 0 */
@@ -2592,7 +2533,6 @@ STATIC void set_psionic_rank(void) {
 (priest_exp, a signed long), by the same bands as 2:48D8: the ranks 0 to 13
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
-Original address: 2:624C.
 */
 STATIC void set_priest_rank(void) {
   /* under 500: rank 0 */
@@ -2661,7 +2601,6 @@ STATIC void set_priest_rank(void) {
 2:668A  Recompute the six skill ranks from the skill totals, one after the
 other, with the helpers above.  Called when the damage to a player's
 skills has been applied (2:31F8).
-Original address: 2:668A.
 */
 STATIC void set_all_skill_ranks(void) {
   /* the ranks, in the order the original works them out */
@@ -2686,7 +2625,6 @@ reports "weapon", "prayer", "magic", "thief", "mental", "missile" and
 halls (room 15 and room 579; the report starts with the name of the
 hall's master).  Any other word, or a hall report asked for elsewhere, gets the
 "what?" message.
-Original address: 2:66AE.
 */
 void check_command(void) {
   drop_filler_words();
@@ -2860,7 +2798,6 @@ a dead, blind, stunned or statue player; the word is a typed "down" or "up"
 game can).  In a room that has a way, the player arrives in the room at its
 other end (the others there see him come) and the others in the room he
 left are told by send_to_room; in any other room there is nothing to climb.
-Original address: 2:6D98.
 */
 void climb_command(void) {
   setmbk(vmb);
@@ -3078,7 +3015,6 @@ void climb_command(void) {
 a statue, dead or already resting (resting above 0) gets the reason; any
 other player rests once, through 2:77A9, and the resting counter resting
 goes up by 1.  A typed word gets "I don't understand."
-Original address: 2:76F2.
 */
 void rest_command(void) {
   setmbk(vmb);
@@ -3115,7 +3051,6 @@ maximum, hitmax; going over it also adds 1 to the counter stamina, capped
 at stammax) and, while the counter poison is above 0, loses that counter
 (after it is lowered by 1) from his hit points.  He is told he is rested
 and shown his hit points (message 594 with a counter, 595 without).
-Original address: 2:77A9.
 */
 STATIC void rest_one_turn(void) {
   setmbk(vmb);
@@ -3153,7 +3088,6 @@ so. Typed on its own, in one of eleven rooms, the command opens the way to the
 next room (the player enters it by enter_room_dark_by_class, the others in the
 room he left are told) and his skill total (thief_exp) grows by the skill rank
 (thief_rank) and by 5 more. In any other room there is nothing to pick.
-Original address: 2:790F.
 */
 void picklock_command(void) {
   setmbk(vmb);
@@ -3305,7 +3239,6 @@ item, above 75 an item and gold.  The size of the find follows the room
 number (bands 50-69, 70-151, 152-213, 214-599 and the rest).  A d above 900
 makes the item number 90.  Gold goes into gold, and the gold also adds a
 hundredth of itself to the word weight.
-Original address: 2:7E6B.
 */
 STATIC void pick_chest_lock(char* word) {
   int a, b, c, d;
@@ -3507,7 +3440,6 @@ room the answer is "Smash what?".
 (above 50) sets off a trap by the roll d (stone, a burning wound, blind or
 deadly), and then the roll a gives nothing, gold, an item, or an item and
 gold, by the room (rooms 50 to 599 give more gold and better items).
-Original address: 2:8573.
 */
 void smash_command(void) {
   int a, b, c, d, e, f, g;
@@ -3875,7 +3807,6 @@ total (fight_exp, a signed long) means.  The total runs through 56 bands,
 from none (the message NOWEPSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (FIGSK01 to FIGSK56).  Called by "check" with the word "weapon".
-Original address: 2:9406.
 */
 STATIC void show_weapon_skill(void) {
   setmbk(vmb);
@@ -4115,7 +4046,6 @@ total (wizard_exp, a signed long) means.  The total runs through 56 bands,
 from none (the message NOMAGSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (MAGSK01 to MAGSK56).  Called by "check" with the word "magic".
-Original address: 2:A2CE.
 */
 STATIC void show_magic_skill(void) {
   setmbk(vmb);
@@ -4355,7 +4285,6 @@ total (priest_exp, a signed long) means.  The total runs through 56 bands,
 from none (the message NOPRASK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (PRISK01 to PRISK56).  Called by "check" with the word "prayer".
-Original address: 2:B196.
 */
 STATIC void show_prayer_skill(void) {
   setmbk(vmb);
@@ -4595,7 +4524,6 @@ total (martial_exp, a signed long) means.  The total runs through 56 bands,
 from none (the message NOHANSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (HANSK01 to HANSK56).  Called by "check" with the word "hand".
-Original address: 2:C05E.
 */
 STATIC void show_hand_skill(void) {
   setmbk(vmb);
@@ -4835,7 +4763,6 @@ total (thief_exp, a signed long) means.  The total runs through 56 bands,
 from none (the message NOTHESK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (THESK01 to THESK56).  Called by "check" with the word "thief".
-Original address: 2:CF26.
 */
 STATIC void show_thief_skill(void) {
   setmbk(vmb);
@@ -5075,7 +5002,6 @@ total (psionic_exp, a signed long) means.  The total runs through 56 bands,
 from none (the message NOMENSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (MENSK01 to MENSK56).  Called by "check" with the word "mental".
-Original address: 2:DDEE.
 */
 STATIC void show_mental_skill(void) {
   setmbk(vmb);
@@ -5315,7 +5241,6 @@ total (archery_exp, a signed long) means.  The total runs through 56 bands,
 from none (the message NOMISSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (MISSK01 to MISSK56).  Called by "check" with the word "missile".
-Original address: 2:ECB6.
 */
 STATIC void show_missile_skill(void) {
   setmbk(vmb);

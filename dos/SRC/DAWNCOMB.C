@@ -52,7 +52,6 @@ his capacity loses 2 of the fatigue (stamina, not below 0).  A hiding
 player (invtmr at 1 or more) comes out of hiding first and the name the
 others see (+0x5A) becomes the real name (+0x1E) again.  The quick-action
 counter (qikkie) is raised after the blow.
-Original address: 6:0000.
 */
 void fight_command(void) /* the fight command                    */
 {
@@ -221,7 +220,6 @@ allows.  A dead monster leaves the items its table row names (+0x1C and
 stone (stone) or god (god) one; the blow takes hit points (hitpts) and
 a kill earns the dead player's level plus 50 experience (exp).  With a
 monster and a player of that name there it asks for a more specific name.
-Original address: 6:061D.
 */
 STATIC void
 strike_with_hand_weapon(            /* strike the named monster or player   */
@@ -659,7 +657,6 @@ absorbed, or misses.  A dead monster leaves the items its table row names
 (exp).  With a monster and a player of that name there it asks for a
 more specific name.  Unlike the hand-weapon blow there are no repeated
 blows for a warrior.
-Original address: 6:1985.
 */
 STATIC void
 shoot_monster_or_player(            /* shoot the named monster or player    */
@@ -1012,7 +1009,6 @@ a dead (ghost), stone (stone) or god (god) one; the blow takes hit
 points (hitpts) and a kill earns the dead player's level plus 50
 experience (exp).  With a monster and a player of that name there it asks
 for a more specific name.
-Original address: 6:2925.
 */
 STATIC void
 strike_with_bare_hands(            /* strike the named monster or player   */
@@ -1434,7 +1430,6 @@ hit points that is gone: at most a quarter, at most half, at most three
 quarters, still alive but worse, and a last message for a monster at 0 hit
 points or less.  A monster that is not hurt at all gets a message of its
 own.  The text goes out to the player at once.
-Original address: 6:3B25.
 */
 STATIC void report_swing_wound(void) {
   int a, b;
@@ -1468,7 +1463,6 @@ STATIC void report_swing_wound(void) {
 names say): the shot messages in place
 of the swing messages, and SHHND for a monster
 that is not hurt.
-Original address: 6:3BDC.
 */
 STATIC void report_shot_wound(void) {
   int a, b;
@@ -1507,7 +1501,6 @@ a weapon the word missile picks the archery total (archery_exp, 20 per archery
 rank archery_rank) when it is above 0, else the fighting total (fight_exp, 20
 per fighting rank fight_rank). A player still at rank 0 of the skill gets 20
 more.
-Original address: 6:3C93.
 */
 STATIC void add_hit_skill_points(void) {
   if (advptr->weapon == 0) {
@@ -1542,7 +1535,6 @@ STATIC void add_hit_skill_points(void) {
 total (the psionic total for an esper with bare hands, else the martial arts
 total with bare hands; with a weapon the archery total when missile is above 0,
 else the fighting total).
-Original address: 6:3E1E.
 */
 STATIC void add_miss_skill_points(void) {
   if (advptr->weapon == 0) {
@@ -1566,7 +1558,6 @@ points (exp).  A monster with a flag of 0x30 in +0x32 is worth its own
 figure (+0x0E).  Any other is worth a random number between two bounds that
 rise with its level (+0x0C): 1 to 100 for level 1, then 20 to 150 ... up to
 1000 to 10000 for a monster above level 20.
-Original address: 6:3EBA.
 */
 void award_monster_experience(void) {
   /* a monster flagged 0x30 is worth its own figure */
@@ -1653,7 +1644,6 @@ The monster may get new values on the way: a word +0x1A above 1 becomes b
 below 50, else d (+0x28 d + 5).  Room 296 and any room that already holds 4
 monsters are refused, and the whole choice is made again (the routine calls
 itself).
-Original address: 6:4106.
 */
 void put_monster_back_in_game(void) {
   int a, b, c, d, room;

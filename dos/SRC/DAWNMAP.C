@@ -40,7 +40,6 @@ static FILE* lcptr;    /* 0000  the room file, open while read */
 9:0000  Reads the next line of the room file into the line buffer: at most 80
 characters, from the open file.  It returns what fgets returns, a null pointer
 at the end of the file, and the caller does not look at it.
-Original address: 9:0000.
 */
 STATIC char* read_room_file_line(void) /* read one line of the room file */
 {
@@ -60,7 +59,6 @@ number of items and of monsters, the six item numbers (indexes into the item
 table, loots) and the six monster numbers (indexes into the monster
 table, creeps), and the six exits (north, south, east, west, up and
 down; the line is in the order N S E W U D).  A blank line follows each room.
-Original address: 9:002F.
 */
 void read_room_file(char* rmfil) /* read the room file into the rooms    */
 {
@@ -138,7 +136,6 @@ room 171) is turned away; otherwise the gold is taken, 10 (or 50) is taken
 off the word weight, the flag toll is set to 1 (or 2: the toll paid
 for that road), and the toll taker thanks him.  In any other room, or with
 any other word, the "?" answer is given.
-Original address: 9:0466.
 */
 void pay_toll_command(void) /* pay a toll                           */
 {
@@ -206,7 +203,6 @@ times the rank is added to the skill total at thief_exp and qikkie is set to
 others see) becomes "?", the hiding flag invtmr is set to 11 and the same 5
 times the rank is added to the skill total. With a word after the command the
 "?" answer is given.
-Original address: 9:063A.
 */
 void hide_command(void) /* hide in the shadows                  */
 {
@@ -260,7 +256,6 @@ void hide_command(void) /* hide in the shadows                  */
 gets the "one moment please" text; otherwise he is told he is visible
 again, invtmr is cleared and the name at +0x5A is made the name at +0x1E
 again.
-Original address: 9:081A.
 */
 void unhide_command(void) /* come out of hiding                   */
 {
@@ -287,7 +282,6 @@ torch to 20, a lantern the one at lantern to 120, unless either counter is
 already above 1 (the player is already lit); a counter of -1 means the light
 is burnt out, and the burnt-out text is shown.  Any other thing gets the
 "what?" text.
-Original address: 9:08D3.
 */
 void light_command(void) /* light a torch or a lantern           */
 {
@@ -362,7 +356,6 @@ and room 600 leads to 601) the player is shown there as if he had walked in
 found a door and slipped through, and the others in the room left are told he
 vanished through a wall. A throw too high, or a room without a door, gives the
 "nothing special" text.
-Original address: 9:0A8A.
 */
 void search_for_secret_door(void) /* slip through a secret passage        */
 {
@@ -619,7 +612,6 @@ returns 1 when the first word is not his name (the command goes on), else 0.
    repeats the first hint; at any other step the player is already on a
    quest; any other item is not wanted;
  - anything else: "I don't understand you".
-Original address: 9:0F57.
 */
 int quest_giver_nugget_sash_wire(void) /* room 127: nugget, sash and wire */
 {
@@ -777,7 +769,6 @@ the "teach me" part: at step 0 of queststep he sets the player on the path to
 the next giver and queststep becomes 1; at step 1 he says he has already done
 so; at any other step the player is already on a quest. It returns 1 when the
 first word is not his name, else 0.
-Original address: 9:1438.
 */
 int quest_giver_sets_path(void) /* room 19: sets the path onward        */
 {
@@ -836,7 +827,6 @@ the player to carry on to her twin.  At step 0 the answer is to speak to
 another first, at any other step the player is already on a quest; any
 other item is not wanted.  "take" alone asks "Take what?".  It returns 1
 when the first word is not her name, else 0.
-Original address: 9:1606.
 */
 int quest_giver_wool_cloth(void) /* room 148: wool for a cloth           */
 {
@@ -941,7 +931,6 @@ at 1 is answered "bring me a needle" (SABR2), at 0 "speak to another first". At
 step 0 of queststep she also sends the player to another giver, at any other
 step the player is already on a quest; any other item is not wanted. It returns
 1 when the first word is not her name, else 0.
-Original address: 9:192C.
 */
 int quest_giver_cloth_needle(void) /* room 156: cloth and needle           */
 {
@@ -1082,7 +1071,6 @@ It returns 1 when the first word is not his name (the command goes on), else
    he says to speak to another first; at any other step the player is already
    on a quest;
  - anything else: "I don't understand you".
-Original address: 9:1CEF.
 */
 int quest_giver_armor_smith(void) /* room 335: the armour smith          */
 {
@@ -1313,7 +1301,6 @@ sends the player to the armour smith.  The same shape as the second giver
 smith and queststep becomes 2; at step 2 he says he has told all he
 knows; at any other step the player is already on a quest.  It returns 1
 when the first word is not his name, else 0.
-Original address: 9:2373.
 */
 int quest_giver_points_to_smith(void) /* room 461: sends to the smith      */
 {
@@ -1370,7 +1357,6 @@ symbol (item 107) is removed from the pack and its value comes off the word
 at weight; at 0 he says the soul is pure already; at any other value the
 player is beyond redemption.  It returns 1 when the first word is not his
 name, else 0.
-Original address: 9:2541.
 */
 int priest_forgives_the_damned(void) /* room 17: the priest forgives        */
 {
@@ -1448,7 +1434,6 @@ name (the command goes on), else 0.
    says he must teach first; at any other step the player is already on a
    quest;
  - anything else: "I don't understand you".
-Original address: 9:2745.
 */
 int quest_giver_weapon_smith(void) /* room 525: the weapon smith          */
 {
@@ -1668,7 +1653,6 @@ name (the command goes on), else 0.
    says he must teach first; at any other step the player is already on a
    quest;
  - anything else: "I don't understand you".
-Original address: 9:2D8A.
 */
 int quest_giver_staff_maker(void) /* room 296: the staff maker          */
 {
@@ -1877,7 +1861,6 @@ word is not her name it returns 1 as well (the command goes on), else 0:
    in the room and the room has no monster any more; without one she asks
    for it again;
  - anything else: "I don't understand you".
-Original address: 9:33CF.
 */
 int quest_giver_wants_talisman(void) /* room 460: wants a talisman         */
 {
@@ -1940,7 +1923,6 @@ returns 1 when the first word is not his name (the command goes on), else 0.
    spool of wire (the errand of the giver at 9:0F57); at any other
    step the player is already on a quest;
  - anything else: "you can't get that".
-Original address: 9:35FF.
 */
 int quest_giver_points_to_brother(void) /* sends to his brother         */
 {

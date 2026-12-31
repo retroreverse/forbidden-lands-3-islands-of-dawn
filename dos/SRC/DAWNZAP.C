@@ -315,7 +315,6 @@ OUTOFIT); blind (blind over 1, URBLND); a caster of class 3 or 7 with
 wisdom (wis) under 11 (NOWIS); a caster of class 4 with intelligence
 (iq) under 11 (NOIQ).  When it can be cast, the routine at 5:6FBF runs
 first.
-Original address: 5:0000.
 */
 STATIC int check_can_cast_spell(void) {
   /* the texts of this module */
@@ -382,7 +381,6 @@ experience (exp).  With no target the caster heals himself, unless
 poisoned (UMBCUR): a priest gets the dice roll (1 to 5) plus the rank, any
 other class the second roll (1 to 6) times the rank.  Hit points are
 hitpts.
-Original address: 5:0153.
 */
 STATIC void spell_cure_light_wounds(void) {
   int a;    /* the first dice roll, 1 to 5          */
@@ -475,7 +473,6 @@ monster) is under 3 a caster whose own alignment is under 3 moves one step
 killed is taken out of the room and the caster is given its experience.
 Either kill puts item 92 on the floor of the room when it holds fewer than
 15 items.
-Original address: 5:04A7.
 */
 STATIC void spell_cause_light_wounds(void) {
   int a;    /* the dice roll, 1 to 5                */
@@ -574,7 +571,6 @@ only the order in a player kill differs: the message UDEDH is shown first,
 then the caster takes the experience for the dead player's level (level)
 and the player's gold (gold) is lost.  Either kill puts item 92 on the
 floor of the room when it holds fewer than 15 items.
-Original address: 5:092B.
 */
 STATIC void spell_spiritual_hammer(void) {
   int a;    /* the dice roll, 1 to 7                */
@@ -673,7 +669,6 @@ earns 5 plus the rank in experience (exp); any other monster laughs
 (LAFFATT).  Both arms may step the alignment (CHGALI) as the attack spells
 do, and a monster killed puts item 92 on the floor of the room when it
 holds fewer than 15 items.
-Original address: 5:0DAF.
 */
 STATIC void spell_light(void) {
   int a;    /* the dice roll, 1 to 11               */
@@ -748,7 +743,6 @@ STATIC void spell_light(void) {
 and no spell running (armtmr is 0) it lowers the caster's armour class
 (AC) by 2, sets the spell timer (armtmr) to 11 and earns the caster 10
 plus the priest rank (priest_rank) in experience.  Otherwise the spell fails.
-Original address: 5:1168.
 */
 STATIC void spell_protect(void) {
   /* the texts of this module */
@@ -775,7 +769,6 @@ not be turned to stone (stone) or dead (ghost).  On a monster of a lower
 level than the caster's it adds 2 to the monster's word at +0x30; a monster
 of the caster's level or higher laughs (LAFFATT).  Both arms may step the
 alignment (CHGALI).
-Original address: 5:122B.
 */
 STATIC void spell_stun(void) {
   int room; /* the room the caster is in            */
@@ -849,7 +842,6 @@ caster earns 10 plus the rank in experience (exp).  There is no class
 test.  It fails for a target who is poisoned (poison equal to 1, NOHLDE),
 turned to stone (stone) or dead (ghost), and for a poisoned caster
 (UMBCUR).  Hit points are hitpts.
-Original address: 5:1514.
 */
 STATIC void spell_cure(void) {
   int a;    /* the dice roll, 3 to 16               */
@@ -928,7 +920,6 @@ The checks, the alignment step (CHGALI) and the kill are those of 5:092B;
 a monster killed gives the caster its experience before the message.
 Either kill puts item 92 on the floor of the room when it holds fewer
 than 15 items.
-Original address: 5:17AA.
 */
 STATIC void spell_slash(void) {
   int a;    /* the dice roll, 3 to 16               */
@@ -1024,7 +1015,6 @@ clears the poison counter (poison); ISCUR tells the caster, CASTCUR the
 target, and the caster earns 15 plus the priest rank (priest_rank) in
 experience (exp).  With no target ("cast NAME") the caster cures
 himself (UISCUR) for the same experience.  Anything else fails (SPFAILS).
-Original address: 5:1C2E.
 */
 STATIC void spell_cure_poison(void) {
   int room; /* the room the caster is in            */
@@ -1080,7 +1070,6 @@ the stone is cleared; ISFLES tells the caster and CSTSTO the target, and
 the caster earns 20 plus the priest rank (priest_rank) in experience (exp).
 A target who is not stoned only gets the message UWAST.  With no player
 target the spell fails (SPFAILS).
-Original address: 5:1DE0.
 */
 STATIC void spell_stone_to_flesh(void) {
   int room; /* the room the caster is in            */
@@ -1124,7 +1113,6 @@ and CSTHE the target, and the caster earns 20 plus the priest rank
 (priest_rank) in experience (exp).  With no target ("cast NAME") the caster
 heals himself (YEROK) for the same experience.  Anything else fails
 (SPFAILS).
-Original address: 5:1F3E.
 */
 STATIC void spell_megaheal(void) {
   int room; /* the room the caster is in            */
@@ -1186,7 +1174,6 @@ gold (gold).  Against a monster the same figure is taken from its hit
 points and the caster earns the level plus 25.  Both arms may step the
 alignment (CHGALI) as the other attack spells do, and either kill puts
 item 92 on the floor of the room when it holds fewer than 15 items.
-Original address: 5:210D.
 */
 STATIC void spell_harm(void) {
   int a;    /* the dice roll, 5 to 81               */
@@ -1279,7 +1266,6 @@ experience (exp) and the target's age counter goes down by a.  The
 counter never goes under 10000: it is then set to 11000 and the age index
 (age) to 3.  With no target ("cast NAME") the caster restores himself
 (RENEWD2) in the same way.  Anything else fails (SPFAILS).
-Original address: 5:256D.
 */
 STATIC void spell_restoration(void) {
   int a;    /* the age dice, 1 to 1000              */
@@ -1369,7 +1355,6 @@ target comes back to life: no longer dead (ghost) or stone, food 10
 ability scores below 3 raised to 3; RASUP tells the caster, RASUP1 the
 target, the caster earns 30 plus his level (level) in experience and ages
 500.
-Original address: 5:2868.
 */
 STATIC void spell_raise_dead(void) {
   int a;    /* the dice roll, 1 to 100              */
@@ -1469,7 +1454,6 @@ gold (gold), and is revived or made a ghost; a monster killed is removed
 from the room.
 Either kill puts item 92 on the floor of the room when it holds fewer
 than 15 items.
-Original address: 5:2C76.
 */
 STATIC void spell_missile(void) {
   int a;    /* the dice roll, 1 to 5                */
@@ -1554,7 +1538,6 @@ STATIC void spell_missile(void) {
 target.  EYETIN tells the caster; he earns 5 plus his level (level) in
 experience (exp) and the word infratmr grows by 5 times the wizard rank
 (wizard_rank).  With a target the spell fails (SPFAILS).
-Original address: 5:310C.
 */
 STATIC void spell_infravision(void) {
   int room; /* the room the caster is in            */
@@ -1585,7 +1568,6 @@ works when no spell timer (armtmr) is running and either the intelligence
 YERSAFE tells the caster, he earns 10 plus the wizard rank (wizard_rank) in
 experience (exp), the armour class (AC) improves by 2 and the spell
 timer is set to 11.  Otherwise the spell fails (SPFAILS).
-Original address: 5:31DD.
 */
 STATIC void spell_shield(void) {
   int a = throw_dice(1, 100); /* the dice roll, 1 to 100              */
@@ -1634,7 +1616,6 @@ there see "zipped in from" a direction) and the room he left is told that
 he slipped through the door; in room 646 "The door resists the spell!"
 and in any other room "Why cast that?".  Any other target fails and ages
 the caster 100.
-Original address: 5:32F1.
 */
 STATIC void spell_knock(void) {
   int a;    /* the dice roll, 1 to 100; then gold   */
@@ -1921,7 +1902,6 @@ a ghost.  A monster gives the caster 15 plus the rank in experience (exp);
 a monster killed is removed from the room, after the experience it is worth.
 Either kill puts item 92 on the floor of the room when it holds fewer than
 15 items.
-Original address: 5:3FC9.
 */
 STATIC void spell_fireball(void) {
   int a;    /* the dice roll, 1 to 21               */
@@ -2008,7 +1988,6 @@ comes up.  Then FLLIT tells the caster, he earns 20 plus the wizard rank
 (wizard_rank) in experience (exp), the word feather becomes 1 (the spell is
 active) and the word feathtmr becomes five times the rank.  When feather is 1
 already FFON tells him the spell is active; any other cast fails (SPFAILS).
-Original address: 5:443A.
 */
 STATIC void spell_featherfall(void) {
   int a; /* the dice roll, 1 to 100              */
@@ -2046,7 +2025,6 @@ STATIC void spell_featherfall(void) {
 5:45B8  The spell Snowball, an attack spell: "cast snowball TARGET".  The
 twin of 5:3FC9 with a dice roll of 1 to 41 and the message CASTICE for the
 target.
-Original address: 5:45B8.
 */
 STATIC void spell_snowball(void) {
   int a;    /* the dice roll, 1 to 41               */
@@ -2135,7 +2113,6 @@ or more on 1 to 10 comes up (PANRAN, or PANRAN1 on the lucky roll): the
 others in the room are told, the caster earns a roll of 1 to 50 in
 experience (exp), the monster is healed to its full hit points and is
 removed from the room.  The cast is not checked for its result.
-Original address: 5:4A29.
 */
 STATIC void spell_fear(void) {
   int a;    /* the dice roll, 1 to 10               */
@@ -2210,7 +2187,6 @@ loses all gold (gold), and is revived or made a ghost.  A monster is told
 YUHIT, loses the same hit points and, when killed, gives its experience
 and is removed from the room.  Either kill puts item 92 on the floor of the
 room when it holds fewer than 15 items.
-Original address: 5:4C5D.
 */
 STATIC void spell_lightning(void) {
   int a;    /* the dice roll, 1 to 61               */
@@ -2302,7 +2278,6 @@ spell word alone (margc 2) the caster needs an intelligence (iq) of 15
 or a roll of 25 or more on 1 to 100, and teleports himself to the room b
 (and earns 30 plus the wizard rank, wizard_rank).  Anything else fails
 (SPFAILS).
-Original address: 5:50E6.
 */
 STATIC void spell_teleport(void) {
   int a;    /* the dice roll, 1 to 100              */
@@ -2377,7 +2352,6 @@ hit points, rewarded, removed from the room and put back in the game, and
 the room is shown again when it holds no more monsters.  Item 92 is put on
 the floor when the room holds fewer than 15 items.  The loop stops at the
 first monster killed.  Any other cast fails (SPFAILS).
-Original address: 5:5338.
 */
 STATIC void spell_ice_storm(void) {
   int a;    /* the dice roll, 1 to 11               */
@@ -2432,7 +2406,6 @@ STATIC void spell_ice_storm(void) {
 /*
 5:5563  The spell Earthquake: the same as Ice Storm (5:5338) with the roll
 2 to 32 (2 dice of 16) and the messages EARRUM and EARHIT.
-Original address: 5:5563.
 */
 STATIC void spell_earthquake(void) {
   int a;    /* the dice roll, 2 to 32               */
@@ -2489,7 +2462,6 @@ STATIC void spell_earthquake(void) {
 130 (5 dice of 26), the messages FIRARE and BURNHIT, 30 experience plus the
 rank, only with exactly two words (margc 2), and the two word-dropping
 calls that start the other spells.
-Original address: 5:578E.
 */
 STATIC void spell_firestorm(void) {
   int a;    /* the dice roll, 5 to 130              */
@@ -2546,7 +2518,6 @@ STATIC void spell_firestorm(void) {
 /*
 5:59C3  The spell Meteor: Firestorm (5:578E) with the messages METARE and
 METHIT and 35 experience plus the rank.
-Original address: 5:59C3.
 */
 STATIC void spell_meteor(void) {
   int a;    /* the dice roll, 5 to 130              */
@@ -2607,7 +2578,6 @@ player's name (+0x1E), then SPELLBK2.  A player of class 3 and one of
 class 4 get a text for their class: PLYRSP0 plus the skill rank (priest_rank)
 for class 3, and PLYRSP0 plus 14 plus the skill rank (wizard_rank) for class
 4.  The closing text is SPELLBK3.
-Original address: 5:5BF8.
 */
 void show_spell_book_text(void) {
   int msg;  /* the first message of the book        */
@@ -2649,7 +2619,6 @@ cpoison 9 / 50; flesh 10 / 50; harm 15 / 50 (sic: it casts megaheal);
 megaheal 15 / 50; restore 20 / 100; raisedead 30 / 200; missile the rank /
 5; infra 2 / 5; shield 3 / 10; knock 4 / 20; fireball 5 / 20; fear 8 / 50;
 lightning 9 / 100.  Any other word goes on to cast_wizard_high_spell.
-Original address: 5:5CBC.
 */
 void cast_spell_command(void) {
   setmbk(vmb);
@@ -3173,7 +3142,6 @@ below (NOENSKI otherwise) and the spell points (spts) must pay the cost
 by word: ffall 6 / 6 / 100; earthquake 12 / 15 / 200; teleport 10 / 10 /
 200; icestorm 11 / 15 / 200; snowball 7 / 7 / 200; firestorm 13 / 20 /
 500; meteor 14 / 30 / 500.  Any other word gets ATTPFLS.
-Original address: 5:6B12.
 */
 STATIC void cast_wizard_high_spell(void) {
   /* the word "ffall" */
@@ -3370,7 +3338,6 @@ STATIC void cast_wizard_high_spell(void) {
 skill rank times 50 is added to a long total of the record. A player of class 3
 or 7 uses the skill rank (priest_rank) and the total at priest_exp; any other
 class uses the rank (wizard_rank) and the total at wizard_exp.
-Original address: 5:6FBF.
 */
 STATIC void add_rank_total(void) {
   if (advptr->class == 3 || advptr->class == 7) {

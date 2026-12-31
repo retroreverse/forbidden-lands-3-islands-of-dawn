@@ -86,37 +86,31 @@ int peddler_386_next = 0;                            /* 005E */
 /*
 Starts the clock timer: runs the day clock routine (7:00A8) every 10
 seconds.  The module's startup code calls it.
-Original address: 7:0000.
 */
 void start_player_timer(void) { rtkick(30, run_down_player_timers); }
 
 /*
 Starts the monster timer 7:1549, every 10 seconds.
-Original address: 7:0018.
 */
 void start_monster_timer(void) { rtkick(10, count_down_monster_timers); }
 
 /*
 Starts the quick-action timer 7:02CB, every 20 seconds.
-Original address: 7:0030.
 */
 void start_room_refresh_timer(void) { rtkick(20, refresh_players_rooms); }
 
 /*
 Starts the calls timer 7:0D6E, every 5 seconds.
-Original address: 7:0048.
 */
 void start_quick_timer(void) { rtkick(5, clear_quick_action_counters); }
 
 /*
 Starts the timer 7:0DF3, every 10 seconds.
-Original address: 7:0060.
 */
 void start_npc_call_timer(void) { rtkick(10, send_next_npc_call); }
 
 /*
 Starts the monster timer 7:1638, every 13 seconds.
-Original address: 7:0078.
 */
 void start_monster_poison_timer(void) {
   rtkick(13, monster_attacks_and_poison);
@@ -124,7 +118,6 @@ void start_monster_poison_timer(void) {
 
 /*
 Starts the day clock routine 7:00A8, every 10 seconds.
-Original address: 7:0090.
 */
 void start_day_clock_timer(void) { rtkick(10, run_day_clock); }
 
@@ -136,7 +129,6 @@ the clock only counts.  At 180 the dark falls (SUNDOWN) and every
 player in a room gets night=1, which stays 1 until 240, when the
 dawn comes (SUNDAWN), night is set to 0 again and the clock starts
 over at 0.  It starts itself again at the end.
-Original address: 7:00A8.
 */
 STATIC void run_day_clock(void) {
   int i;
@@ -204,7 +196,6 @@ and mood2: a flag that is 1 makes the room shown again (show_room_again)
 and the flag is cleared.  The output is sent by the routines that have
 been run, and what is left in the output buffer is cleared.  It starts
 itself again at the end (every 15 seconds).
-Original address: 7:02CB.
 */
 STATIC void refresh_players_rooms(void) {
   int i;
@@ -230,7 +221,6 @@ STATIC void refresh_players_rooms(void) {
 The player timer, run by the kernel every 30 seconds.  It walks the
 player records of all channels and, for each one that is in a room,
 looks after the things that count down.
-Original address: 7:03E5.
 */
 STATIC void run_down_player_timers(void) {
   int i;
@@ -453,7 +443,6 @@ time 5 seconds after start_quick_timer).  It sets the quick-action
 counter (qikkie) and the word resting of every player in a room back
 to 0, so that the commands a player may only repeat after a pause are
 free again.  It starts itself again at the end.
-Original address: 7:0D6E.
 */
 STATIC void clear_quick_action_counters(void) {
   int i;
@@ -475,7 +464,6 @@ start_npc_call_timer has started it.  Each time it runs one of the
 calls to a room below, in turn: a beggar, a pedlar, the beggar again, a
 prisoner and last a foe, and then starts again from the first.  It
 starts itself again at the end.
-Original address: 7:0DF3.
 */
 STATIC void send_next_npc_call(void) {
   switch (npc_turn) {
@@ -503,7 +491,6 @@ STATIC void send_next_npc_call(void) {
 Sends the next of the four calls of a beggar to room 14: the
 message number is taken from the list beggar_14_calls by the place
 beggar_14_next has reached in it, and the place moves on by one.
-Original address: 7:0E49.
 */
 STATIC void beggar_1_calls_room_14(void) {
   int room;
@@ -521,7 +508,6 @@ STATIC void beggar_1_calls_room_14(void) {
 /*
 Sends the next of the four calls of a pedlar to room 31.  Nothing
 calls it from this file but the calls timer 7:0DF3 (case 1).
-Original address: 7:0EA3.
 */
 STATIC void peddler_1_calls_room_31(void) {
   int room;
@@ -539,7 +525,6 @@ STATIC void peddler_1_calls_room_31(void) {
 /*
 Sends the next of the four calls of a seller to room 188.  Nothing in
 the module calls it.
-Original address: 7:0EFD.
 */
 STATIC void seller_1_calls_room_188(void) {
   int room;
@@ -558,7 +543,6 @@ STATIC void seller_1_calls_room_188(void) {
 Sends the next of the four calls of a giant to room 118, but only
 while there are monsters in that room (the room record's +0x0E, the
 number of monsters here, is not 0).
-Original address: 7:0F57.
 */
 STATIC void giant_calls_room_118(void) {
   int room;
@@ -579,7 +563,6 @@ STATIC void giant_calls_room_118(void) {
 /*
 Sends the next of the five calls of a prisoner to room 460, but only
 while there are monsters in that room (the room record's +0x0E).
-Original address: 7:0FE8.
 */
 STATIC void prisoner_calls_room_460(void) {
   int room;
@@ -600,7 +583,6 @@ STATIC void prisoner_calls_room_460(void) {
 /*
 Sends the next of the four calls of a second seller to room 489.
 Nothing in the module calls it.
-Original address: 7:1079.
 */
 STATIC void seller_2_calls_room_489(void) {
   int room;
@@ -618,7 +600,6 @@ STATIC void seller_2_calls_room_489(void) {
 /*
 Sends the next of the four calls of a second beggar to room 393.
 Nothing in the module calls it.
-Original address: 7:10D3.
 */
 STATIC void beggar_2_calls_room_393(void) {
   int room;
@@ -636,7 +617,6 @@ STATIC void beggar_2_calls_room_393(void) {
 /*
 Sends the next of the four calls of a third beggar to room 229
 (messages BEG5 to BEG8).  Nothing in the module calls it.
-Original address: 7:112D.
 */
 STATIC void beggar_3_calls_room_229(void) {
   int room;
@@ -654,7 +634,6 @@ STATIC void beggar_3_calls_room_229(void) {
 /*
 Sends the next of the four calls of a second pedlar to room 386.
 Nothing in the module calls it.
-Original address: 7:1187.
 */
 STATIC void peddler_2_calls_room_386(void) {
   int room;
@@ -677,7 +656,6 @@ it is made) and who is not invisible (the INVISB bit of usrptr->flags):
 the name, the second name, the class and the area; then, when the
 caller's substate (usrptr->substt) is 1, the closing line.  It sends it to
 the caller.
-Original address: 7:11E1.
 */
 void list_players_in_game(void) {
   int i;
@@ -703,7 +681,6 @@ void list_players_in_game(void) {
 /*
 Sends what has been written for the players to every player who is
 in a room, then clears the output buffer.
-Original address: 7:1330.
 */
 void send_output_to_all_in_rooms(void) {
   int i;
@@ -722,7 +699,6 @@ The "room" command.  With no argument and the sysop key it tells the
 caller the number of the room the caller is in; in the demo version it
 only says that this does not work there (a registered-version limit).
 Anyone else is told "?".
-Original address: 7:1380.
 */
 void tell_sysop_room_number(void) {
   setmbk(vmb);
@@ -742,7 +718,6 @@ void tell_sysop_room_number(void) {
 Takes one off each of six per-skill totals (fight_exp, thief_exp, martial_exp,
 wizard_exp, priest_exp and archery_exp) of the current player while the total
 is above 550. Nothing in the module calls it.
-Original address: 7:140F.
 */
 STATIC void trim_skill_totals(void) {
   /* each total wears down by one while it is above 550 */
@@ -986,7 +961,6 @@ The monster counter timer, run by the kernel every 10 seconds and
 starting itself again every 9.  For every player in a room it looks in the
 player's room for each of the 603 monster names of the table and counts
 down by one the word at +0x30 of a monster found, while it is 1 or more.
-Original address: 7:1549.
 */
 STATIC void count_down_monster_timers(void) {
   int i;
@@ -1018,7 +992,6 @@ count is 0 attack the player.  Then a player who is in a fight (monster
 number 1) with hit points below the maximum is shown the hit points, and
 a poisoned one (poison above 0) loses as many hit points as the poison,
 which wears off by one each time, and may die of it.
-Original address: 7:1638.
 */
 STATIC void monster_attacks_and_poison(void) {
   int i;

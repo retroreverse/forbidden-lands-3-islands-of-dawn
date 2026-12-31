@@ -70,25 +70,21 @@ table because its routine (8:58B1) comes after the table in the file.
 /*
 Starts the 15-second timer of the first monster round: when it expires
 the routine at 8:0558 runs.  The module's startup code calls it.
-Original address: 8:0000.
 */
 void start_monster_round_1_timer(void) { rtkick(15, monster_round_1); }
 
 /*
 Starts the 5-second timer of the second monster round (routine 8:05A7).
-Original address: 8:0018.
 */
 void start_monster_round_2_timer(void) { rtkick(5, monster_round_2); }
 
 /*
 Starts the 10-second timer of the third monster round (routine 8:0601).
-Original address: 8:0030.
 */
 void start_monster_round_3_timer(void) { rtkick(10, monster_round_3); }
 
 /*
 Starts the 10-second timer of the fourth monster round (routine 8:0636).
-Original address: 8:0048.
 */
 void start_monster_round_4_timer(void) { rtkick(10, monster_round_4); }
 
@@ -98,7 +94,6 @@ startup code calls it once.  Fourteen room numbers are thrown first, two for
 each of seven stretches of rooms (66 to 111, 121 to 171, 175 to 245, 252 to
 323, 336 to 370, 371 to 451 and 462 to 516); then the chest is put into each
 of the fourteen rooms in turn (a room record is 100 bytes in the room array).
-Original address: 8:0060.
 */
 void put_chests_in_rooms(void) {
   int a = throw_dice(66, 111);
@@ -158,7 +153,6 @@ The first monster round.  Each time its timer expires it runs the next of
 three monster makers (one per call, starting over after the last), then
 starts the 10-second timer again.  The counter (the call number) is at
 0000; it is reset to -1 and incremented to 0 after the last maker.
-Original address: 8:0558.
 */
 STATIC void monster_round_1(void) {
   static int monster_round_1_chg; /* the call number */
@@ -186,7 +180,6 @@ STATIC void monster_round_1(void) {
 The second monster round.  Each time its timer expires it runs one of two
 monster makers (8:58B1 and 8:4927, one per call, starting over after the
 second), then starts the 100-second timer again.  The counter is at 0002.
-Original address: 8:05A7.
 */
 STATIC void monster_round_2(void) {
   static int monster_round_2_chg; /* the call number */
@@ -211,7 +204,6 @@ STATIC void monster_round_2(void) {
 /*
 The third monster round: runs the monster maker at 8:4F1A, then starts
 the 900-second timer again.
-Original address: 8:0601.
 */
 STATIC void monster_round_3(void) {
   setmbk(vmb); /* use the game texts */
@@ -224,7 +216,6 @@ STATIC void monster_round_3(void) {
 The fourth monster round.  Each time its timer expires it runs the next of
 four monster makers (one per call, starting over after the last), then
 starts the 5-second timer again.  The counter is at 0004.
-Original address: 8:0636.
 */
 STATIC void monster_round_4(void) {
   static int monster_round_4_chg; /* the call number */
@@ -275,7 +266,6 @@ weapon or (class 8, the esper) the mental shield.  Last, the player is
 revived or made a ghost.
 A monster whose +0x26 is 1 has a proper name: its texts (the ones numbered
 one higher) leave out the "The".
-Original address: 8:0685.
 */
 void monster_attacks_player(struct advent* plr) {
   int a = throw_dice(1, 101);  /* the monster gets through on 25 */
@@ -485,7 +475,6 @@ step the monster is put in the first room and the players there are told
 that it has just come in (the name, +0x00 of its table entry, is the text's
 argument); the players of the second room are told that it went away, and
 that room's monster count (+0x0E) is set to 0.
-Original address: 8:0F23.
 */
 STATIC void move_monster_44_between_rooms(void) {
   static int move44_step = 1; /* the call number */
@@ -602,7 +591,6 @@ STATIC void move_monster_44_between_rooms(void) {
 The same kind of move for entry 82 of the monster table, over twelve steps
 (the counter at 19:0008, 1 to 12, then starting over).  Steps 2 and 7 repeat
 steps 12 and 1 exactly.
-Original address: 8:15CA.
 */
 STATIC void move_monster_82_between_rooms(void) {
   static int move82_step = 1; /* the call number */
@@ -744,7 +732,6 @@ first room and the players there are told that it has just come in (the
 name, +0x00 of its table entry, is the text's argument); the players of the
 second room are told that it went away, and that room's monster count
 (+0x0E) is set to 0.  Steps 3 and 6 repeat steps 1 and 2.
-Original address: 8:1C81.
 */
 STATIC void move_monster_224_between_rooms(void) {
   static int move224_step = 1; /* the call number */
@@ -832,7 +819,6 @@ hit points (hitpts) and revive or ghost the player, 3 blinds the player (blind
 set to 4) and 4 stuns (stuntmr up by 2, the room is told). Last, the fight is
 marked (monnum set to 1). A monster whose +0x26 is 1 has a proper name: its
 texts (the ones numbered one higher) leave out the "The".
-Original address: 8:1F71.
 */
 STATIC void spell_caster_attacks_player(struct advent* plr) {
   int a = throw_dice(1, 101);
@@ -949,7 +935,6 @@ The lightning and the wind stun on a b of 500 or more, the wing and the claw on
 the player is revived or made a ghost, and the fight is marked (monnum set to
 1). A monster whose +0x26 is 1 has a proper name: its texts (the ones numbered
 one higher) leave out the "The".
-Original address: 8:23E7.
 */
 STATIC void dragon_attacks_player(struct advent* plr) {
   int n;
@@ -1079,7 +1064,6 @@ points are left (stuntmr up by 2, the room is told) and the rest only hit.
 Last, the player is revived or made a ghost and the fight is marked (monnum set
 to 1). A monster whose +0x26 is 1 has a proper name: its texts (the ones
 numbered one higher) leave out the "The".
-Original address: 8:2816.
 */
 STATIC void hydra_attacks_player(struct advent* plr) {
   int n;
@@ -1212,7 +1196,6 @@ when that is set, else a punch.  Every blow takes s hit points (hitpts) and
 stuns (stuntmr up by 2, the room is told) on a b of 950 or more if hit points
 are left.  Last, the player is revived or made a ghost, and the fight is
 marked (monnum set to 1).
-Original address: 8:2C27.
 */
 STATIC void martial_arts_monster_attack(struct advent* plr) {
   int n;
@@ -1340,7 +1323,6 @@ that is set, else the claws.  Every blow takes s hit points (hitpts) and
 stuns (stuntmr up by 2, the room is told) on a b of 950 or more if hit points
 are left.  Last, the player is revived or made a ghost, and the fight is
 marked (monnum set to 1).
-Original address: 8:3086.
 */
 STATIC void bird_monster_attack(struct advent* plr) {
   int n;
@@ -1468,7 +1450,6 @@ player ("You are poisoned!", the poison counter poison raised by k times the
 monster's level). Last, the player is revived or made a ghost, and the fight is
 marked (monnum set to 1). The blocked texts have a version without the "The"
 for a monster whose +0x26 is 1, a proper name.
-Original address: 8:34E5.
 */
 STATIC void poisonous_monster_attack(struct advent* plr) {
   int a = throw_dice(1, 101);
@@ -1632,7 +1613,6 @@ stomp, 2 the club blow and any other z the fist.  Every blow takes s hit
 points (hitpts) and stuns (stuntmr up by 2, the room is told) on a b of 950
 or more if hit points are left.  Last, the player is revived or made a
 ghost, and the fight is marked (monnum set to 1).
-Original address: 8:3B76.
 */
 STATIC void giant_monster_attack(struct advent* plr) {
   int n;
@@ -1745,7 +1725,6 @@ more with hit points left knocks the player off the plateau (OFFPLAT, into a
 dark room "fell down from above") and, when the player's word feather is 0,
 crushes: 1000 more hit points and a revive at once. Every blow ends with the
 player revived or made a ghost, and the fight is marked (monnum set to 1).
-Original address: 8:3F1C.
 */
 STATIC void wyrm_monster_attack(struct advent* plr) {
   int n;
@@ -1885,7 +1864,6 @@ After a bite the player is revived or made a ghost and the fight is marked
 (monnum set to 1). The gaze takes no hit points: a player whose word reflect
 is 1 reflects it (the fight is marked) and any other is stoned (stone set to 1,
 the room is told, the fight is marked 0).
-Original address: 8:4456.
 */
 STATIC void medusa_monster_attack(struct advent* plr) {
   int n;
@@ -1996,7 +1974,6 @@ a neigh) and a griffin (entry 89, room 218, a scream).  A timer routine
 calls it; the call number (the counter at 19:000C, 1 to 7, then starting
 over) decides the room.  A monster is put only if the room holds no
 monster yet (+0x0E, the monster count of the room).
-Original address: 8:4927.
 */
 STATIC void put_challenger_monster(void) {
   static int challenge_no = 1; /* the call number */
@@ -2078,7 +2055,6 @@ Tells the players in four neighbouring rooms (369, 367, 368 and 370), one
 after the other, that something is happening, when room 370 holds exactly
 one monster (+0x0E); the texts are the four steps of a flapping sound
 (FLAPSE, FLAPS, FLAPSW and FLAPH).  A timer routine calls it.
-Original address: 8:4C3E.
 */
 STATIC void flap_sounds_near_room_370(void) {
   int room = 370;
@@ -2101,7 +2077,6 @@ STATIC void flap_sounds_near_room_370(void) {
 The same kind of report for room 335: when it holds exactly one monster,
 the four steps of a clanging sound (CLANGSW, CLANGW, CLANGNW and CLANGH)
 are told to the rooms 331, 332, 333 and 335.
-Original address: 8:4CDC.
 */
 STATIC void clang_sounds_near_room_335(void) {
   int room = 335;
@@ -2123,7 +2098,6 @@ STATIC void clang_sounds_near_room_335(void) {
 /*
 When room 451 holds exactly one monster (+0x0E), tells the eight rooms 443
 to 450 the text ICESC, one after the other, and room 451 the text ICEHER.
-Original address: 8:4D7A.
 */
 STATIC void ice_scrape_sounds_near_451(void) {
   int room = 451;
@@ -2156,7 +2130,6 @@ STATIC void ice_scrape_sounds_near_451(void) {
 When room 460 holds exactly one monster (+0x0E), tells room 370 one of four
 texts (TOSUD1 to TOSUD4), by the call number (the counter at 19:000E, 1 to
 4, then starting over).
-Original address: 8:4E75.
 */
 STATIC void prisoner_cries_to_room_370(void) {
   static int cry_no = 1; /* the call number */
@@ -2198,7 +2171,6 @@ order: giant (room 118), vampire (219), medusa (155), wyrm (451), dragon
 (room 370, and a named monster in room 460), roc (487), hydra (585, and in
 step 8 two more monsters, 258 and 259, in the same room), then single
 monsters in rooms 274, 360 and 323.
-Original address: 8:4F1A.
 */
 STATIC void wake_monster_and_drop_items(void) {
   static int wake_step = 1; /* the call number */
@@ -3910,7 +3882,6 @@ appears).  A timer routine
 calls it; the call number (the counter at 19:7F44, 1 to 4, then
 starting over) decides the room.  A monster is put only if the room holds
 no monster yet (+0x0E, the monster count of the room).
-Original address: 8:58B1.
 */
 STATIC void put_elemental_monster(void) {
   static int elemental_no = 1; /* the call number */

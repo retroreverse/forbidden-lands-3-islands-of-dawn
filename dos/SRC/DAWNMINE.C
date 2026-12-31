@@ -70,7 +70,6 @@ the player remembers (keyroom) is cleared, the item is used up and its
 weight is taken off the load (weight).  With no object the player is asked
 why he rubs; a thing he does not carry gets the shared "You don't have
 one!" answer.  The first call takes the filler words out of the line.
-Original address: 11:0000.
 */
 void rub_item(void) {
   /* strip the filler words, then use the game texts */
@@ -119,7 +118,6 @@ drink bit (DRANK, 0x80 of the flags, +0x1A); its own routine (+0x1C) then
 does the work (the potion routines below) and the item's weight (+0x14) is
 taken off the load (weight).  Turned to stone (stone) or dead
 (ghost), the player cannot drink.
-Original address: 11:0171.
 */
 void drink_item(void) {
   drop_article_words();
@@ -150,7 +148,6 @@ void drink_item(void) {
 /*
 The command "eat <thing>".  Like the drink command, for a thing with the
 food bit (FOOD, 0x800 of the flags, +0x1A).
-Original address: 11:025F.
 */
 void eat_item(void) {
   drop_article_words();
@@ -180,7 +177,6 @@ void eat_item(void) {
 
 /*
 The player does not carry the thing he named.
-Original address: 11:034D.
 */
 void tell_dont_have_one(void) { btuxmt(usrnum, "You don't have one!\r"); }
 
@@ -188,7 +184,6 @@ void tell_dont_have_one(void) { btuxmt(usrnum, "You don't have one!\r"); }
 The healing item, an item routine: the hit points (hitpts) are set to the
 maximum (hitmax) when they are below it, the player is told and the item
 is used up (remove_my_pack_item, for the item number kept in lootno).
-Original address: 11:036B.
 */
 void item_restore_hit_points(void) {
   setmbk(vmb);
@@ -204,7 +199,6 @@ void item_restore_hit_points(void) {
 /*
 The cure potion: a poisoned player (the counter poison above 0) is cured
 and told so (UISCUR); anyone else is told he is fine.  The item is used up.
-Original address: 11:03F1.
 */
 void item_cure_poison(void) {
   setmbk(vmb);
@@ -224,7 +218,6 @@ void item_cure_poison(void) {
 /*
 The strength potion: the first ability score (str) goes up by one unless
 it is already 17; the item is used up.
-Original address: 11:0461.
 */
 void item_raise_strength(void) {
   setmbk(vmb);
@@ -242,7 +235,6 @@ void item_raise_strength(void) {
 /*
 The dexterity potion: the second ability score (dex) goes up by one
 unless it is already 17; the item is used up.
-Original address: 11:04E5.
 */
 void item_raise_dexterity(void) {
   setmbk(vmb);
@@ -260,7 +252,6 @@ void item_raise_dexterity(void) {
 /*
 The intelligence potion: the third ability score (iq) goes up by one
 unless it is already 17; the item is used up.
-Original address: 11:0569.
 */
 void item_raise_intelligence(void) {
   setmbk(vmb);
@@ -281,7 +272,6 @@ it is already 18 (the player is told FLINVG either way).  Then the saved
 hit point maximum (hitsav) rises by 4 when it is not above ten times the
 level (level); it becomes the maximum (hitmax) and fills the hit points
 (hitpts) and the spell points (spts from sptmax).  The item is used up.
-Original address: 11:05ED.
 */
 void item_raise_constitution(void) {
   setmbk(vmb);
@@ -327,7 +317,6 @@ void item_raise_constitution(void) {
 /*
 The wisdom potion: the fourth ability score (wis) goes up by one unless
 it is already 17; the item is used up.
-Original address: 11:072B.
 */
 void item_raise_wisdom(void) {
   setmbk(vmb);
@@ -346,7 +335,6 @@ void item_raise_wisdom(void) {
 The rum (TASRUM, the first of three strong drinks): the number drunk
 goes up by 3 (the drink's strength, a drunkenness counter);
 the item is used up.
-Original address: 11:07AF.
 */
 void item_drink_rum(void) {
   setmbk(vmb);
@@ -358,7 +346,6 @@ void item_drink_rum(void) {
 
 /*
 The gin (TASGIN): drunk goes up by 4; the item is used up.
-Original address: 11:0807.
 */
 void item_drink_gin(void) {
   setmbk(vmb);
@@ -370,7 +357,6 @@ void item_drink_gin(void) {
 
 /*
 The mead (TASMEAD): drunk goes up by 2; the item is used up.
-Original address: 11:085F.
 */
 void item_drink_mead(void) {
   setmbk(vmb);
@@ -383,7 +369,6 @@ void item_drink_mead(void) {
 /*
 The lemonade (TASLEM, "so sweet that it makes you slightly nauseous"): the
 player is told and the item is used up; nothing else changes.
-Original address: 11:08B7.
 */
 void item_drink_lemonade(void) {
   setmbk(vmb);
@@ -395,7 +380,6 @@ void item_drink_lemonade(void) {
 /*
 The potion of spell points: the spell points (spts) are set to the
 maximum (sptmax) when they are below it; the item is used up.
-Original address: 11:08FF.
 */
 void item_restore_spell_points(void) {
   setmbk(vmb);
@@ -411,7 +395,6 @@ void item_restore_spell_points(void) {
 /*
 The potion that makes the drinker middle-aged: the age counter (agectr) is
 set to 10000 and the age group (age) to 3; the item is used up.
-Original address: 11:0985.
 */
 void item_make_middle_aged(void) {
   setmbk(vmb);
@@ -424,7 +407,6 @@ void item_make_middle_aged(void) {
 
 /*
 The ration: the food level (food) is set to 120; the item is used up.
-Original address: 11:09F6.
 */
 void item_ration_food(void) {
   setmbk(vmb);
@@ -440,7 +422,6 @@ The command "jumpkick <thing>" (also jk and kick): the martial arts rank
 the endurance (stamina) above 0 (NOENDUR if not); then one point of endurance
 is used and the fight routine of the combat file runs. A line of other than two
 words only gets the huh answer (DOHUH).
-Original address: 11:0A4F.
 */
 void jumpkick_command(void) {
   drop_article_words();
@@ -466,7 +447,6 @@ The command "shoot <thing>": like the jump kick, but the word missile
 (a missile weapon, CANTSHO "you cannot shoot without a missile weapon") must
 not be 0 and the endurance (stamina) must be above 0 (NOENDUR), but this
 command does not use any up.
-Original address: 11:0AE2.
 */
 void shoot_command(void) {
   drop_article_words();
@@ -493,7 +473,6 @@ check_name_text refuse, or the reserved names (Sysop, in both cases; only
 the holder of the system key may use them) asks for the name again.
 Otherwise the name has been kept as the character name (+0x1E) and the
 user is asked to confirm it (the state ISITOK).
-Original address: 11:0B66.
 */
 void check_typed_name(int nmode) {
   setmbk(vmb);
@@ -527,7 +506,6 @@ void check_typed_name(int nmode) {
 
 /*
 Answer is yes: true when the user typed one word that starts with Y.
-Original address: 11:0C5B.
 */
 int answer_is_yes(void) {
   if (margc > 1) {
@@ -540,7 +518,6 @@ int answer_is_yes(void) {
 Loads the player's character record into the record of the current user.
 True when the record is there and its name (+0x1E) is not the placeholder
 "abcdef".
-Original address: 11:0C96.
 */
 int load_character_record(void) {
   makhdl(advptr->secnam);
@@ -559,7 +536,6 @@ spaces only, at least 3 characters, no profanity (pfnlvl 0) and no space
 or punctuation first.  A name that fails is asked for again (GETNAME).  A
 good name is kept as the character's name (+0x5A and +0x1E).  True when
 the name is good.
-Original address: 11:0D26.
 */
 STATIC int check_name_text(char* stg) {
   char* inpptr;       /* the character being looked at */
@@ -594,7 +570,6 @@ STATIC int check_name_text(char* stg) {
 /*
 Checks that the name typed in (the input line) holds letters only.  True
 when it does (nothing in the module calls it).
-Original address: 11:0E3B.
 */
 STATIC int check_name_letters_only(void) {
   char* ipptr; /* the place in the typed line being looked at */
@@ -610,7 +585,6 @@ STATIC int check_name_letters_only(void) {
 /*
 Start-up: gets the memory for one 30-byte user-id for each channel and
 clears it.
-Original address: 11:0E82.
 */
 void alloc_channel_user_ids(void) {
   pplscn = (struct extradv*)alcmem(pplamt = nterms * sizeof(struct extradv));
@@ -621,7 +595,6 @@ void alloc_channel_user_ids(void) {
 Sends the text collected so far to every other player in the same room as
 this one, then clears the output.  Nothing is sent if the player is in no
 room (-1).
-Original address: 11:0EBD.
 */
 void send_to_others_in_room(struct advent* gp) {
   int i, room;           /* channel being looked at; the room */
@@ -645,7 +618,6 @@ of the typed command, so that "rub lamp" and "rub on lamp" read alike.
 Each such word is blanked in the line and cut out of both word lists
 (margv and margn); the words behind it move up one place and the word
 count (margc) goes down.
-Original address: 11:0F2B.
 */
 void drop_filler_words(void) {
   int i; /* the word being looked at */
@@ -666,7 +638,6 @@ void drop_filler_words(void) {
 /*
 Takes the articles "a", "the" and "an" out of the typed command in the
 same way.
-Original address: 11:10A5.
 */
 void drop_article_words(void) {
   int i; /* the word being looked at */
@@ -685,7 +656,6 @@ void drop_article_words(void) {
 
 /*
 Takes the given word out of the typed command in the same way.
-Original address: 11:11AD.
 */
 void drop_given_word(char* word) {
   int i; /* the word being looked at */
@@ -707,7 +677,6 @@ Tells the others in the room that the player has gone ("<name> just
 second room number (pgproom) and the player's room (advrroom) becomes -1.
 Nothing is said when the system user is invisible (INVISB) or the
 current player's word invtmr is above 1.
-Original address: 11:1273.
 */
 void leave_room_with_message(struct advent* gp, char* rmvtxt) {
   if (!(usrptr->flags & INVISB) && advptr->invtmr <= 1) {
@@ -722,7 +691,6 @@ void leave_room_with_message(struct advent* gp, char* rmvtxt) {
 Lists the things lying in a room that can be seen: "There is nothing on
 the ground.", one thing, two things, or a list with "and" before the
 last; then, for some rooms, a line about a sign, a slate or a board.
-Original address: 11:12EA.
 */
 void list_items_in_room(int roomno) {
   int i, ntloots, ncloots;   /* counter; items in room; items seen */
@@ -789,7 +757,6 @@ void list_items_in_room(int roomno) {
 Builds the words for an item, such as "a sword", "an apple" or "some
 boots", in one of four buffers used in turn, and returns it.  The item
 flags choose the article: ANDAN "an", PLURAL "some", else "a".
-Original address: 11:14F0.
 */
 char* item_name_with_article(struct loot* itum) {
   item_name_last = ((item_name_last + 1) & 3);
@@ -807,7 +774,6 @@ char* item_name_with_article(struct loot* itum) {
 /*
 Builds the name of a monster in one of four buffers used in
 turn, and returns it.
-Original address: 11:1563.
 */
 char* monster_name_buffer(struct creep* thing) {
   monster_name_last = ((monster_name_last + 1) & 3);
@@ -819,7 +785,6 @@ char* monster_name_buffer(struct creep* thing) {
 /*
 Throws a die: a number from low up to hi.  A hi of 0 gives 0 and equal
 numbers give that number.
-Original address: 11:15B8.
 */
 int throw_dice(int low, int hi) {
   int a; /* the number thrown */
@@ -840,7 +805,6 @@ int throw_dice(int low, int hi) {
 /*
 The same die for long numbers (the second helper, 11:169A, draws the
 number below hi).
-Original address: 11:1601.
 */
 long throw_dice_long(long low, long hi) {
   long a; /* the number thrown */
@@ -860,13 +824,11 @@ long throw_dice_long(long low, long hi) {
 
 /*
 A random number below hi.
-Original address: 11:1683.
 */
 STATIC int random_below(int hi) { return (rand() % hi); }
 
 /*
 A random number below the long number hi.
-Original address: 11:169A.
 */
 STATIC long random_below_long(long hi) { return (rand() % hi); }
 
@@ -875,7 +837,6 @@ Names the other players in the room of this player who can be seen
 ("P: Name", "P: Name, Name" or "P: Name, Name, Name"): not the ones
 with flag 0x10 set (flags) and only those whose word invtmr is 0.
 The names are collected in the memory made at start-up (pplscn).
-Original address: 11:16B9.
 */
 void list_other_players_in_room(struct advent* plr) {
   int i, ncngps;          /* counter; players found */
@@ -915,7 +876,6 @@ void list_other_players_in_room(struct advent* plr) {
 Answers 1 when another player is in the same room as this one and is to
 be seen: the system user is not invisible (INVISB) and the current
 player's word invtmr is 1 or less; else 0.
-Original address: 11:1817.
 */
 int other_player_in_room(struct advent* plr) {
   int i;                  /* channel being looked at */
@@ -947,7 +907,6 @@ mood1 or mood2 equal to 1.  Then the things (list_visible_monsters) and the
 other players are listed, and the others in the room are told the player
 has come in ("just" and the text given).  The two halves (another player
 here or not) are written out in full, as the original does.
-Original address: 11:18B9.
 */
 void enter_room(int room, struct advent* plr, char* enttxt) {
   char a = 'M'; /* the mark for monsters here */
@@ -1066,7 +1025,6 @@ The sysop's gold command: the amount must follow.  Only a sysop (the key
 SYSKEY) gets it done, and only on a registered system (the demo says so);
 anyone else, or a wrong number of words, gets the text DUH.  A sysop
 who gave no amount is asked for one.
-Original address: 11:1CEE.
 */
 void sysop_gold_command(void) {
   setmbk(vmb);
@@ -1093,7 +1051,6 @@ void sysop_gold_command(void) {
 Gives the sysop the gold asked for: the number in the second word, from
 0 to 1,000,000, is stored as the gold carried (gold) and a hundredth of
 it is added to the word weight; any other number is refused (TMH2LT).
-Original address: 11:1DD3.
 */
 STATIC void sysop_set_gold(void) {
   long gold; /* the amount asked for */
@@ -1114,7 +1071,6 @@ The sysop's level command: the level must follow.  Only a sysop (the key
 SYSKEY) gets it done, and only on a registered system (the demo says so);
 anyone else, or a wrong number of words, gets the text DUH.  A sysop
 who gave no level is asked for one (WHTLVL).
-Original address: 11:1EA7.
 */
 void sysop_level_command(void) {
   setmbk(vmb);
@@ -1144,7 +1100,6 @@ be 1 to 20 (TMH2LT otherwise) and the character may not be of class 3 or
 8 a level for class 8, 10 a level for any other class.  The saved
 maximum (hitsav) and the maximum (hitmax) are set to that and the hit
 points (hitpts) are made equal to the maximum.  UVCHGL says it is done.
-Original address: 11:1F8C.
 */
 STATIC void sysop_set_level(void) {
   int a; /* the level asked for */
@@ -1173,7 +1128,6 @@ STATIC void sysop_set_level(void) {
 The sysop's zap command: moves the sysop to a room, 1 to 648, by
 3:53B6.  A sysop who gave no room is asked for one (NEEDNUM); anyone
 else gets IDUNNO.  Registered version only.
-Original address: 11:209F.
 */
 void sysop_zap_command(void) {
   int i; /* the room asked for */
@@ -1211,7 +1165,6 @@ The sysop's teleport command: brings the named player to the sysop by
 3:545A.  A sysop who gave no name is asked for one (NDNAM); anyone else
 gets IDUNNO; a name that 2:0F3D does not find gets PLYNOTH.  Registered
 version only.
-Original address: 11:2180.
 */
 void sysop_teleport_command(void) {
   drop_article_words();
@@ -1247,7 +1200,6 @@ The sysop's "make item" command: creates item 0 to 107 in the room by
 is asked for one (ITMNUMP); anyone else gets IDUNNO.  Not in the rooms
 5 to 38, 111 to 118, 145 to 155 and 246 to 251 (NOMHER), and registered
 version only.
-Original address: 11:224D.
 */
 void sysop_make_item_command(void) {
   int i; /* the item asked for */
@@ -1296,7 +1248,6 @@ void sysop_make_item_command(void) {
 /*
 The "turn" command of a cleric (class 3 or 7): Turn undead.  The word
 after it is the monster; the checks come first and each says why not.
-Original address: 11:23DF.
 */
 void turn_command(void) {
   drop_article_words();
@@ -1349,7 +1300,6 @@ adds 5 a level to the long total at priest_exp and 15 a level to the long at
 exp and is told to the room by 2:1870.  Every other outcome prints its
 own text and then sends it (outprf).  Each arm ends in its own outprf,
 and the success path has none; the compiler merges the equal tails.
-Original address: 11:2538.
 */
 STATIC void turn_undead_monster(char* what) /*   the name as typed       */
 {
@@ -1445,7 +1395,6 @@ STATIC void turn_undead_monster(char* what) /*   the name as typed       */
 The "kill me" command: the player gives up and becomes a ghost
 (SUIDED to the player, UISDED to the others).  Everything that ran on
 the character stops.
-Original address: 11:2873.
 */
 void kill_me_command(void) {
   setmbk(vmb);
@@ -1475,7 +1424,6 @@ psionic_rank) with a skill total of 550 for each, its starting item, 20 gold
 earns a bonus in strbon or dexbon. The creation moves on to the next step
 (state 12). An empty line, or anything but 1 to 7, asks for the class again
 (GETCLSS).
-Original address: 11:2961.
 */
 void choose_character_class(void) {
   setmbk(vmb);
@@ -1608,7 +1556,6 @@ two more scores (stammax, stamina), a value in wtmax, 8 in statpts and 10
 for the hit points (hitpts to hitsav) and roll are set, and the
 creation moves on to the next step (state ADDPTS).  An empty line asks
 again (GETHOME), and so does anything but 1 to 6.
-Original address: 11:2F2C.
 */
 void choose_home_area(void) {
   setmbk(vmb);
@@ -1746,7 +1693,6 @@ to the points.  Strength also adds ten times the amount to wtmax (never
 past 180).  When no points are left the roll step (roll) is set to 5
 and the next step (state 17) starts; otherwise the list is shown again.
 A bad word, count or amount just shows the list again.
-Original address: 11:33F2.
 */
 void spend_ability_points(void) {
   int i; /* the amount typed */
@@ -1906,7 +1852,6 @@ void spend_ability_points(void) {
 
 /*
 Show the ability points left and the six abilities.
-Original address: 11:3BDB.
 */
 STATIC void show_ability_points(void) {
   setmbk(vmb);

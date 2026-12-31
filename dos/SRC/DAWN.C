@@ -274,7 +274,6 @@ one player record for each channel, all marked as "not in a room"
 areas, builds the world from the room file CPTDAWN.RMS, starts the
 timers and the monster routines and seeds the random numbers from the
 clock.
-Original address: 1:069C.
 */
 void EXPORT init__dawn(void) /* module start-up                      */
 {
@@ -326,7 +325,6 @@ on the user's state (usrptr->substt):
      23        playing: the command interpreter
      24, 25    the help pages of the islands
 Returns 1 to stay in the module, 0 to leave it.
-Original address: 1:07AE.
 */
 STATIC int dawn_input(void) /*   returns 1 to stay in the module    */
 {
@@ -648,7 +646,6 @@ the first place, class, alignment, age and armour, the food level 180
 set to zero.  The sex is taken from the account: male (index 1, no flag)
 or female (index 2, the flag bit 1 set in flags).
 Called by the input routine in state 5.
-Original address: 1:11EA.
 */
 STATIC void fill_new_player_record(/* fill in the record of a new character*/
                                    struct advent* adv) /*   the record, of
@@ -789,7 +786,6 @@ back from numbers.
 1:160F  Turns the carried items of the current player (the first list,
 nploots of them in gploots) from pointers into item numbers, ready to be
 saved.
-Original address: 1:160F.
 */
 STATIC void inventory_to_numbers(void) {
   int i;
@@ -802,7 +798,6 @@ STATIC void inventory_to_numbers(void) {
 /*
 1:1663  The same for the second list, the current player's locker: the
 count is nlocker and the item pointers are in locker.
-Original address: 1:1663.
 */
 STATIC void inventory2_to_numbers(void) {
   int i;
@@ -815,7 +810,6 @@ STATIC void inventory2_to_numbers(void) {
 /*
 1:16B7  Turns the carried items of the current player (the first list)
 back from item numbers into pointers to the item table.
-Original address: 1:16B7.
 */
 STATIC void inventory_to_pointers(void) {
   int i;
@@ -828,7 +822,6 @@ STATIC void inventory_to_pointers(void) {
 /*
 1:16FC  The same for the second list: the locker's items are turned back
 from numbers into pointers.
-Original address: 1:16FC.
 */
 STATIC void inventory2_to_pointers(void) {
   int i;
@@ -847,7 +840,6 @@ whose items are held as pointers (the INSMEM flag) is put in saveable form:
 the flag and the quick action are cleared, both lists of carried items go
 back to item numbers and the record is written to the player file.  At the
 end the record is cleared and marked "not in a room".
-Original address: 1:1741.
 */
 STATIC void dawn_hangup(void) {
   /* the user's record and the room of the second room number */
@@ -879,7 +871,6 @@ STATIC void dawn_hangup(void) {
 /*
 1:185F  The account-deletion routine of the module block: deletes the
 player record that belongs to the deleted user-id.
-Original address: 1:185F.
 */
 STATIC void dawn_delete_account(char* userid) {
   setbtv(vbb);
@@ -891,7 +882,6 @@ STATIC void dawn_delete_account(char* userid) {
 /*
 1:189A  The shut-down routine of the module block: closes the player file
 and the two message files.
-Original address: 1:189A.
 */
 STATIC void dawn_shutdown(void) {
   clsbtv(vbb);
@@ -904,7 +894,6 @@ STATIC void dawn_shutdown(void) {
 items are held as pointers is cleared, the character name is reset to
 "abcdef", the record is read again from the player file and written back,
 and the record is cleared.
-Original address: 1:18D2.
 */
 STATIC void remake_player_record(void) {
   advptr = &advarr[usrnum];
@@ -921,7 +910,6 @@ STATIC void remake_player_record(void) {
 /*
 1:1985  True when the user typed a single short word: the first argument is
 not longer than one character and there is no second argument.
-Original address: 1:1985.
 */
 STATIC int is_one_short_word(void) {
   if (strlen(margv[0]) > 1 || margc > 1) {
@@ -932,7 +920,6 @@ STATIC int is_one_short_word(void) {
 
 /*
 1:19BD  True when the user typed "exit" or a word that starts with X.
-Original address: 1:19BD.
 */
 STATIC int answer_is_exit(void) {
   if (sameas(margv[0], "exit") || toupper(*margv[0]) == 'X') {
@@ -949,7 +936,6 @@ a longer answer shows the list of topics again.  (The input routine tests
 for x and exit with 1:19BD before it calls this routine, so the x and X
 cases that go back to the opening menu, state 1, are not reached from
 there.)
-Original address: 1:1A06.
 */
 STATIC void show_help_page(void) {
   /* a question mark: the list of topics */
@@ -1036,7 +1022,6 @@ in the player file is read in turn; one whose word score is higher than
 the best so far becomes the best (its user-id, the key at +0x00, is copied
 to +0x3C and kept in top_holder).  Then "<user-id> is the Best Player of
 the game!" is shown.
-Original address: 1:1B40.
 */
 STATIC void show_best_player(void) {
   int i;
@@ -1061,7 +1046,6 @@ STATIC void show_best_player(void) {
 1:1C20  The same search without the message (called at start-up): the best
 player's word score becomes the best value and the user-id is kept in
 top_holder.
-Original address: 1:1C20.
 */
 STATIC void find_best_player(void) {
   int i;
@@ -1086,7 +1070,6 @@ result switches the game from demo to registered mode).  Compares the
 activation code the sysop entered in the module's text options (CPTDCODE)
 with the code that belongs to this system's registration number (bturno).
 Returns 1 when they are the same, 0 when they are not.
-Original address: 1:1CC2.
 */
 STATIC int check_activation_code(void) {
   char* entered;

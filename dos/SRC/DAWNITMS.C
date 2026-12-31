@@ -24,7 +24,6 @@
 /*
 The empty item routine, named by every item that does nothing special
 (106 of the 121).
-Original address: 10:0000.
 */
 STATIC void item_do_nothing(void) {}
 

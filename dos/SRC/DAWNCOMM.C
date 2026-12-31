@@ -78,7 +78,6 @@ struct sayer theword[72];
 /*
 4:0000  The word for "her" or "his": "her" for a female player, "his"
 for a male one.
-Original address: 4:0000.
 */
 char* word_her_or_his(struct advent* plr) /* "her" or "his" for the player */
 {
@@ -89,7 +88,6 @@ char* word_her_or_his(struct advent* plr) /* "her" or "his" for the player */
 /*
 4:0028  The word for "her" or "him": "her" for a female player, "him" for
 a male one.
-Original address: 4:0028.
 */
 char* word_her_or_him(struct advent* plr) /* "her" or "him" for the player */
 {
@@ -100,7 +98,6 @@ char* word_her_or_him(struct advent* plr) /* "her" or "him" for the player */
 /*
 4:0050  The word for "She" or "He": "She" for a female player, "He" for a
 male one.
-Original address: 4:0050.
 */
 char* word_she_or_he(struct advent* plr) /* "She" or "He" for the player */
 {
@@ -110,7 +107,6 @@ char* word_she_or_he(struct advent* plr) /* "She" or "He" for the player */
 
 /*
 4:0078  The north command: walks to the room north of the current one.
-Original address: 4:0078.
 */
 STATIC void walk_north(void) /* walk north                           */
 {
@@ -119,7 +115,6 @@ STATIC void walk_north(void) /* walk north                           */
 
 /*
 4:009D  The south command: walks to the room south of the current one.
-Original address: 4:009D.
 */
 STATIC void walk_south(void) /* walk south                           */
 {
@@ -128,7 +123,6 @@ STATIC void walk_south(void) /* walk south                           */
 
 /*
 4:00C3  The east command: walks to the room east of the current one.
-Original address: 4:00C3.
 */
 STATIC void walk_east(void) /* walk east                            */
 {
@@ -137,7 +131,6 @@ STATIC void walk_east(void) /* walk east                            */
 
 /*
 4:00E9  The west command: walks to the room west of the current one.
-Original address: 4:00E9.
 */
 STATIC void walk_west(void) /* walk west                            */
 {
@@ -146,7 +139,6 @@ STATIC void walk_west(void) /* walk west                            */
 
 /*
 4:010F  The up command: walks to the room above the current one.
-Original address: 4:010F.
 */
 STATIC void walk_up(void) /* walk up                              */
 {
@@ -155,7 +147,6 @@ STATIC void walk_up(void) /* walk up                              */
 
 /*
 4:0135  The down command: walks to the room below the current one.
-Original address: 4:0135.
 */
 STATIC void walk_down(void) /* walk down                            */
 {
@@ -183,7 +174,6 @@ player floating, feather, lands softly, any other loses hit points; the
 three shaft rooms 619 to 616 too), and at last the plain walk, which
 costs 2 endurance points when the weight carried (weight) is over 3/4
 of the limit (wtmax).
-Original address: 4:015B.
 */
 STATIC void walk_to_room(
     int where,    /* the room number in the direction walked   */
@@ -577,7 +567,6 @@ in area of the player record (the index of the area names).  Rooms 2
 to 100 are area 0, 28 to 31 area 1, 51 to 54 area 2, 70 to 116 and 144 to
 151 area 3, 117 to 143 area 4, 152 to 183, 190 to 225 and 270 to 282
 area 5; every other room (also the numbers below 2) is area 6.
-Original address: 4:1377.
 */
 void set_area_from_room(void) {
   /* the numbers below 2 belong to no area */
@@ -611,7 +600,6 @@ player may pass only when the toll flag (toll) holds the number of the
 gate, 1 for the first and 2 for the second (set when the toll is paid);
 then the flag is cleared and the player walks in.  With any other value
 the gate keeper's demand is shown.
-Original address: 4:1569.
 */
 STATIC void pass_toll_gate(void) {
   /* the first gate, room 112 to 119 */
@@ -643,7 +631,6 @@ A dead player or one turned to stone (stone) is only told so. The
 classes 3, 4 and 7, which have spell points, get the sheet of 4:1707,
 the others the sheet of 4:1AE6 (without the spell points). Then the
 output is sent and the age class is brought up to date.
-Original address: 4:164D.
 */
 void show_statistics_screen(void) {
   /* dead (ghost is 1) */
@@ -675,7 +662,6 @@ and dexbon, the weight carried (weight), the stamina (stamina), the weight
 limit (wtmax), the hit point and spell point maximums, the level, and the names
 of alignment, sex, class and place), then one line for each thing the character
 wears or carries.
-Original address: 4:1707.
 */
 STATIC void statistics_with_spell_points(void) {
   /* the vital numbers first */
@@ -757,7 +743,6 @@ STATIC void statistics_with_spell_points(void) {
 4:1AE6  The character sheet of a class without spell points: the same as
 4:1707 but the vital numbers (message 37) leave out the spell points, and
 the last line says hidden (invtmr over 1) where 4:1707 says invisible.
-Original address: 4:1AE6.
 */
 STATIC void statistics_no_spell_points(void) {
   /* the vital numbers first */
@@ -843,7 +828,6 @@ to stone is only told so. A poisoned player (poison over 0) loses the
 points that the poison counter still holds, and the counter falls by one
 at each call. Then the dead are given the chance to be revived and the
 output is sent.
-Original address: 4:1EB6.
 */
 void show_health_report(void) {
   /* dead (ghost is 1) */
@@ -889,7 +873,6 @@ void show_health_report(void) {
 /*
 4:2109  Tells the caller how hungry the character is: the food level
 (food) counted down.
-Original address: 4:2109.
 */
 STATIC void report_food_level(void) {
   setmbk(vmb);
@@ -911,7 +894,6 @@ STATIC void report_food_level(void) {
 /*
 4:217D  The chat command (the word "/"): says a line to the others in
 the room.
-Original address: 4:217D.
 */
 STATIC void say_command(void) {
   setmbk(vmb);
@@ -941,7 +923,6 @@ STATIC void say_command(void) {
 4:222F  The whisper command: tells one named player a line in private.
 The first word after the command word names the player (a filler word
 such as "to" is dropped first).
-Original address: 4:222F.
 */
 STATIC void whisper_command(void) {
   /* drop a filler word (such as "to") from the typed words */
@@ -989,7 +970,6 @@ STATIC void whisper_command(void) {
 /*
 4:2366  The yell command: shouts a line in capitals to the room and, with
 no name, to the rooms next to it.
-Original address: 4:2366.
 */
 STATIC void yell_command(void) {
   char* line; /* walks the typed line                 */
@@ -1034,7 +1014,6 @@ STATIC void yell_command(void) {
 the caller.  The dead (ghost is 1) have none.  A poisoned player
 (poison above 0) also loses hit points for the poison, which counts
 down, and may die of it.
-Original address: 4:24AA.
 */
 void show_experience(void) {
   /* the dead have no experience */
@@ -1061,7 +1040,6 @@ and a clean state.  Only a sysop (the sysop key) may use it.  The named
 other player in the room, or the sysop himself when his own name is
 typed, loses the dead, stone, poison, blindness and the other bad states
 and gets full food, hit points and spell points.
-Original address: 4:2593.
 */
 STATIC void sysop_restore_command(void) {
   setmbk(vmb);
@@ -1131,7 +1109,6 @@ by a sysop.  In room 561 the runes can be read.  The spellbook shows the
 room.  A readable item carried (flag READABL) is read and used up (its
 weight, +0x14 of the item, is taken off the load, weight) and a
 question is put (4:2B05); the same item lying here is described.
-Original address: 4:28A9.
 */
 STATIC void read_command(void) {
   /* drop a filler word (such as "the") from the typed words */
@@ -1209,7 +1186,6 @@ STATIC void read_command(void) {
 /*
 4:2B05  A question is put to the reader (see the read command): one of
 six messages, chosen by a die of six.
-Original address: 4:2B05.
 */
 STATIC void show_reading_question(void) {
   setmbk(vmb);
@@ -1241,7 +1217,6 @@ STATIC void show_reading_question(void) {
 4:2B7A  The give command, for gold: sorts out the two spellings ("give
 10 gold to Name" and "give Name 10 gold") and refuses a statue or a dead
 giver.
-Original address: 4:2B7A.
 */
 STATIC void give_gold_command(void) {
   /* drop a filler word (such as "the") from the typed words */
@@ -1288,7 +1263,6 @@ STATIC void give_gold_command(void) {
 negative, not more than carried, at most 30000) and the receiver (here,
 not a statue, not dead), then moves the gold.  Each purse changes the
 load carried (weight) by a hundredth of a unit for each piece.
-Original address: 4:2CF0.
 */
 STATIC void give_gold_to_player(int cnt, /* the word number of the amount */
                                 int who) /* the word number of the receiver */
@@ -1345,7 +1319,6 @@ hand.  The word typed after the command names the item (an article such as
 the better weapons first (each also records its item number, wepkind, or a
 flag word of its own), then the common ones, then a call for the rest.
 Shields are items 35 and 36.
-Original address: 4:2EDF.
 */
 STATIC void ready_item_command(void) /* the ready command                    */
 {
@@ -1704,7 +1677,6 @@ apart by its item number (24, 60, 61, 66, 8, 62, 63, 64, 65, 70); each one
 records its item number (wepkind), the weapon, its blow dice and sometimes a
 flag word (missile or magicwep), and the weapons that need both hands refuse a
 shield.
-Original address: 4:3D95.
 */
 STATIC void ready_special_weapon(void) /* readies a special weapon */
 {
@@ -1835,7 +1807,6 @@ away quietly; any other is put away with a message, and when the player's
 flag word broken is 1 the item is also taken out of the pack and its
 weight (+0x14) taken off the load (weight).  Poison (poison) costs hit
 points on the way, and the player may die of it.
-Original address: 4:4247.
 */
 STATIC void disarm_command(void) /* the disarm command                   */
 {
@@ -1911,7 +1882,6 @@ the counter that says how it is worn (a ring, other worn things,
 armour, a shield, a glove), then the counter is cleared and the armour class
 (AC) is given back.  Every arm tells the player and ends the command; an
 item that fits no arm is refused.
-Original address: 4:4551.
 */
 STATIC void remove_command(void) /* the remove command                   */
 {
@@ -2109,7 +2079,6 @@ first word with the topics "commands" to "climb" (commands, classes, the
 game rules, the races and places, the spell lists, the bank and so on),
 sends the help text of the one that matches and hands the word on to the
 next routine when none does.
-Original address: 4:4FD5.
 */
 STATIC void help_general_topics(void) /* the help command                     */
 {
@@ -2246,7 +2215,6 @@ of the bank (balance, deposit, withdraw), shooting, buying and selling,
 casting, chanting, the six directions, disarm, drink, drop, examine and
 the list of players.  The help text of the one that matches is sent; a
 word that matches none is handed on to the next routine.
-Original address: 4:546B.
 */
 STATIC void help_bank_move_topics(void) {
   /* the bank */
@@ -2343,7 +2311,6 @@ the next.  It compares the word with the topics that are command words
 kicks and punch, read, ready, remove, rub, toss, talk, search, wear,
 whisper and yell), sends the help text of the one that matches and hands
 the word on to the next routine when none does.
-Original address: 4:5769.
 */
 STATIC void help_command_word_topics(void) {
   /* look is explained like examine */
@@ -2448,7 +2415,6 @@ STATIC void help_command_word_topics(void) {
 the next.  It compares the word with "spells" and the names of the
 spells (curepoison to teleport), sends the help text of the spell that
 matches and hands the word on to the next routine when none does.
-Original address: 4:5B09.
 */
 STATIC void help_spell_topics(void) {
   /* the spells in alphabetical order */
@@ -2585,7 +2551,6 @@ hall commands (picklock, hide, unhide, smash, lockers, rest), stamina,
 weight, quests, tolls, pay, shortcuts and the six abilities (strength to
 dexterity), sends the help text of the one that matches and hands the
 word on to the next routine when none does.
-Original address: 4:5F5A.
 */
 STATIC void help_places_stats_topics(void) {
   /* places and the training hall */
@@ -2684,7 +2649,6 @@ opening, chests, suicide, begging, donating, the four skill pages, poison,
 the town map, light and night, the esper, ranger and crusader classes and
 the pack.  A sysop who types "sysop" or "items" is told the sysop commands
 and the sysop item commands.  One outprf ends every path.
-Original address: 4:625F.
 */
 STATIC void help_misc_topics_sysop(void) {
   /* no topic given: the general help */
@@ -2758,7 +2722,6 @@ STATIC void help_misc_topics_sysop(void) {
 4:6613  The count command.  "count gold" tells the player how much gold the
 character carries; anything else is refused, as is everything for the dead,
 a statue, a blind character or one in the dark.
-Original address: 4:6613.
 */
 STATIC void count_command(void) {
   /* no word given, then the refusals, then the one thing to count */
@@ -2788,7 +2751,6 @@ or "pieces" to suit the amount.  The word poison counts down by one on
 each use, and the new value is taken off the hit points (a poison that is
 wearing off); the hit points are shown in red.  The character
 is then revived or made a ghost if the hit points have run out.
-Original address: 4:6731.
 */
 void say_gold_carried(void) {
   setmbk(vmb);
@@ -2810,7 +2772,6 @@ the typed line, refuses the dead, the blind, a player in the dark and a
 statue, and takes the single thing named by handing it to the take routine,
 or takes it out of the locker ("get thing from locker" in room 500; the
 locker word is margv[3] while only margc >= 3 is tested, an original quirk).
-Original address: 4:6830.
 */
 STATIC void get_command(void) {
   drop_article_words();
@@ -2850,7 +2811,6 @@ STATIC void get_command(void) {
 4:69D7  The put command: puts a thing into the locker (the twin of the get
 command's locker half).  Refuses the dead and statues; the lockers are in
 room 500 only; three words are needed.
-Original address: 4:69D7.
 */
 STATIC void put_command(void) {
   drop_article_words();
@@ -2876,7 +2836,6 @@ STATIC void put_command(void) {
 statues, finds the item named in the pack (the item pointer is
 lootptr) and refuses to drop worn armour, a wielded weapon or a worn
 helmet.  Anything else is handed on to the routine that drops it.
-Original address: 4:6A71.
 */
 STATIC void drop_command(void) {
   drop_article_words();
@@ -2959,7 +2918,6 @@ lantern clears its own counter, the item is taken out of the pack and
 its weight taken off the load carried.  A room that already holds 15 items
 destroys the item instead of keeping it; otherwise the item is put in the
 room and the others there are told.
-Original address: 4:6E45.
 */
 STATIC void drop_item_unless_worn(void) {
   /* weapons 6 to 8 wielded: put it away first */
@@ -3164,7 +3122,6 @@ refuses the dead and statues, and finds the item in the pack ("You don't
 have one."). The second word must be "locker". A locker already holding
 20 items is full; worn armour and the weapon in hand are refused by name;
 any other item goes on to the routine at 4:7DD5.
-Original address: 4:7A26.
 */
 STATIC void put_item_in_locker(void) {
   drop_article_words();
@@ -3235,7 +3192,6 @@ pack, its weight taken off the load carried and the player is told it
 disappears into the shadows.  Any other item is taken out of the pack,
 put in the locker (put_my_locker_item), its weight taken off the load
 carried, and the player is told "Ok."
-Original address: 4:7DD5.
 */
 STATIC void put_unworn_item_in_locker(void) {
   /* weapons 6 to 8 wielded: put it away first */
@@ -3424,7 +3380,6 @@ battle message; where several are, with the "monsters block" message.
 100, the big one elsewhere, and the load grows by a hundredth of the
 gold.  Anything else goes into the pack, the load grows by the item's
 weight and the others in the room are told.
-Original address: 4:8785.
 */
 STATIC void take_item_from_room(char* word) {
   int small_heap = throw_dice(1, 11);
@@ -3496,7 +3451,6 @@ STATIC void take_item_from_room(char* word) {
 carry" when the pack already holds 15 items.  Otherwise the item leaves
 the locker for the pack, the load (weight) grows by its weight (+0x14)
 and the player is told "Taken."
-Original address: 4:8B32.
 */
 STATIC void take_item_from_locker(char* word) {
   setmbk(vmb);
@@ -3522,7 +3476,6 @@ of the item table) is left in the room; above 75 a chest (item 91) in
 rooms 70 to 649, and elsewhere one of the items 1 to 24 (the weapons),
 which is named to the player.  Without a second word or a corpse here the
 player is told there is nothing.
-Original address: 4:8C03.
 */
 STATIC void search_corpse(void) {
   int roll = throw_dice(1, 101);
@@ -3572,7 +3525,6 @@ answer is "Search what?" if the pack holds the item or "You find
 nothing." if it does not (SERNON).  For "corpse" and "room" the same
 refusals apply, and then the corpse is searched (search_corpse) or the
 room is searched for a secret door.
-Original address: 4:8D7C.
 */
 STATIC void search_command(void) {
   /* drop a, the, an from the command */
@@ -3638,7 +3590,6 @@ the rest is told "Open what?" (OPENHUH) if the pack holds the item or
 then the room is searched for it: "There is no chest here!" (DNOCHST)
 or, if one is here, "The chest is locked." (DCHSTL).  Nothing in this
 command ever opens a chest.
-Original address: 4:8F9A.
 */
 STATIC void open_command(void) {
   /* drop a, the, an from the command */
@@ -3690,7 +3641,6 @@ registration number typed after the command word and shows the
 activation code that belongs to it, using the same arithmetic as the
 activation-code check in DAWN (1:1CC2).  With no number typed it asks
 for one.
-Original address: 4:90F3.
 */
 STATIC void show_activation_code(void) {
   unsigned long regno;
@@ -3729,7 +3679,6 @@ command word equals the typed word.  The table is sorted, with `entries`
 entries of 8 bytes; the search narrows the range [low,high] around the
 middle entry and gives up (NULL) when the typed word sorts outside it.
 Returns the entry, or NULL for an unknown word.
-Original address: 4:9262.
 */
 STATIC struct sayer* find_command_entry(char* typed, struct sayer* table,
                                         int entries) {
@@ -3771,7 +3720,6 @@ number (the room at advrroom), the first typed word is turned to lower case,
 the room's own routine gets the first try, and when it lets the line pass
 the word is looked up in the command table and run; a word nobody knows
 answers "?" after the input is restored.
-Original address: 4:933E.
 */
 void game_input_routine(void) {
   char* pt2cmd;
@@ -3802,7 +3750,6 @@ void game_input_routine(void) {
 4:941F  Looks the typed first word up in the command table (72 entries)
 and runs its routine; the routine's result is ignored.  Returns 1 when the
 word was a command and 0 when it was not.
-Original address: 4:941F.
 */
 STATIC int run_typed_command(void) {
   struct sayer* comptr;

@@ -243,7 +243,6 @@ second answer of the room's texts (TRAD02, DWF02, PWN02), an item that is
 not carried the third.
 (sic) The sale of a weapon tells the player twice: its arm ends without a
 return, so it falls into the answer that closes the routine.
-Original address: 3:0000.
 */
 int pawnbroker_buys_item(void) {
   int i;    /* the slot in the pawnbroker's list    */
@@ -660,7 +659,6 @@ holds 15 items (+0x0C of the room record; the shopkeeper first says so in
 his own words with prf, then TMUCHS) and too little gold. A name that is
 not in the list gets the first text, the same one as for a missing name.
 Any other command returns 1.
-Original address: 3:0EB2.
 */
 int buy_in_weapon_shop_1(void) {
   int i;    /* the slot in the shop's list          */
@@ -728,7 +726,6 @@ the room record; the shopkeeper first says so in his own words with prf,
 then TMUCHS) and too little gold. A name that is not in the list gets the
 first text, the same one as for a missing name. Any other command returns
 1.
-Original address: 3:10BF.
 */
 int buy_in_weapon_shop_2(void) {
   int i;    /* the slot in the shop's list          */
@@ -794,7 +791,6 @@ loop, as the original does), a room that already holds 15 items (+0x0C of
 the room record), a player turned to stone (stone, STANOND) and too little
 gold. A name that is not in the list gets the first text, the same one as
 for a missing name. Any other command returns 1.
-Original address: 3:12CF.
 */
 int buy_in_potion_shop_1(void) {
   int i;    /* the slot in the shop's list          */
@@ -862,7 +858,6 @@ loop, as the original does), a room that already holds 15 items (+0x0C of
 the room record), a player turned to stone (stone, STANOND) and too little
 gold. A name that is not in the list gets the first text, the same one as
 for a missing name. Any other command returns 1.
-Original address: 3:14BC.
 */
 int buy_in_potion_shop_2(void) {
   int i;    /* the slot in the shop's list          */
@@ -930,7 +925,6 @@ original does), a room that already holds 15 items (+0x0C of the room
 record), a player turned to stone (stone, STANOND) and too little gold. A
 name that is not in the list gets the first text, the same one as for a
 missing name. Any other command returns 1.
-Original address: 3:16A6.
 */
 int buy_in_potion_shop_3(void) {
   int i;    /* the slot in the shop's list          */
@@ -997,7 +991,6 @@ in each pass of the loop, as the original does), a room that already holds
 15 items (+0x0C of the room record), a player turned to stone (stone,
 STANOND) and too little gold. The texts are FINN1 to FINN5. A name that is
 not in the list gets FINN1. Any other command returns 1.
-Original address: 3:1893.
 */
 int buy_drink_in_tavern(void) {
   int i;    /* the slot in the drink list           */
@@ -1089,7 +1082,6 @@ load figure (weight) falls by one and a half, the weight of the gold.
 Refused, in this order: a player turned to stone (stone, STANOND), a room
 that already holds 15 items (ASH1) and too little gold (ASH2). The sale is
 told with ASH3; any other name gets ASH4. Any other command returns 1.
-Original address: 3:1CDC.
 */
 int buy_key_in_shop(void) {
   int room; /* the room the player is in            */
@@ -1149,7 +1141,6 @@ Refused, in this order: a player turned to stone (stone, STANOND), a room
 that already holds 15 items (+0x0C of the room record) and too little gold.
 A name that is not on the list gets the last text. Any other command
 returns 1.
-Original address: 3:1E7F.
 */
 int buy_food_and_light_1(void) {
   int room; /* the room the player is in            */
@@ -1256,7 +1247,6 @@ torch at 32 and the lantern at 33), the price is taken from the gold
 STANOND), a room that already holds 15 items (+0x0C of the room record) and
 too little gold. A name that is not on the list gets the last text. Any
 other command returns 1.
-Original address: 3:216D.
 */
 int buy_food_and_light_2(void) {
   int room; /* the room the player is in            */
@@ -1363,7 +1353,6 @@ torch at 32 and the lantern at 33), the price is taken from the gold
 STANOND), a room that already holds 15 items (+0x0C of the room record) and
 too little gold. A name that is not on the list gets the last text. Any
 other command returns 1.
-Original address: 3:245B.
 */
 int buy_food_and_light_3(void) {
   int room; /* the room the player is in            */
@@ -1466,7 +1455,6 @@ price is taken from the gold (gold) and the load figure (weight) falls by
 0.1. Refused, in this order: a player turned to stone (stone, STANOND), a
 room that already holds 15 items and too little gold. Any other name gets
 the last text. Any other command returns 1.
-Original address: 3:2749.
 */
 int buy_lockpick_in_shop_1(void) {
   int room; /* the room the player is in            */
@@ -1519,7 +1507,6 @@ room, the price is taken from the gold (gold) and the load figure (weight)
 falls by 0.1. Refused, in this order: a player turned to stone (stone,
 STANOND), a room that already holds 15 items and too little gold. Any other
 name gets the last text. Any other command returns 1.
-Original address: 3:28EA.
 */
 int buy_lockpick_in_shop_2(void) {
   int room; /* the room the player is in            */
@@ -1574,7 +1561,6 @@ by a hundredth of it (the weight of the gold), the beggar's thanks BEGGR3
 are printed and a quarter of the gift is added to the long exp (the
 experience). A word other than "gold" gets BEGGR4. Any other
 command returns 1.
-Original address: 3:2A8B.
 */
 int donate_gold_to_beggar(void) {
   long gold; /* the gold offered                     */
@@ -1620,7 +1606,6 @@ The room routine of the drinking fountain: when the player has typed "drink
 water" (typed_drink_water) the text TPIDW is printed and the hit points
 (hitpts) are made up to the maximum (hitmax). Returns 0 when it handled the
 command, else 1.
-Original address: 3:2C48.
 */
 int drink_from_fountain(void) {
   setmbk(vmb);
@@ -1636,7 +1621,6 @@ int drink_from_fountain(void) {
 /*
 Did the player type "drink water"? Returns 1 when the first word is "drink"
 and the second is "water", else 0.
-Original address: 3:2CAE.
 */
 STATIC int typed_drink_water(void) {
   drop_article_words();
@@ -1653,7 +1637,6 @@ the room as the way back (keyroom, GLOWKY); rubbing it again takes the
 player back to that room, prints KEYY01, uses the disk up (the item in the
 pack at lootno, its weight +0x14 taken off the load figure weight) and
 forgets the room.
-Original address: 3:2D24.
 */
 void disk_return_room(void) {
   setmbk(vmb);
@@ -1690,7 +1673,6 @@ wielded bit (0x10) is refused (DEARMF) while it is the weapon in hand
 goes: it leaves the pack, its weight (+0x14) comes off the load figure
 (weight) and a torch (item 32) or lantern (item 33) is put out (torch,
 lantern).
-Original address: 3:2E1B.
 */
 void toss_item_command(void) {
   drop_article_words();
@@ -1975,7 +1957,6 @@ in steps: class 2 from 5000, 3 from 15000, 4 from 30000, 5 from 45000 and
 6 from 60000; below 5000 it is class 1.  In the oldest class the player
 dies of old age (OLDAGE and make_player_ghost) once the counter reaches a
 random number from 60000 to 64000.
-Original address: 3:39F4.
 */
 void update_player_age_class(void) {
   long a; /* the age at which the player dies     */
@@ -2012,7 +1993,6 @@ player a point of dexbon.  The change of level itself is made in the
 training centre (the next routine).  Demo limit: in the demo version
 (is_registered == 0) a level 5 player cannot go higher.  Returns 1 when the
 command is not "train me".
-Original address: 3:3BE5.
 */
 int train_me_command(void) {
   int gain; /* (sic) stored, never read */
@@ -2194,7 +2174,6 @@ The change of level: in a training centre (room 15 or room 579) the
 training is handed on to the school of the player's class (3:55B5);
 anywhere else the player is told that he must train in a training centre
 (NOTRNHR).
-Original address: 3:4266.
 */
 STATIC void start_training_in_center(void) {
   setmbk(vmb);
@@ -2214,7 +2193,6 @@ amount (more than the pack or the account holds, or nothing) is answered
 with "how much??".  Demo limit: in the demo version
 (is_registered == 0) each of the three commands only says that the bank is
 closed.  Returns 1 for any other command.
-Original address: 3:42CA.
 */
 int bank_teller_1(void) {
   long amount; /* the amount typed after the command   */
@@ -2277,7 +2255,6 @@ int bank_teller_1(void) {
 /*
 The second bank teller, a twin of the first with the messages of its own
 banker.
-Original address: 3:45B4.
 */
 int bank_teller_2(void) {
   long amount; /* the amount typed after the command   */
@@ -2340,7 +2317,6 @@ int bank_teller_2(void) {
 /*
 The third bank teller, a twin of the first with the messages of its own
 banker.
-Original address: 3:489E.
 */
 int bank_teller_3(void) {
   long amount; /* the amount typed after the command   */
@@ -2409,7 +2385,6 @@ of the item table in the pack; every skill rank is set to 14 and its total (the
 longs at archery_exp .. psionic_exp) to 4096900. The record is saved to the
 player file. Demo limit: the demo version (is_registered == 0) refuses with a
 fixed text. A sysop who is a god already is told so; anyone else gets "??".
-Original address: 3:4B88.
 */
 void make_sysop_a_god(void) {
   setmbk(vmb);
@@ -2496,7 +2471,6 @@ points and spell points, level 1, abilities 18, 12, 10, 15, 11, 13, roll
 is saved.  Demo limit: the demo version (is_registered == 0) refuses with the
 same fixed text.  A sysop who is mortal already is told so; anyone else
 gets "??".
-Original address: 3:5020.
 */
 void make_sysop_mortal(void) {
   setmbk(vmb);
@@ -2570,7 +2544,6 @@ void make_sysop_mortal(void) {
 /*
 3:53B6  The sysop's move command: the sysop moves to the room whose
 number is typed (margv[1]).
-Original address: 3:53B6.
 */
 void sysop_go_to_room(void) {
   int i;    /* the room to go to                    */
@@ -2591,7 +2564,6 @@ void sysop_go_to_room(void) {
 /*
 3:545A  The sysop's fetch command: the sysop brings the other player
 (oadvtr) to the sysop's room.
-Original address: 3:545A.
 */
 void sysop_fetch_player(void) {
   int i;    /* the room of the other player         */
@@ -2612,7 +2584,6 @@ void sysop_fetch_player(void) {
 /*
 3:54F6  The sysop's item command: puts the item whose number is typed
 (margv[1]) into the sysop's room.
-Original address: 3:54F6.
 */
 void sysop_put_item_in_room(void) {
   int i;    /* the item number                      */
@@ -2636,7 +2607,6 @@ the player (TRANME) and adds them.  Class 8 uses its own hit point die and
 loses a point of armour class; classes 3 and 4 gain spell points, class 3
 more for wis above 15 and class 4 more for iq above 15; con above
 15 adds to the hit points.
-Original address: 3:55B5.
 */
 STATIC void gain_level_points(void) {
   int a; /* hit points gained, 3 to 11           */
@@ -2687,7 +2657,6 @@ or in the pack, "look <monster>" describes a monster and how hurt it is,
 and "look <player>" describes another player (and, for a sysop, his
 account). With nothing typed the room is shown again with the items that
 lie in it. Demo limits: none.
-Original address: 3:57D6.
 */
 void look_command(void) {
   int roll; /* a die for the sky, 1 to 6          */
