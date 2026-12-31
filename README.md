@@ -10,11 +10,11 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **DLL / Binary ID(s)** | `CPTDAWN.DLL` |
 | **Version(s)** | 1.0 |
 | **DOS Platform** | Yes (BC++ 3.1 NE16) |
-| **NT Platform** | No |
-| **DOS Byte-Exact** | Whole-DLL Exact |
-| **NT Byte-Exact** | N/A |
+| **NT Platform** | Yes (BC++ 5.0 PE32, Worldgroup 3.x NT port) |
+| **DOS Byte-Exact** | Whole-DLL Exact (`byte-exact-1.0` tag) |
+| **NT Byte-Exact** | New Port (Worldgroup 3.x NT) |
 | **Humanization** | Full |
-| **Source Unification** | DOS-only (byte-exact) |
+| **Source Unification** | Unified (`dos/SRC/` + `nt/` with `#ifdef GCWINNT`) |
 | **Support Utilities** | None |
 
 ## Build & Verification
@@ -27,6 +27,12 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+### Worldgroup 3.x NT Port (`nt/`)
+
+- Builds a native 32-bit `CPTDAWN.DLL` (exporting `_init__dawn`) with Borland C++ 5.0 (`BCC32` + `TLINK32`) via `python3 build.py --target nt` (or `nt/BUILD.BAT` on Windows).
+- Uses `#ifdef GCWINNT` guards in `dos/SRC/DAWN.H` and `dos/SRC/DAWN.C` (`#pragma pack(push, 1)` + 16-bit `BTVINT` fields in `struct advent`, `HMCVFILE` message handles) and `nt/wg3_compat.c` (Btrieve-to-DFA wrappers + compile-time `sizeof(struct advent) == 616` assertion) to preserve exact on-disk compatibility with `CPTDPLYR.DAT` (584-byte Btrieve record length, 616-byte in-memory struct) and 256-line safety (`alczer(nterms * sizeof(struct advent))`, `uacoff()`).
+- See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the drop-in sysop release manifest and installation instructions.
 
 ## Known Original Bugs & DOS/NT Notes
 

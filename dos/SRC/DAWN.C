@@ -252,8 +252,13 @@ struct advrroom* advrrms;  /* 04B1  the room array                  */
 struct advrroom* advlptr;  /* 04AD  the current room                */
 struct advrroom* oadvlptr; /* 04A9  a room pointer                  */
 struct advrroom* malptr;   /* 04A5  a second room pointer           */
+#ifdef GCWINNT
+HMCVFILE vmb;              /* 04A1  CPTDTXT.MCV, the game texts     */
+HMCVFILE vlmb;             /* 049D  CPTDRMS.MCV, the room texts     */
+#else
 FILE* vmb;                 /* 04A1  CPTDTXT.MCV, the game texts     */
 FILE* vlmb;                /* 049D  CPTDRMS.MCV, the room texts     */
+#endif
 int unused_049b;           /* 049B  (never used)                    */
 int unused_0499;           /* 0499  (never used)                    */
 int lootno;                /* 0497  a counter                       */

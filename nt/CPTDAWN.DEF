@@ -1,0 +1,3 @@
+LIBRARY CPTDAWN
+EXPORTS
+    _init__dawn @1

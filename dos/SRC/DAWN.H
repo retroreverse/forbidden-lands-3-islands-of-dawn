@@ -37,6 +37,15 @@
 #ifndef DAWN_H
 #define DAWN_H
 
+#ifdef GCWINNT
+#ifndef STATIC
+#define STATIC static
+#endif
+typedef short BTVINT;
+#else
+typedef int BTVINT;
+#endif
+
 /*--- flag bits ------------------------------------------------------------*/
 
 #define INSMEM 0x00000001L /* the carried items are held as pointers  */
@@ -72,59 +81,62 @@ unk_0x1A6 are only set, unk_0x1F8 only cleared, unk_0x92, unk_0x1A8,
 unk_0x1F4 and unk_0x24E never touched.  The monster record keeps unk_0x12
 for the same reason.
 */
+#ifdef GCWINNT
+#pragma pack(push, 1)
+#endif
 struct advent {
   char uidnam[30];          /* +0x00  account user-id, the key           */
   char secnam[30];          /* +0x1E  the character name                 */
   char uidcopy[30];         /* +0x3C  copy of the user-id, only written  */
   char tempnam[30];         /* +0x5A  the name others see                */
   unsigned long exp;        /* +0x78  experience points                  */
-  int station;              /* +0x7C  the channel: usrnum is stored here */
+  BTVINT station;           /* +0x7C  the channel: usrnum is stored here */
                             /*   at login (1:080A); 91 sites push it     */
-  int score;                /* +0x7E  points that rank the Best Player   */
-  int str;                  /* +0x80  strength, bonus in strbon          */
-  int dex;                  /* +0x82  dexterity, bonus in dexbon         */
-  int iq;                   /* +0x84  intelligence                       */
-  int wis;                  /* +0x86  wisdom                             */
-  int cha;                  /* +0x88  charisma                           */
-  int con;                  /* +0x8A  constitution                       */
-  int unk_0x8C;             /* +0x8C  word, 1 in a new record (1:1325),  */
+  BTVINT score;             /* +0x7E  points that rank the Best Player   */
+  BTVINT str;               /* +0x80  strength, bonus in strbon          */
+  BTVINT dex;               /* +0x82  dexterity, bonus in dexbon         */
+  BTVINT iq;                /* +0x84  intelligence                       */
+  BTVINT wis;               /* +0x86  wisdom                             */
+  BTVINT cha;               /* +0x88  charisma                           */
+  BTVINT con;               /* +0x8A  constitution                       */
+  BTVINT unk_0x8C;          /* +0x8C  word, 1 in a new record (1:1325),  */
                             /*   no other use                            */
-  int level;                /* +0x8E  the level, 1 in a new record       */
+  BTVINT level;             /* +0x8E  the level, 1 in a new record       */
                             /*   (1:1279); 48 uses                       */
-  int hometown;             /* +0x90  index of place_names               */
-  int unk_0x92;             /* +0x92  never used, not even cleared       */
-  int class;                /* +0x94  index of the class names           */
+  BTVINT hometown;          /* +0x90  index of place_names               */
+  BTVINT unk_0x92;          /* +0x92  never used, not even cleared       */
+  BTVINT class;             /* +0x94  index of the class names           */
                             /*   class_names (176 uses), 1 in a new      */
                             /*   record                                  */
-  int align;                /* +0x96  index of the alignment names       */
+  BTVINT align;             /* +0x96  index of the alignment names       */
                             /*   alines, 1 in a new record               */
-  int advrroom;             /* +0x98  the number of the room the player  */
+  BTVINT advrroom;          /* +0x98  the number of the room the player  */
                             /*   is in (496 uses), -1 in a new record;   */
                             /*   the room is rooms[advrroom]             */
-  int pgproom;              /* +0x9A  a second room number, the room the */
+  BTVINT pgproom;           /* +0x9A  a second room number, the room the */
                             /*   player returns to at login (1:08CA      */
                             /*   reads rooms[pgproom])                   */
-  int AC;                   /* +0x9C  armour class, 10 in a new record   */
+  BTVINT AC;                /* +0x9C  armour class, 10 in a new record   */
                             /*   (1:12C6)                                */
-  int sex;                  /* +0x9E  index of the sex names sexx        */
-  int age;                  /* +0xA0  index of the age names olds,       */
+  BTVINT sex;               /* +0x9E  index of the sex names sexx        */
+  BTVINT age;               /* +0xA0  index of the age names olds,       */
                             /*   1 in a new record                       */
   long agectr;              /* +0xA2  long, 0 in a new record: counted   */
                             /*   up (add/adc) as the game runs, the age  */
                             /*   counter                                 */
-  int armor;                /* +0xA6  index of the armour names          */
+  BTVINT armor;             /* +0xA6  index of the armour names          */
                             /*   armours, 1 in a new record              */
-  int weapon;               /* +0xA8  index of the weapon names          */
+  BTVINT weapon;            /* +0xA8  index of the weapon names          */
                             /*   wepons (257 uses), 0 in a new           */
                             /*   record                                  */
-  int shield;               /* +0xAA  index of the shield names          */
+  BTVINT shield;            /* +0xAA  index of the shield names          */
                             /*   shealds                                 */
-  int glove;                /* +0xAC  index of the glove names           */
+  BTVINT glove;             /* +0xAC  index of the glove names           */
                             /*   glove_names                             */
-  int minhit;               /* +0xAE  low value of the blow dice (set    */
+  BTVINT minhit;            /* +0xAE  low value of the blow dice (set    */
                             /*   with maxhit, pushed as arguments)       */
-  int maxhit;               /* +0xB0  high value of the blow dice        */
-  int monnum;               /* +0xB2  the number of the monster being    */
+  BTVINT maxhit;            /* +0xB0  high value of the blow dice        */
+  BTVINT monnum;            /* +0xB2  the number of the monster being    */
                             /*   fought, 0 in a new record               */
   long flags;               /* +0xB4  long of bit flags (or / and); no   */
                             /*   sign test                               */
@@ -133,95 +145,95 @@ struct advent {
                             /*   record (1:12BC)                         */
   long bank;                /* +0xBC  the gold in the bank (added and    */
                             /*   subtracted by 12 sites)                 */
-  int nploots;              /* +0xC0  how many items are carried (list   */
+  BTVINT nploots;           /* +0xC0  how many items are carried (list   */
                             /*   one, at most 15)                        */
   struct loot* gploots[15]; /* +0xC2  the carried items: far pointers    */
                             /*   into the item table; as item numbers    */
                             /*   (x32) while the record is saved         */
-  int lootval[15];          /* +0xFE  a value kept for each carried item */
+  BTVINT lootval[15];       /* +0xFE  a value kept for each carried item */
                             /*   (copied with the items)                 */
-  int nlocker;              /* +0x11C  how many items the locker holds   */
+  BTVINT nlocker;           /* +0x11C  how many items the locker holds   */
   struct loot* locker[20];  /* +0x11E  the locker items: far pointers    */
                             /*   into the item table, turned to item     */
                             /*   numbers like the first                  */
-  int lockval[20];          /* +0x16E  a value kept per locker item      */
-  int hitpts;               /* +0x196  hit points, 1 in a new record;    */
+  BTVINT lockval[20];       /* +0x16E  a value kept per locker item      */
+  BTVINT hitpts;            /* +0x196  hit points, 1 in a new record;    */
                             /*   178 uses                                */
-  int hitmax;               /* +0x198  hit point maximum, 1 in a new     */
+  BTVINT hitmax;            /* +0x198  hit point maximum, 1 in a new     */
                             /*   record                                  */
-  int hitsav;               /* +0x19A  a saved hit point maximum, 1 in a */
+  BTVINT hitsav;            /* +0x19A  a saved hit point maximum, 1 in a */
                             /*   new record                              */
-  int spts;                 /* +0x19C  spell points, 0 in a new record   */
-  int sptmax;               /* +0x19E  spell point maximum, 0 in a new   */
+  BTVINT spts;              /* +0x19C  spell points, 0 in a new record   */
+  BTVINT sptmax;            /* +0x19E  spell point maximum, 0 in a new   */
                             /*   record                                  */
-  int roll;                 /* +0x1A0  creation step; 10 after home      */
-  int mood1;                /* +0x1A2  1 shows room 501, with stars      */
-  int mood2;                /* +0x1A4  1 shows room 502, with tildes     */
-  int unk_0x1A6;            /* +0x1A6  word, only set to 0 for a new     */
+  BTVINT roll;              /* +0x1A0  creation step; 10 after home      */
+  BTVINT mood1;             /* +0x1A2  1 shows room 501, with stars      */
+  BTVINT mood2;             /* +0x1A4  1 shows room 502, with tildes     */
+  BTVINT unk_0x1A6;         /* +0x1A6  word, only set to 0 for a new     */
                             /*   record                                  */
-  int unk_0x1A8[6];         /* +0x1A8  never used                        */
-  int damned;               /* +0x1B4  5 is damned (alignment goes to 5) */
-  int god;                  /* +0x1B6  1 for a sysop made a god          */
-  int ghost;                /* +0x1B8  1 when the character is dead      */
-  int poison;               /* +0x1BA  hit points lost at each step      */
-  int cloak;                /* +0x1BC  index of cloak_names worn, 0 none */
-  int bracelet;             /* +0x1BE  bracelet worn: 1 or 2, 0 none     */
-  int neck;                 /* +0x1C0  neck piece worn: 1 to 4, 0 none   */
-  int armordes;             /* +0x1C2  description message of the armour */
-  int wepdes;               /* +0x1C4  description message of the weapon */
-  int cloakdes;             /* +0x1C6  description message of the cloak  */
-  int glovedes;             /* +0x1C8  description message of the gloves */
-  int bracedes;             /* +0x1CA  description of the bracelet       */
-  int neckdes;              /* +0x1CC  description of the neck piece     */
-  int stammax;              /* +0x1CE  the stamina limit                 */
-  int shielddes;            /* +0x1D0  description message of the shield */
-  int wtmax;                /* +0x1D2  the most the player can carry     */
-  int helm;                 /* +0x1D4  helmet worn: 1 or 2, 0 none       */
-  int weight;               /* +0x1D6  the weight carried                */
-  int keyroom;              /* +0x1D8  the disk's way-back room          */
-  int armtmr;               /* +0x1DA  timer of the armour spell         */
-  int strtmr;               /* +0x1DC  timer of the strength spell       */
-  int sleeptmr;             /* +0x1DE  timer of sleep                    */
-  int stuntmr;              /* +0x1E0  timer of the stun                 */
-  int statpts;              /* +0x1E2  ability points left to spend      */
-  int qikkie;               /* +0x1E4  a counter zeroed when the record  */
+  BTVINT unk_0x1A8[6];      /* +0x1A8  never used                        */
+  BTVINT damned;            /* +0x1B4  5 is damned (alignment goes to 5) */
+  BTVINT god;               /* +0x1B6  1 for a sysop made a god          */
+  BTVINT ghost;             /* +0x1B8  1 when the character is dead      */
+  BTVINT poison;            /* +0x1BA  hit points lost at each step      */
+  BTVINT cloak;             /* +0x1BC  index of cloak_names worn, 0 none */
+  BTVINT bracelet;          /* +0x1BE  bracelet worn: 1 or 2, 0 none     */
+  BTVINT neck;              /* +0x1C0  neck piece worn: 1 to 4, 0 none   */
+  BTVINT armordes;          /* +0x1C2  description message of the armour */
+  BTVINT wepdes;            /* +0x1C4  description message of the weapon */
+  BTVINT cloakdes;          /* +0x1C6  description message of the cloak  */
+  BTVINT glovedes;          /* +0x1C8  description message of the gloves */
+  BTVINT bracedes;          /* +0x1CA  description of the bracelet       */
+  BTVINT neckdes;           /* +0x1CC  description of the neck piece     */
+  BTVINT stammax;           /* +0x1CE  the stamina limit                 */
+  BTVINT shielddes;         /* +0x1D0  description message of the shield */
+  BTVINT wtmax;             /* +0x1D2  the most the player can carry     */
+  BTVINT helm;              /* +0x1D4  helmet worn: 1 or 2, 0 none       */
+  BTVINT weight;            /* +0x1D6  the weight carried                */
+  BTVINT keyroom;           /* +0x1D8  the disk's way-back room          */
+  BTVINT armtmr;            /* +0x1DA  timer of the armour spell         */
+  BTVINT strtmr;            /* +0x1DC  timer of the strength spell       */
+  BTVINT sleeptmr;          /* +0x1DE  timer of sleep                    */
+  BTVINT stuntmr;           /* +0x1E0  timer of the stun                 */
+  BTVINT statpts;           /* +0x1E2  ability points left to spend      */
+  BTVINT qikkie;            /* +0x1E4  a counter zeroed when the record  */
                             /*   is saved at hangup (1:17DF); 25 uses    */
                             /*   (mov, cmp, inc)                         */
-  int help_state;           /* +0x1E6  1 while the spell book is shown   */
-  int food;                 /* +0x1E8  the food level, 180 in a new      */
+  BTVINT help_state;        /* +0x1E6  1 while the spell book is shown   */
+  BTVINT food;              /* +0x1E8  the food level, 180 in a new      */
                             /*   record (1:1457), counted down (4:2109   */
                             /*   reports it)                             */
-  int stone;                /* +0x1EA  1 when turned to stone            */
-  int blind;                /* +0x1EC  blindness timer                   */
-  int stamina;              /* +0x1EE  the stamina                       */
-  int toll;                 /* +0x1F0  toll state: 1 or 2                */
-  int resting;              /* +0x1F2  1 or more while resting           */
-  int unk_0x1F4;            /* +0x1F4  never used                        */
-  int infratmr;             /* +0x1F6  timer of infravision              */
-  int unk_0x1F8;            /* +0x1F8  word, only cleared (with the      */
+  BTVINT stone;             /* +0x1EA  1 when turned to stone            */
+  BTVINT blind;             /* +0x1EC  blindness timer                   */
+  BTVINT stamina;           /* +0x1EE  the stamina                       */
+  BTVINT toll;              /* +0x1F0  toll state: 1 or 2                */
+  BTVINT resting;           /* +0x1F2  1 or more while resting           */
+  BTVINT unk_0x1F4;         /* +0x1F4  never used                        */
+  BTVINT infratmr;          /* +0x1F6  timer of infravision              */
+  BTVINT unk_0x1F8;         /* +0x1F8  word, only cleared (with the      */
                             /*   weapon state magicwep and wepcnt)       */
-  int magicwep;             /* +0x1FA  1 while a special weapon is held  */
-  int wepcnt;               /* +0x1FC  blows struck with that weapon     */
-  int wepkind;              /* +0x1FE  item number of the weapon held    */
-  int area;                 /* +0x200  index of area_names               */
-  int invtmr;               /* +0x202  timer of invisibility, hiding     */
-  int night;                /* +0x204  1 from dusk to dawn               */
-  int torch;                /* +0x206  torch counter; -1 burnt out       */
-  int lantern;              /* +0x208  lantern counter; -1 burnt out     */
-  int reflect;              /* +0x20A  1 when the gaze is reflected      */
-  int feather;              /* +0x20C  1 while a feather fall lasts      */
-  int feathtmr;             /* +0x20E  feather fall timer                */
-  int helmdes;              /* +0x210  description message of the helmet */
-  int queststep;            /* +0x212  the step of the quest chain       */
-  int questgive;            /* +0x214  items handed over in the quest    */
-  int missile;              /* +0x216  1 to 4 for a ranged weapon        */
-  int fight_rank;           /* +0x218  rank of the fighting skill        */
-  int archery_rank;         /* +0x21A  rank of the archery skill         */
-  int thief_rank;           /* +0x21C  rank of the thief skill           */
-  int martial_rank;         /* +0x21E  rank of the martial-arts skill    */
-  int priest_rank;          /* +0x220  rank of the priest skill          */
-  int wizard_rank;          /* +0x222  rank of the wizard skill          */
-  int psionic_rank;         /* +0x224  rank of the psionic skill         */
+  BTVINT magicwep;          /* +0x1FA  1 while a special weapon is held  */
+  BTVINT wepcnt;            /* +0x1FC  blows struck with that weapon     */
+  BTVINT wepkind;           /* +0x1FE  item number of the weapon held    */
+  BTVINT area;              /* +0x200  index of area_names               */
+  BTVINT invtmr;            /* +0x202  timer of invisibility, hiding     */
+  BTVINT night;             /* +0x204  1 from dusk to dawn               */
+  BTVINT torch;             /* +0x206  torch counter; -1 burnt out       */
+  BTVINT lantern;           /* +0x208  lantern counter; -1 burnt out     */
+  BTVINT reflect;           /* +0x20A  1 when the gaze is reflected      */
+  BTVINT feather;           /* +0x20C  1 while a feather fall lasts      */
+  BTVINT feathtmr;          /* +0x20E  feather fall timer                */
+  BTVINT helmdes;           /* +0x210  description message of the helmet */
+  BTVINT queststep;         /* +0x212  the step of the quest chain       */
+  BTVINT questgive;         /* +0x214  items handed over in the quest    */
+  BTVINT missile;           /* +0x216  1 to 4 for a ranged weapon        */
+  BTVINT fight_rank;        /* +0x218  rank of the fighting skill        */
+  BTVINT archery_rank;      /* +0x21A  rank of the archery skill         */
+  BTVINT thief_rank;        /* +0x21C  rank of the thief skill           */
+  BTVINT martial_rank;      /* +0x21E  rank of the martial-arts skill    */
+  BTVINT priest_rank;       /* +0x220  rank of the priest skill          */
+  BTVINT wizard_rank;       /* +0x222  rank of the wizard skill          */
+  BTVINT psionic_rank;      /* +0x224  rank of the psionic skill         */
   long archery_exp;         /* +0x226  experience total, archery skill   */
   long fight_exp;           /* +0x22A  experience total, fighting skill  */
   long thief_exp;           /* +0x22E  experience total, thief skill     */
@@ -229,14 +241,17 @@ struct advent {
   long wizard_exp;          /* +0x236  experience total, wizard skill    */
   long priest_exp;          /* +0x23A  experience total, priest skill    */
   long psionic_exp;         /* +0x23E  experience total, psionic skill   */
-  int destroyed;            /* +0x242  1 when destroyed for good         */
-  int strbon;               /* +0x244  strength bonus                    */
-  int dexbon;               /* +0x246  dexterity bonus                   */
-  int blows;                /* +0x248  blows counter of a warrior        */
-  int broken;               /* +0x24A  1 when the weapon is broken       */
-  int drunk;                /* +0x24C  drunkenness counter               */
-  int unk_0x24E[13];        /* +0x24E  never used                        */
+  BTVINT destroyed;         /* +0x242  1 when destroyed for good         */
+  BTVINT strbon;            /* +0x244  strength bonus                    */
+  BTVINT dexbon;            /* +0x246  dexterity bonus                   */
+  BTVINT blows;             /* +0x248  blows counter of a warrior        */
+  BTVINT broken;            /* +0x24A  1 when the weapon is broken       */
+  BTVINT drunk;             /* +0x24C  drunkenness counter               */
+  BTVINT unk_0x24E[13];     /* +0x24E  never used                        */
 };
+#ifdef GCWINNT
+#pragma pack(pop)
+#endif
 
 /*
 The room record, 100 bytes, 651 of them behind advrrms (the stride 0x64
@@ -496,14 +511,22 @@ extern int lootno;  /* item slot */
 +0x049D: the message file CPTDRMS.MCV (room texts): the argument of
 setmbk, opened by opnmsg at 1:06E4, 32 uses in DAWNMINE,DAWNUTL
 */
+#ifdef GCWINNT
+extern HMCVFILE vlmb;  /* room description catalog */
+#else
 extern FILE* vlmb;  /* room description catalog */
+#endif
 
 /*
 +0x04A1: the message file CPTDTXT.MCV (game texts): the argument of
 setmbk, opened by opnmsg at 1:06D1, 205 uses in DAWNCOMB,DAWNCOMM,DAWNMAP,
 DAWNMINE,DAWNMONS,DAWNROUT,DAWNTIME,DAWNUTL,DAWNZAP
 */
+#ifdef GCWINNT
+extern HMCVFILE vmb;  /* game text catalog */
+#else
 extern FILE* vmb;  /* game text catalog */
+#endif
 
 /*
 +0x04A5: a room pointer, set to &rooms[n] (04B1 plus n times 100) and
@@ -797,5 +820,21 @@ void kill_me_command(void);                                    /* 11:2873 */
 void choose_character_class(void);                             /* 11:2961 */
 void choose_home_area(void);                                   /* 11:2F2C */
 void spend_ability_points(void);                               /* 11:33F2 */
+
+#ifdef GCWINNT
+/* Btrieve -> DFA compatibility wrappers (implemented in nt/wg3_compat.c) */
+DFAFILE *opnbtv(char *fn, int sz);
+void setbtv(DFAFILE *fp);
+void rstbtv(void);
+void insbtv(void *buf);
+void updbtv(void *buf);
+void delbtv(void);
+void clsbtv(DFAFILE *fp);
+int qrybtv(void *key, int knum, int op);
+void getbtv(void *buf, void *key, int knum, int op);
+int obtbtv(void *buf, void *key, int knum, int op);
+long absbtv(void);
+void gabbtv(void *buf, long pos, int key);
+#endif
 
 #endif
