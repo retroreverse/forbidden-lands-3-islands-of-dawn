@@ -76,6 +76,7 @@ unless the system user is invisible or invtmr is above 1.
 This is the twin of enter_room (11:18B9), which lets the holder of the
 sysop key see in the dark; here the player's class 6 does.
 */
+/* Apply class restrictions when entering a dark room. */
 void enter_room_dark_by_class(int room,           /*   the room entered           */
                               struct advent* plr, /*   the player's record */
                               char* enttxt) /*   how he came: "walked in" ... */
@@ -207,12 +208,13 @@ after "M: ", one, two, or a comma separated list.  A monster's kind
 room's list, not from the visible one, so with an unseen monster in the
 room a mark can belong to the wrong name.
 */
+/* List visible monsters. */
 void list_visible_monsters(int roomno) /*   the room */
 {
   int i, ntcrps, nccrps;
-  struct advrroom* crproom;
-  struct creep** loccrps;
-  struct creep* vscrps[6];
+  struct advrroom* crproom;  /* monster location */
+  struct creep** loccrps;  /* monsters present in the room */
+  struct creep* vscrps[6];  /* vscrps table */
 
   /* the monsters of the room */
   crproom = &advrrms[roomno];
@@ -327,6 +329,7 @@ player carries.  A dead player carries nothing (the flag ghost is 1);
 the classes 3 and 4 add their spellbook to the list.  The list ends the
 line and the text is sent.  Called with the current player's record.
 */
+/* Display the pack screen. */
 STATIC void show_pack_screen(void) {
   setmbk(vmb);
   prfmsg(INURPAK);
@@ -352,12 +355,13 @@ pieces".  The line is ended.
 (sic) The gold printed is that of the current player, not of the player
 passed in.
 */
+/* List pack items. */
 STATIC void list_pack_items(
     struct advent* plr, /*   the player whose things are listed */
     int you)            /*   not zero to add the gold           */
 {
-  struct loot** gploots;
-  int nloots, i;
+  struct loot** gploots;  /* carried item pointers */
+  int nloots, i;  /* item count */
 
   gploots = plr->gploots;
   switch (nloots = plr->nploots) {
@@ -388,12 +392,13 @@ listed, each followed by a comma, and the line ends with " your spellbook
 and N gold pieces" when the second parameter is not zero, else with " and"
 (when the player carries something) and " your spellbook.".
 */
+/* List pack with spellbook. */
 STATIC void list_pack_with_spellbook(
     struct advent* plr, /*   the player whose things are listed */
     int you)            /*   not zero to add the gold           */
 {
-  struct loot** gploots;
-  int nloots, i;
+  struct loot** gploots;  /* carried item pointers */
+  int nloots, i;  /* item count */
 
   gploots = plr->gploots;
   switch (nloots = plr->nploots) {
@@ -431,12 +436,13 @@ trailing one.  When the second parameter is not zero the gold of that
 other player follows as "and N gold pieces"; the line ends with a full
 stop.
 */
+/* List other pack items. */
 STATIC void list_other_pack_items(
     struct advent* plr, /*   the player whose things are listed */
     int you)            /*   not zero to add the gold           */
 {
-  struct loot** gploots;
-  int nloots, i;
+  struct loot** gploots;  /* carried item pointers */
+  int nloots, i;  /* item count */
 
   gploots = plr->gploots;
   switch (nloots = plr->nploots) {
@@ -467,6 +473,7 @@ list.  A dead player (ghost is 1) sees nothing there; with no items in
 the locker (the count at nlocker is 0) the text says so.  The text is sent.
 Called with the current player's record.
 */
+/* Display the locker. */
 STATIC void show_locker(void) {
   setmbk(vmb);
   prfmsg(INURLO);
@@ -485,10 +492,11 @@ Names the items in a player's locker: the count is at nlocker and the list
 of items at +0x11E.  One item is named alone, two with "and" between, more
 than two each followed by a comma.  The line ends with a full stop.
 */
+/* List locker items. */
 STATIC void list_locker_items(struct advent* plr) /*   the player */
 {
-  struct loot** locker;
-  int nitems, i;
+  struct loot** locker;  /* stored possessions */
+  int nitems, i;  /* number of items */
 
   locker = plr->locker;
   switch (nitems = plr->nlocker) {
@@ -515,6 +523,7 @@ is the word typed.  Goes through the records of all the channels, using
 oadvtr and othusn as the cursor.  Returns 1 when one is found (the
 cursor then stays on him), else 0.
 */
+/* Look up a player in the room. */
 int find_player_in_room(char* stg) /*   the name typed                     */
 {
   for (oadvtr = advarr, othusn = 0; othusn < nterms; oadvtr++, othusn++) {
@@ -532,6 +541,7 @@ Is a player of that character name (+0x1E) anywhere in the game?  The
 record is left in oadvtr, the second player pointer.  Returns 1 if
 found.  Players with no room (-1) are not counted.
 */
+/* Look up a player by name. */
 int find_player_by_name(char* stg) /*   the name typed                     */
 {
   for (oadvtr = advarr, othusn = 0; othusn < nterms; oadvtr++, othusn++) {
@@ -547,6 +557,7 @@ Does the player in oadvtr carry that item?  Looks through his first
 list of carried items (count nploots, items from gploots), with lootno as
 the counter.  Nothing calls it.
 */
+/* Check the target inventory for the specified item. */
 STATIC int target_carries_item(struct loot* itum) /*   the item */
 {
   for (lootno = 0; lootno < oadvtr->nploots; lootno++) {
@@ -561,6 +572,7 @@ STATIC int target_carries_item(struct loot* itum) /*   the item */
 Finds an item in a player's pack (the first list, nploots) by name.
 Returns the item, or NULL.
 */
+/* Look up an item in the pack. */
 STATIC struct loot* find_item_in_pack(struct advent* plr, /*   the player */
                                       char* stg)          /*   the name typed          */
 {
@@ -575,6 +587,7 @@ STATIC struct loot* find_item_in_pack(struct advent* plr, /*   the player */
 /*
 Finds an item in the pack of the current player by name.
 */
+/* Look up an item in the active character's pack. */
 struct loot* find_item_in_my_pack(char* stg) /*   the name typed */
 {
   return (find_item_in_pack(advptr, stg));
@@ -584,6 +597,7 @@ struct loot* find_item_in_my_pack(char* stg) /*   the name typed */
 Finds an item in a player's second list (count nlocker, items from +0x11E,
 the locker) by name.  Returns the item, or NULL.
 */
+/* Look up an item in the locker. */
 STATIC struct loot* find_item_in_locker(struct advent* plr, /*   the player */
                                         char* stg) /*   the name typed */
 {
@@ -599,6 +613,7 @@ STATIC struct loot* find_item_in_locker(struct advent* plr, /*   the player */
 Finds an item in the second list of the current player by name.
 Nothing calls it.
 */
+/* Look up an item in the active character's locker. */
 struct loot* find_item_in_my_locker(char* stg) /*   the name typed */
 {
   return (find_item_in_locker(advptr, stg));
@@ -607,6 +622,7 @@ struct loot* find_item_in_my_locker(char* stg) /*   the name typed */
 /*
 Finds an item lying in a room by name.  Returns the item, or NULL.
 */
+/* Look up an item in the room. */
 STATIC struct loot* find_item_in_room(struct advrroom* room, /*   the room */
                                       char* stg) /*   the name typed */
 {
@@ -621,6 +637,7 @@ STATIC struct loot* find_item_in_room(struct advrroom* room, /*   the room */
 /*
 Finds a monster standing in a room by name.  Returns the monster, or NULL.
 */
+/* Look up a monster in the room. */
 STATIC struct creep* find_monster_in_room(
     struct advrroom* room, /*   the room                           */
     char* stg)             /*   the name typed                     */
@@ -636,6 +653,7 @@ STATIC struct creep* find_monster_in_room(
 /*
 A second copy of the monster finder above, the same code word for word.
 */
+/* Look up a monster in the room using the alternate search. */
 STATIC struct creep* find_monster_in_room_2(
     struct advrroom* room, /*   the room                           */
     char* stg)             /*   the name typed                     */
@@ -651,6 +669,7 @@ STATIC struct creep* find_monster_in_room_2(
 /*
 Finds an item lying in the current room by name.  Nothing calls it.
 */
+/* Look up an item here. */
 struct loot* find_item_here(char* stg) /*   the name typed */
 {
   return (find_item_in_room(advlptr, stg));
@@ -659,6 +678,7 @@ struct loot* find_item_here(char* stg) /*   the name typed */
 /*
 Finds a monster in the current room by name.
 */
+/* Look up a monster here. */
 struct creep* find_monster_here(char* stg) /*   the name typed */
 {
   return (find_monster_in_room(advlptr, stg));
@@ -668,6 +688,7 @@ struct creep* find_monster_here(char* stg) /*   the name typed */
 Finds a monster in the current room by name, through the second copy of
 the finder.  Nothing calls it.
 */
+/* Look up a monster here using the alternate search. */
 struct creep* find_monster_here_2(char* stg) /*   the name typed */
 {
   return (find_monster_in_room_2(advlptr, stg));
@@ -677,6 +698,7 @@ struct creep* find_monster_here_2(char* stg) /*   the name typed */
 Takes an item out of a player's pack (the first list): the last item
 moves into the gap, with its value (lootval).
 */
+/* Remove an entry from pack item slots. */
 STATIC void remove_pack_item(
     struct advent* plr, /*   the player                         */
     int lootino)        /*   the number of the item in the pack */
@@ -691,6 +713,7 @@ STATIC void remove_pack_item(
 Takes an item out of the first list of the current player.  The item
 routines call it to use up the item they were given (lootno).
 */
+/* Remove an entry from the active player pack item slots. */
 void remove_my_pack_item(int lootino) /*   the number of the item in the pack */
 {
   remove_pack_item(advptr, lootino);
@@ -700,6 +723,7 @@ void remove_my_pack_item(int lootino) /*   the number of the item in the pack */
 Takes an item out of a player's second list (nlocker): the last item
 moves into the gap, with its value (lockval).
 */
+/* Remove an entry from locker item slots. */
 STATIC void remove_locker_item(
     struct advent* plr, /*   the player                         */
     int lootino)        /*   the number of the item in the list */
@@ -714,6 +738,7 @@ STATIC void remove_locker_item(
 Takes an item out of the second list of the current player.  Nothing
 calls it.
 */
+/* Remove an entry from the active player locker item slots. */
 void remove_my_locker_item(
     int lootino) /*   the number of the item in the list */
 {
@@ -723,6 +748,7 @@ void remove_my_locker_item(
 /*
 Takes an item out of a room: the last item moves into the gap.
 */
+/* Remove an entry from room item slots. */
 STATIC void remove_room_item(
     struct advrroom* room, /*   the room                           */
     int lootino)           /*   the number of the item in the room */
@@ -736,6 +762,7 @@ STATIC void remove_room_item(
 /*
 Takes a monster out of a room: the last monster moves into the gap.
 */
+/* Remove an entry from room monster slots. */
 STATIC void remove_room_monster(
     struct advrroom* room, /*   the room                           */
     int crpino)            /*   the number of the monster in it    */
@@ -749,6 +776,7 @@ STATIC void remove_room_monster(
 /*
 Takes an item out of the current room.
 */
+/* Remove an entry from the current room item slots. */
 void remove_current_room_item(
     int lootino) /*   the number of the item in the room */
 {
@@ -758,6 +786,7 @@ void remove_current_room_item(
 /*
 Takes a monster out of the current room.
 */
+/* Remove an entry from the current room monster slots. */
 void remove_current_room_monster(
     int crpino) /*   the number of the monster in it    */
 {
@@ -768,6 +797,7 @@ void remove_current_room_monster(
 Puts an item into a player's pack (the first list) with the value kept
 for it.
 */
+/* Add an entry to pack item slots. */
 STATIC void put_pack_item(struct advent* plr, /*   the player */
                           struct loot* itum,  /*   the item  */
                           int value) /*   the value kept for the item        */
@@ -779,6 +809,7 @@ STATIC void put_pack_item(struct advent* plr, /*   the player */
 /*
 Puts an item into the pack of the current player.
 */
+/* Add an entry to the active player pack item slots. */
 void put_my_pack_item(struct loot* itum, /*   the item */
                       int value) /*   the value kept for the item        */
 {
@@ -788,6 +819,7 @@ void put_my_pack_item(struct loot* itum, /*   the item */
 /*
 Puts an item into a player's second list with the value kept for it.
 */
+/* Add an entry to locker item slots. */
 STATIC void put_locker_item(struct advent* plr, /*   the player */
                             struct loot* itum,  /*   the item  */
                             int value) /*   the value kept for the item */
@@ -800,6 +832,7 @@ STATIC void put_locker_item(struct advent* plr, /*   the player */
 Puts an item into the second list of the current player.  Nothing calls
 it.
 */
+/* Add an entry to the active player locker item slots. */
 void put_my_locker_item(struct loot* itum, /*   the item */
                         int value) /*   the value kept for the item        */
 {
@@ -809,6 +842,7 @@ void put_my_locker_item(struct loot* itum, /*   the item */
 /*
 Puts an item into a room.
 */
+/* Add an entry to room item slots. */
 void put_room_item(struct advrroom* room, /*   the room */
                    struct loot* itum) /*   the item                           */
 {
@@ -818,6 +852,7 @@ void put_room_item(struct advrroom* room, /*   the room */
 /*
 Puts a monster into a room.
 */
+/* Add an entry to room monster slots. */
 void put_room_monster(struct advrroom* room, /*   the room */
                       struct creep* crp)     /*   the monster     */
 {
@@ -827,6 +862,7 @@ void put_room_monster(struct advrroom* room, /*   the room */
 /*
 Puts an item into the current room.
 */
+/* Add an entry to the current room item slots. */
 void put_current_room_item(struct loot* itum) /*   the item */
 {
   put_room_item(advlptr, itum);
@@ -835,6 +871,7 @@ void put_current_room_item(struct loot* itum) /*   the item */
 /*
 Puts a monster into the current room.  Nothing calls it.
 */
+/* Add an entry to the current room monster slots. */
 STATIC void put_current_room_monster(struct creep* crp) /*   the monster */
 {
   put_room_monster(advlptr, crp);
@@ -844,15 +881,17 @@ STATIC void put_current_room_monster(struct creep* crp) /*   the monster */
 The default room routine, named by 618 of the 651 rooms of the room
 table: does nothing and answers 1.
 */
+/* Supply the default behavior for rooms without a special handler. */
 int default_room_routine(void) { return (1); }
 
 /*
 Sends what is in the output buffer to every other player in the current
 player's room, then clears it.
 */
+/* Send the message to everyone else in the current room. */
 void send_to_my_room_others(void) {
   int i, room;
-  struct advent* extrgp;
+  struct advent* extrgp;  /* additional gold */
 
   room = advptr->advrroom;
   if (room != -1) {
@@ -869,6 +908,7 @@ void send_to_my_room_others(void) {
 Tells the others in the room "<name> is <text>" (the name at +0x5A), the
 text taking the player's sex word (4:0000).
 */
+/* Broadcast the room message with the possessive pronoun. */
 void tell_room_is_his_her(char* stg) /*   the text, with a %s for the sex    */
 {
   prf("\r%s is %s\r", advptr->tempnam,
@@ -879,6 +919,7 @@ void tell_room_is_his_her(char* stg) /*   the text, with a %s for the sex    */
 /*
 The same with the other sex word (4:0028).  Nothing calls it.
 */
+/* Broadcast the room message with the object pronoun. */
 STATIC void tell_room_is_him_her(
     char* stg) /*   the text, with a %s for the sex    */
 {
@@ -891,10 +932,11 @@ STATIC void tell_room_is_him_her(
 Sends what is in the output buffer to every player in a room, then
 clears it.
 */
+/* Deliver a message to occupants of the specified room. */
 void send_to_room(int room) /*   the room                           */
 {
   int a;
-  struct advent* extrgp;
+  struct advent* extrgp;  /* additional gold */
 
   for (extrgp = advarr, a = 0; a < nterms; extrgp++, a++) {
     if (extrgp->advrroom == room) {
@@ -907,6 +949,7 @@ void send_to_room(int room) /*   the room                           */
 /*
 Shows a message to the current player.  Nothing calls it.
 */
+/* Send the selected catalog message to one player. */
 STATIC void tell_player_message(int sendit) /*   the message number */
 {
   prfmsg(sendit);
@@ -918,6 +961,7 @@ Sends the output buffer to the players in the rooms next to the current
 one, north, south, east and west, when they are not the player's own
 room.
 */
+/* Relay the message to adjacent rooms. */
 void send_to_next_rooms(void) {
   if (advlptr->north != -1 && advlptr->north != advptr->advrroom) {
     send_to_room(advlptr->north);
@@ -952,6 +996,7 @@ its own place:
    is_registered is 0), the four demo-flag tests of this routine.
 Anything else gets the text NOWERT.
 */
+/* Handle the wear command. */
 void wear_command(void) {
   drop_article_words();
   setmbk(vmb);
@@ -1297,6 +1342,7 @@ and the others are told; with a constitution under 14 he also loses his
 pack, his gold and what he wore.  A saved player reappears in room 18,
 confused, and is told so.
 */
+/* Resolve death or revival for the active character. */
 void revive_or_ghost_player(struct advent* plr) /*   the player who is dead */
 {
   int a = throw_dice(1, 6); /* which ability is lost                */
@@ -1536,6 +1582,7 @@ void revive_or_ghost_player(struct advent* plr) /*   the player who is dead */
 2:311C  The current player is dead: he is told, he becomes a ghost (the word
 at ghost is 1) and the words at stone and blind are cleared.
 */
+/* Turn the current character into a ghost. */
 void make_player_ghost(void) {
   setmbk(vmb);
   prfmsg(UISDED);
@@ -1549,6 +1596,7 @@ void make_player_ghost(void) {
 2:318A  The second player is dead: the same as 2:311C for the target of a
 blow or spell (oadvtr).  Nothing calls it.
 */
+/* Turn the targeted character into a ghost. */
 STATIC void make_target_ghost(void) {
   setmbk(vmb);
   prfmsg(UISDED);
@@ -1570,6 +1618,7 @@ Otherwise he is saved; with a constitution under 14 he also loses his pack,
 his gold and what he wore.  A saved player reappears in room 18, confused.
 Nothing calls it.
 */
+/* Resolve death or revival for the target. */
 void revive_or_ghost_target(void) {
   int a = throw_dice(1, 6); /* which ability is lost                */
   int c = throw_dice(1, 3); /* the hit points lost                  */
@@ -1826,6 +1875,7 @@ void revive_or_ghost_target(void) {
 2:3F2D  The skill experience of the current player is halved, for each
 skill whose rank is above 1; then 2:668A runs.
 */
+/* Halve player skill totals. */
 STATIC void halve_player_skill_totals(void) {
   /* the fighting, thief, wizard, martial arts, archery, priest totals */
   if (advptr->fight_rank > 1) {
@@ -1854,6 +1904,7 @@ STATIC void halve_player_skill_totals(void) {
 802): his alignment (align) is set to 5 and the damned flag is cleared.
 Nothing calls it.
 */
+/* Notify the player of damnation. */
 STATIC void tell_player_damned(void) {
   setmbk(vmb);
   if (advptr->damned == 5) {
@@ -1875,6 +1926,7 @@ description text takes the marker characters M, P and $ (a blank for each that
 does not apply); then come the monsters and the other players in the room, and
 the player grows older by one.
 */
+/* Display the room again. */
 int show_room_again(int room, /*   the room to show                   */
                     struct advent* plr) /*   the player's record */
 {
@@ -1968,6 +2020,7 @@ room 501 is shown instead of the room's own (and the blank markers become
 stars); while mood2 is 1 the text of room 502 is shown (with tildes).
 Nothing calls it.
 */
+/* Display the room by mood. */
 int show_room_by_mood(int room, /*   the room to show                   */
                       struct advent* plr) /*   the player's record */
 {
@@ -2120,6 +2173,7 @@ int show_room_by_mood(int room, /*   the room to show                   */
 that is rank 14.  The six twins of the other skills follow in the file
 and differ only in the two fields.  Nothing calls it.
 */
+/* Derive the fight rank from skill points. */
 STATIC void set_fight_rank(void) {
   /* under 500: rank 0 */
   if (advptr->fight_exp < 500L) {
@@ -2189,6 +2243,7 @@ STATIC void set_fight_rank(void) {
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
 */
+/* Derive the thief rank from skill points. */
 STATIC void set_thief_rank(void) {
   /* under 500: rank 0 */
   if (advptr->thief_exp < 500L) {
@@ -2258,6 +2313,7 @@ total (martial_exp, a signed long), by the same bands as 2:48D8: the ranks 0 to
 13 are the bands from 0, 500, 1000, 2000 and so on, each twice the one before,
 up to 4096000; more than that is rank 14. Nothing calls it.
 */
+/* Derive the martial rank from skill points. */
 STATIC void set_martial_rank(void) {
   /* under 500: rank 0 */
   if (advptr->martial_exp < 500L) {
@@ -2327,6 +2383,7 @@ STATIC void set_martial_rank(void) {
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
 */
+/* Derive the archery rank from skill points. */
 STATIC void set_archery_rank(void) {
   /* under 500: rank 0 */
   if (advptr->archery_exp < 500L) {
@@ -2396,6 +2453,7 @@ STATIC void set_archery_rank(void) {
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
 */
+/* Derive the wizard rank from skill points. */
 STATIC void set_wizard_rank(void) {
   /* under 500: rank 0 */
   if (advptr->wizard_exp < 500L) {
@@ -2465,6 +2523,7 @@ STATIC void set_wizard_rank(void) {
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
 */
+/* Derive the psionic rank from skill points. */
 STATIC void set_psionic_rank(void) {
   /* under 500: rank 0 */
   if (advptr->psionic_exp < 500L) {
@@ -2534,6 +2593,7 @@ STATIC void set_psionic_rank(void) {
 are the bands from 0, 500, 1000, 2000 and so on, each twice the one
 before, up to 4096000; more than that is rank 14.  Nothing calls it.
 */
+/* Derive the priest rank from skill points. */
 STATIC void set_priest_rank(void) {
   /* under 500: rank 0 */
   if (advptr->priest_exp < 500L) {
@@ -2602,6 +2662,7 @@ STATIC void set_priest_rank(void) {
 other, with the helpers above.  Called when the damage to a player's
 skills has been applied (2:31F8).
 */
+/* Refresh all skill titles after a change in points. */
 STATIC void set_all_skill_ranks(void) {
   /* the ranks, in the order the original works them out */
   set_priest_rank();
@@ -2626,6 +2687,7 @@ halls (room 15 and room 579; the report starts with the name of the
 hall's master).  Any other word, or a hall report asked for elsewhere, gets the
 "what?" message.
 */
+/* Handle the check command. */
 void check_command(void) {
   drop_filler_words();
   drop_article_words();
@@ -2799,6 +2861,7 @@ game can).  In a room that has a way, the player arrives in the room at its
 other end (the others there see him come) and the others in the room he
 left are told by send_to_room; in any other room there is nothing to climb.
 */
+/* Handle the climb command. */
 void climb_command(void) {
   setmbk(vmb);
   /* dead (ghost is 1) */
@@ -3016,6 +3079,7 @@ a statue, dead or already resting (resting above 0) gets the reason; any
 other player rests once, through 2:77A9, and the resting counter resting
 goes up by 1.  A typed word gets "I don't understand."
 */
+/* Handle the rest command. */
 void rest_command(void) {
   setmbk(vmb);
   if (margc == 1) {
@@ -3052,6 +3116,7 @@ at stammax) and, while the counter poison is above 0, loses that counter
 (after it is lowered by 1) from his hit points.  He is told he is rested
 and shown his hit points (message 594 with a counter, 595 without).
 */
+/* Apply one turn of recovery. */
 STATIC void rest_one_turn(void) {
   setmbk(vmb);
   /* one hit point back, up to the maximum */
@@ -3089,6 +3154,7 @@ next room (the player enters it by enter_room_dark_by_class, the others in the
 room he left are told) and his skill total (thief_exp) grows by the skill rank
 (thief_rank) and by 5 more. In any other room there is nothing to pick.
 */
+/* Handle the picklock command. */
 void picklock_command(void) {
   setmbk(vmb);
   /* dead (ghost is 1) */
@@ -3240,6 +3306,7 @@ number (bands 50-69, 70-151, 152-213, 214-599 and the rest).  A d above 900
 makes the item number 90.  Gold goes into gold, and the gold also adds a
 hundredth of itself to the word weight.
 */
+/* Pick chest lock. */
 STATIC void pick_chest_lock(char* word) {
   int a, b, c, d;
 
@@ -3441,6 +3508,7 @@ room the answer is "Smash what?".
 deadly), and then the roll a gives nothing, gold, an item, or an item and
 gold, by the room (rooms 50 to 599 give more gold and better items).
 */
+/* Handle the smash command. */
 void smash_command(void) {
   int a, b, c, d, e, f, g;
 
@@ -3808,6 +3876,7 @@ from none (the message NOWEPSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (FIGSK01 to FIGSK56).  Called by "check" with the word "weapon".
 */
+/* Display the weapon skill. */
 STATIC void show_weapon_skill(void) {
   setmbk(vmb);
   /* nothing learned yet */
@@ -4047,6 +4116,7 @@ from none (the message NOMAGSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (MAGSK01 to MAGSK56).  Called by "check" with the word "magic".
 */
+/* Display the magic skill. */
 STATIC void show_magic_skill(void) {
   setmbk(vmb);
   /* nothing learned yet */
@@ -4286,6 +4356,7 @@ from none (the message NOPRASK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (PRISK01 to PRISK56).  Called by "check" with the word "prayer".
 */
+/* Display the prayer skill. */
 STATIC void show_prayer_skill(void) {
   setmbk(vmb);
   /* nothing learned yet */
@@ -4525,6 +4596,7 @@ from none (the message NOHANSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (HANSK01 to HANSK56).  Called by "check" with the word "hand".
 */
+/* Display the hand skill. */
 STATIC void show_hand_skill(void) {
   setmbk(vmb);
   /* nothing learned yet */
@@ -4764,6 +4836,7 @@ from none (the message NOTHESK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (THESK01 to THESK56).  Called by "check" with the word "thief".
 */
+/* Display the thief skill. */
 STATIC void show_thief_skill(void) {
   setmbk(vmb);
   /* nothing learned yet */
@@ -5003,6 +5076,7 @@ from none (the message NOMENSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (MENSK01 to MENSK56).  Called by "check" with the word "mental".
 */
+/* Display the mental skill. */
 STATIC void show_mental_skill(void) {
   setmbk(vmb);
   /* nothing learned yet */
@@ -5242,6 +5316,7 @@ from none (the message NOMISSK), under 250, then 250 to 400 and so on up
 past 4096000, and the message of the band the total is in is printed
 (MISSK01 to MISSK56).  Called by "check" with the word "missile".
 */
+/* Display the missile skill. */
 STATIC void show_missile_skill(void) {
   setmbk(vmb);
   /* nothing learned yet */

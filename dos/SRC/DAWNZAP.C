@@ -66,7 +66,7 @@ struct nameflag {
   int flag;   /* +4  0 or 1 (nothing here reads it) */
 };
 
-static struct nameflag namelist[602] = {
+static struct nameflag namelist[602] = {  /* namelist table */
     {"weasel", 0},       {"rat", 0},         {"cat", 0},
     {"lynx", 0},         {"owl", 0},         {"snake", 0},
     {"wolverine", 0},    {"panther", 0},     {"lion", 0},
@@ -274,7 +274,7 @@ static struct nameflag namelist[602] = {
 cast by typing its word, which is also its name here; splrou is the routine
 that casts it.  Then zapptr (1030), a spell pointer that no code reads.
 */
-static struct presto spells[28] = {{"heal", spell_cure_light_wounds},
+static struct presto spells[28] = {{"heal", spell_cure_light_wounds},  /* spell dispatch table */
                                    {"wounds", spell_cause_light_wounds},
                                    {"hammer", spell_spiritual_hammer},
                                    {"light", spell_light},
@@ -303,7 +303,7 @@ static struct presto spells[28] = {{"heal", spell_cure_light_wounds},
                                    {"firestorm", spell_firestorm},
                                    {"meteor", spell_meteor}};
 
-struct presto* zapptr;
+struct presto* zapptr;  /* selected spell entry */
 
 /*
 5:0000  The check every spell starts with.  It tells the player why the
@@ -316,6 +316,7 @@ wisdom (wis) under 11 (NOWIS); a caster of class 4 with intelligence
 (iq) under 11 (NOIQ).  When it can be cast, the routine at 5:6FBF runs
 first.
 */
+/* Check the caster and spell requirements before casting. */
 STATIC int check_can_cast_spell(void) {
   /* the texts of this module */
   setmbk(vmb);
@@ -382,6 +383,7 @@ poisoned (UMBCUR): a priest gets the dice roll (1 to 5) plus the rank, any
 other class the second roll (1 to 6) times the rank.  Hit points are
 hitpts.
 */
+/* Resolve the Cure Light Wounds spell. */
 STATIC void spell_cure_light_wounds(void) {
   int a;    /* the first dice roll, 1 to 5          */
   int b;    /* the second dice roll, 1 to 6         */
@@ -474,6 +476,7 @@ killed is taken out of the room and the caster is given its experience.
 Either kill puts item 92 on the floor of the room when it holds fewer than
 15 items.
 */
+/* Resolve the Cause Light Wounds spell. */
 STATIC void spell_cause_light_wounds(void) {
   int a;    /* the dice roll, 1 to 5                */
   int room; /* the room the caster is in            */
@@ -572,6 +575,7 @@ then the caster takes the experience for the dead player's level (level)
 and the player's gold (gold) is lost.  Either kill puts item 92 on the
 floor of the room when it holds fewer than 15 items.
 */
+/* Resolve the Spiritual Hammer spell. */
 STATIC void spell_spiritual_hammer(void) {
   int a;    /* the dice roll, 1 to 7                */
   int room; /* the room the caster is in            */
@@ -670,6 +674,7 @@ earns 5 plus the rank in experience (exp); any other monster laughs
 do, and a monster killed puts item 92 on the floor of the room when it
 holds fewer than 15 items.
 */
+/* Resolve the Light spell. */
 STATIC void spell_light(void) {
   int a;    /* the dice roll, 1 to 11               */
   int room; /* the room the caster is in            */
@@ -744,6 +749,7 @@ and no spell running (armtmr is 0) it lowers the caster's armour class
 (AC) by 2, sets the spell timer (armtmr) to 11 and earns the caster 10
 plus the priest rank (priest_rank) in experience.  Otherwise the spell fails.
 */
+/* Resolve the Protect spell. */
 STATIC void spell_protect(void) {
   /* the texts of this module */
   setmbk(vmb);
@@ -770,6 +776,7 @@ level than the caster's it adds 2 to the monster's word at +0x30; a monster
 of the caster's level or higher laughs (LAFFATT).  Both arms may step the
 alignment (CHGALI).
 */
+/* Resolve the Stun spell. */
 STATIC void spell_stun(void) {
   int room; /* the room the caster is in            */
 
@@ -843,6 +850,7 @@ test.  It fails for a target who is poisoned (poison equal to 1, NOHLDE),
 turned to stone (stone) or dead (ghost), and for a poisoned caster
 (UMBCUR).  Hit points are hitpts.
 */
+/* Resolve the Cure spell. */
 STATIC void spell_cure(void) {
   int a;    /* the dice roll, 3 to 16               */
   int room; /* the room the caster is in            */
@@ -921,6 +929,7 @@ a monster killed gives the caster its experience before the message.
 Either kill puts item 92 on the floor of the room when it holds fewer
 than 15 items.
 */
+/* Resolve the Slash spell. */
 STATIC void spell_slash(void) {
   int a;    /* the dice roll, 3 to 16               */
   int room; /* the room the caster is in            */
@@ -1016,6 +1025,7 @@ target, and the caster earns 15 plus the priest rank (priest_rank) in
 experience (exp).  With no target ("cast NAME") the caster cures
 himself (UISCUR) for the same experience.  Anything else fails (SPFAILS).
 */
+/* Resolve the Cure Poison spell. */
 STATIC void spell_cure_poison(void) {
   int room; /* the room the caster is in            */
 
@@ -1071,6 +1081,7 @@ the caster earns 20 plus the priest rank (priest_rank) in experience (exp).
 A target who is not stoned only gets the message UWAST.  With no player
 target the spell fails (SPFAILS).
 */
+/* Resolve the Stone To Flesh spell. */
 STATIC void spell_stone_to_flesh(void) {
   int room; /* the room the caster is in            */
 
@@ -1114,6 +1125,7 @@ and CSTHE the target, and the caster earns 20 plus the priest rank
 heals himself (YEROK) for the same experience.  Anything else fails
 (SPFAILS).
 */
+/* Resolve the Megaheal spell. */
 STATIC void spell_megaheal(void) {
   int room; /* the room the caster is in            */
 
@@ -1175,6 +1187,7 @@ points and the caster earns the level plus 25.  Both arms may step the
 alignment (CHGALI) as the other attack spells do, and either kill puts
 item 92 on the floor of the room when it holds fewer than 15 items.
 */
+/* Resolve the Harm spell. */
 STATIC void spell_harm(void) {
   int a;    /* the dice roll, 5 to 81               */
   int room; /* the room the caster is in            */
@@ -1267,6 +1280,7 @@ counter never goes under 10000: it is then set to 11000 and the age index
 (age) to 3.  With no target ("cast NAME") the caster restores himself
 (RENEWD2) in the same way.  Anything else fails (SPFAILS).
 */
+/* Resolve the Restoration spell. */
 STATIC void spell_restoration(void) {
   int a;    /* the age dice, 1 to 1000              */
   int b;    /* the backfire dice, 1 to 100          */
@@ -1356,6 +1370,7 @@ ability scores below 3 raised to 3; RASUP tells the caster, RASUP1 the
 target, the caster earns 30 plus his level (level) in experience and ages
 500.
 */
+/* Resolve the Raise Dead spell. */
 STATIC void spell_raise_dead(void) {
   int a;    /* the dice roll, 1 to 100              */
   int room; /* the room the caster is in            */
@@ -1455,6 +1470,7 @@ from the room.
 Either kill puts item 92 on the floor of the room when it holds fewer
 than 15 items.
 */
+/* Resolve the Missile spell. */
 STATIC void spell_missile(void) {
   int a;    /* the dice roll, 1 to 5                */
   int room; /* the room the caster is in            */
@@ -1539,6 +1555,7 @@ target.  EYETIN tells the caster; he earns 5 plus his level (level) in
 experience (exp) and the word infratmr grows by 5 times the wizard rank
 (wizard_rank).  With a target the spell fails (SPFAILS).
 */
+/* Resolve the Infravision spell. */
 STATIC void spell_infravision(void) {
   int room; /* the room the caster is in            */
 
@@ -1569,6 +1586,7 @@ YERSAFE tells the caster, he earns 10 plus the wizard rank (wizard_rank) in
 experience (exp), the armour class (AC) improves by 2 and the spell
 timer is set to 11.  Otherwise the spell fails (SPFAILS).
 */
+/* Resolve the Shield spell. */
 STATIC void spell_shield(void) {
   int a = throw_dice(1, 100); /* the dice roll, 1 to 100              */
 
@@ -1617,6 +1635,7 @@ he slipped through the door; in room 646 "The door resists the spell!"
 and in any other room "Why cast that?".  Any other target fails and ages
 the caster 100.
 */
+/* Resolve the Knock spell. */
 STATIC void spell_knock(void) {
   int a;    /* the dice roll, 1 to 100; then gold   */
   int room; /* the room the caster is in            */
@@ -1903,6 +1922,7 @@ a monster killed is removed from the room, after the experience it is worth.
 Either kill puts item 92 on the floor of the room when it holds fewer than
 15 items.
 */
+/* Resolve the Fireball spell. */
 STATIC void spell_fireball(void) {
   int a;    /* the dice roll, 1 to 21               */
   int room; /* the room the caster is in            */
@@ -1989,6 +2009,7 @@ comes up.  Then FLLIT tells the caster, he earns 20 plus the wizard rank
 active) and the word feathtmr becomes five times the rank.  When feather is 1
 already FFON tells him the spell is active; any other cast fails (SPFAILS).
 */
+/* Resolve the Featherfall spell. */
 STATIC void spell_featherfall(void) {
   int a; /* the dice roll, 1 to 100              */
 
@@ -2026,6 +2047,7 @@ STATIC void spell_featherfall(void) {
 twin of 5:3FC9 with a dice roll of 1 to 41 and the message CASTICE for the
 target.
 */
+/* Resolve the Snowball spell. */
 STATIC void spell_snowball(void) {
   int a;    /* the dice roll, 1 to 41               */
   int room; /* the room the caster is in            */
@@ -2114,6 +2136,7 @@ others in the room are told, the caster earns a roll of 1 to 50 in
 experience (exp), the monster is healed to its full hit points and is
 removed from the room.  The cast is not checked for its result.
 */
+/* Resolve the Fear spell. */
 STATIC void spell_fear(void) {
   int a;    /* the dice roll, 1 to 10               */
   int b;    /* the experience, 1 to 50              */
@@ -2188,6 +2211,7 @@ YUHIT, loses the same hit points and, when killed, gives its experience
 and is removed from the room.  Either kill puts item 92 on the floor of the
 room when it holds fewer than 15 items.
 */
+/* Resolve the Lightning spell. */
 STATIC void spell_lightning(void) {
   int a;    /* the dice roll, 1 to 61               */
   int room; /* the room the caster is in            */
@@ -2279,6 +2303,7 @@ or a roll of 25 or more on 1 to 100, and teleports himself to the room b
 (and earns 30 plus the wizard rank, wizard_rank).  Anything else fails
 (SPFAILS).
 */
+/* Resolve the Teleport spell. */
 STATIC void spell_teleport(void) {
   int a;    /* the dice roll, 1 to 100              */
   int b;    /* the room he lands in, 3 to 84        */
@@ -2353,6 +2378,7 @@ the room is shown again when it holds no more monsters.  Item 92 is put on
 the floor when the room holds fewer than 15 items.  The loop stops at the
 first monster killed.  Any other cast fails (SPFAILS).
 */
+/* Resolve the Ice Storm spell. */
 STATIC void spell_ice_storm(void) {
   int a;    /* the dice roll, 1 to 11               */
   int room; /* the room the caster is in            */
@@ -2407,6 +2433,7 @@ STATIC void spell_ice_storm(void) {
 5:5563  The spell Earthquake: the same as Ice Storm (5:5338) with the roll
 2 to 32 (2 dice of 16) and the messages EARRUM and EARHIT.
 */
+/* Resolve the Earthquake spell. */
 STATIC void spell_earthquake(void) {
   int a;    /* the dice roll, 2 to 32               */
   int room; /* the room the caster is in            */
@@ -2463,6 +2490,7 @@ STATIC void spell_earthquake(void) {
 rank, only with exactly two words (margc 2), and the two word-dropping
 calls that start the other spells.
 */
+/* Resolve the Firestorm spell. */
 STATIC void spell_firestorm(void) {
   int a;    /* the dice roll, 5 to 130              */
   int room; /* the room the caster is in            */
@@ -2519,6 +2547,7 @@ STATIC void spell_firestorm(void) {
 5:59C3  The spell Meteor: Firestorm (5:578E) with the messages METARE and
 METHIT and 35 experience plus the rank.
 */
+/* Resolve the Meteor spell. */
 STATIC void spell_meteor(void) {
   int a;    /* the dice roll, 5 to 130              */
   int room; /* the room the caster is in            */
@@ -2579,6 +2608,7 @@ class 4 get a text for their class: PLYRSP0 plus the skill rank (priest_rank)
 for class 3, and PLYRSP0 plus 14 plus the skill rank (wizard_rank) for class
 4.  The closing text is SPELLBK3.
 */
+/* Display the spell book text. */
 void show_spell_book_text(void) {
   int msg;  /* the first message of the book        */
   int msg2; /* the first class text, PLYRSP0        */
@@ -2620,6 +2650,7 @@ megaheal 15 / 50; restore 20 / 100; raisedead 30 / 200; missile the rank /
 5; infra 2 / 5; shield 3 / 10; knock 4 / 20; fireball 5 / 20; fear 8 / 50;
 lightning 9 / 100.  Any other word goes on to cast_wizard_high_spell.
 */
+/* Handle the cast spell command. */
 void cast_spell_command(void) {
   setmbk(vmb);
   if (margc == 1) {
@@ -3143,6 +3174,7 @@ by word: ffall 6 / 6 / 100; earthquake 12 / 15 / 200; teleport 10 / 10 /
 200; icestorm 11 / 15 / 200; snowball 7 / 7 / 200; firestorm 13 / 20 /
 500; meteor 14 / 30 / 500.  Any other word gets ATTPFLS.
 */
+/* Resolve a high-level wizard spell. */
 STATIC void cast_wizard_high_spell(void) {
   /* the word "ffall" */
   if (margc >= 2 && sameas(margv[1], "ffall")) {
@@ -3339,6 +3371,7 @@ skill rank times 50 is added to a long total of the record. A player of class 3
 or 7 uses the skill rank (priest_rank) and the total at priest_exp; any other
 class uses the rank (wizard_rank) and the total at wizard_exp.
 */
+/* Accumulate the contribution to the skill rank. */
 STATIC void add_rank_total(void) {
   if (advptr->class == 3 || advptr->class == 7) {
     /* the total at priest_exp grows by 50 for each rank of priest_rank

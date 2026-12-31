@@ -41,9 +41,10 @@ static FILE* lcptr;    /* 0000  the room file, open while read */
 characters, from the open file.  It returns what fgets returns, a null pointer
 at the end of the file, and the caller does not look at it.
 */
+/* Parse a single line of the room definitions. */
 STATIC char* read_room_file_line(void) /* read one line of the room file */
 {
-  char* shoval;
+  char* shoval;  /* value to display */
 
   shoval = fgets(&rmbuf[0], LLENGTH, lcptr);
   return (shoval);
@@ -60,6 +61,7 @@ table, loots) and the six monster numbers (indexes into the monster
 table, creeps), and the six exits (north, south, east, west, up and
 down; the line is in the order N S E W U D).  A blank line follows each room.
 */
+/* Load world locations from the room file. */
 void read_room_file(char* rmfil) /* read the room file into the rooms    */
 {
   int areano;       /* the room number read from the file   */
@@ -137,6 +139,7 @@ off the word weight, the flag toll is set to 1 (or 2: the toll paid
 for that road), and the toll taker thanks him.  In any other room, or with
 any other word, the "?" answer is given.
 */
+/* Handle the pay toll command. */
 void pay_toll_command(void) /* pay a toll                           */
 {
   setmbk(vmb);
@@ -204,6 +207,7 @@ others see) becomes "?", the hiding flag invtmr is set to 11 and the same 5
 times the rank is added to the skill total. With a word after the command the
 "?" answer is given.
 */
+/* Handle the hide command. */
 void hide_command(void) /* hide in the shadows                  */
 {
   int roll = throw_dice(1, 101); /* the throw against the skill          */
@@ -257,6 +261,7 @@ gets the "one moment please" text; otherwise he is told he is visible
 again, invtmr is cleared and the name at +0x5A is made the name at +0x1E
 again.
 */
+/* Handle the unhide command. */
 void unhide_command(void) /* come out of hiding                   */
 {
   setmbk(vmb);
@@ -283,6 +288,7 @@ already above 1 (the player is already lit); a counter of -1 means the light
 is burnt out, and the burnt-out text is shown.  Any other thing gets the
 "what?" text.
 */
+/* Handle the light command. */
 void light_command(void) /* light a torch or a lantern           */
 {
   drop_article_words();
@@ -357,6 +363,7 @@ found a door and slipped through, and the others in the room left are told he
 vanished through a wall. A throw too high, or a room without a door, gives the
 "nothing special" text.
 */
+/* Search for secret door. */
 void search_for_secret_door(void) /* slip through a secret passage        */
 {
   int roll = throw_dice(1, 101); /* the throw against the chance         */
@@ -613,6 +620,7 @@ returns 1 when the first word is not his name (the command goes on), else 0.
    quest; any other item is not wanted;
  - anything else: "I don't understand you".
 */
+/* Handle the quest for the nugget, sash and wire. */
 int quest_giver_nugget_sash_wire(void) /* room 127: nugget, sash and wire */
 {
   int ploc; /* the room of the player               */
@@ -770,6 +778,7 @@ the next giver and queststep becomes 1; at step 1 he says he has already done
 so; at any other step the player is already on a quest. It returns 1 when the
 first word is not his name, else 0.
 */
+/* Set the next stage of the quest. */
 int quest_giver_sets_path(void) /* room 19: sets the path onward        */
 {
   int ploc; /* the room of the player               */
@@ -828,6 +837,7 @@ another first, at any other step the player is already on a quest; any
 other item is not wanted.  "take" alone asks "Take what?".  It returns 1
 when the first word is not her name, else 0.
 */
+/* Handle the exchange of wool for cloth. */
 int quest_giver_wool_cloth(void) /* room 148: wool for a cloth           */
 {
   int ploc; /* the room of the player               */
@@ -932,6 +942,7 @@ step 0 of queststep she also sends the player to another giver, at any other
 step the player is already on a quest; any other item is not wanted. It returns
 1 when the first word is not her name, else 0.
 */
+/* Handle the cloth and needle quest. */
 int quest_giver_cloth_needle(void) /* room 156: cloth and needle           */
 {
   int ploc; /* the room of the player               */
@@ -1072,6 +1083,7 @@ It returns 1 when the first word is not his name (the command goes on), else
    on a quest;
  - anything else: "I don't understand you".
 */
+/* Process the armor smith encounter. */
 int quest_giver_armor_smith(void) /* room 335: the armour smith          */
 {
   int ploc; /* the room of the player               */
@@ -1302,6 +1314,7 @@ smith and queststep becomes 2; at step 2 he says he has told all he
 knows; at any other step the player is already on a quest.  It returns 1
 when the first word is not his name, else 0.
 */
+/* Direct the player to the smith. */
 int quest_giver_points_to_smith(void) /* room 461: sends to the smith      */
 {
   int ploc; /* the room of the player               */
@@ -1358,6 +1371,7 @@ at weight; at 0 he says the soul is pure already; at any other value the
 player is beyond redemption.  It returns 1 when the first word is not his
 name, else 0.
 */
+/* Handle absolution for a damned character. */
 int priest_forgives_the_damned(void) /* room 17: the priest forgives        */
 {
   int ploc; /* the room of the player               */
@@ -1435,6 +1449,7 @@ name (the command goes on), else 0.
    quest;
  - anything else: "I don't understand you".
 */
+/* Process the weapon smith encounter. */
 int quest_giver_weapon_smith(void) /* room 525: the weapon smith          */
 {
   int ploc; /* the room of the player               */
@@ -1654,6 +1669,7 @@ name (the command goes on), else 0.
    quest;
  - anything else: "I don't understand you".
 */
+/* Process the staff maker encounter. */
 int quest_giver_staff_maker(void) /* room 296: the staff maker          */
 {
   int ploc; /* the room of the player               */
@@ -1862,6 +1878,7 @@ word is not her name it returns 1 as well (the command goes on), else 0:
    for it again;
  - anything else: "I don't understand you".
 */
+/* Handle the request for the talisman. */
 int quest_giver_wants_talisman(void) /* room 460: wants a talisman         */
 {
   int ploc; /* the room of the player               */
@@ -1924,6 +1941,7 @@ returns 1 when the first word is not his name (the command goes on), else 0.
    step the player is already on a quest;
  - anything else: "you can't get that".
 */
+/* Direct the player to the brother. */
 int quest_giver_points_to_brother(void) /* sends to his brother         */
 {
   int ploc; /* the room of the player               */

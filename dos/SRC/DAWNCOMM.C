@@ -73,12 +73,13 @@ are the last literals of the file).  It is declared here as a tentative
 definition, so that the code knows it lies in the file's own data segment
 (the binary search 4:9262 gets its address with `push ds`).
 */
-struct sayer theword[72];
+struct sayer theword[72];  /* command word */
 
 /*
 4:0000  The word for "her" or "his": "her" for a female player, "his"
 for a male one.
 */
+/* Choose between her or his for the character. */
 char* word_her_or_his(struct advent* plr) /* "her" or "his" for the player */
 {
   /* the flags word, flags, bit 1 FEMME */
@@ -89,6 +90,7 @@ char* word_her_or_his(struct advent* plr) /* "her" or "his" for the player */
 4:0028  The word for "her" or "him": "her" for a female player, "him" for
 a male one.
 */
+/* Choose between her or him for the character. */
 char* word_her_or_him(struct advent* plr) /* "her" or "him" for the player */
 {
   /* the flags word, flags, bit 1 FEMME */
@@ -99,6 +101,7 @@ char* word_her_or_him(struct advent* plr) /* "her" or "him" for the player */
 4:0050  The word for "She" or "He": "She" for a female player, "He" for a
 male one.
 */
+/* Choose between she or he for the character. */
 char* word_she_or_he(struct advent* plr) /* "She" or "He" for the player */
 {
   /* the flags word, flags, bit 1 FEMME */
@@ -108,6 +111,7 @@ char* word_she_or_he(struct advent* plr) /* "She" or "He" for the player */
 /*
 4:0078  The north command: walks to the room north of the current one.
 */
+/* Try the north exit from the current room. */
 STATIC void walk_north(void) /* walk north                           */
 {
   walk_to_room(advlptr->north, "went north", "entered from the south");
@@ -116,6 +120,7 @@ STATIC void walk_north(void) /* walk north                           */
 /*
 4:009D  The south command: walks to the room south of the current one.
 */
+/* Try the south exit from the current room. */
 STATIC void walk_south(void) /* walk south                           */
 {
   walk_to_room(advlptr->south, "went south", "entered from the north");
@@ -124,6 +129,7 @@ STATIC void walk_south(void) /* walk south                           */
 /*
 4:00C3  The east command: walks to the room east of the current one.
 */
+/* Try the east exit from the current room. */
 STATIC void walk_east(void) /* walk east                            */
 {
   walk_to_room(advlptr->east, "went east", "entered from the west");
@@ -132,6 +138,7 @@ STATIC void walk_east(void) /* walk east                            */
 /*
 4:00E9  The west command: walks to the room west of the current one.
 */
+/* Try the west exit from the current room. */
 STATIC void walk_west(void) /* walk west                            */
 {
   walk_to_room(advlptr->west, "went west", "entered from the east");
@@ -140,6 +147,7 @@ STATIC void walk_west(void) /* walk west                            */
 /*
 4:010F  The up command: walks to the room above the current one.
 */
+/* Try the up exit from the current room. */
 STATIC void walk_up(void) /* walk up                              */
 {
   walk_to_room(advlptr->up, "went up", "entered from below");
@@ -148,6 +156,7 @@ STATIC void walk_up(void) /* walk up                              */
 /*
 4:0135  The down command: walks to the room below the current one.
 */
+/* Try the down exit from the current room. */
 STATIC void walk_down(void) /* walk down                            */
 {
   walk_to_room(advlptr->down, "went down", "entered from above");
@@ -175,6 +184,7 @@ three shaft rooms 619 to 616 too), and at last the plain walk, which
 costs 2 endurance points when the weight carried (weight) is over 3/4
 of the limit (wtmax).
 */
+/* Move the player into the destination room. */
 STATIC void walk_to_room(
     int where,    /* the room number in the direction walked   */
     char* clrpge, /* what the room being left is told          */
@@ -568,6 +578,7 @@ to 100 are area 0, 28 to 31 area 1, 51 to 54 area 2, 70 to 116 and 144 to
 151 area 3, 117 to 143 area 4, 152 to 183, 190 to 225 and 270 to 282
 area 5; every other room (also the numbers below 2) is area 6.
 */
+/* Set area from room. */
 void set_area_from_room(void) {
   /* the numbers below 2 belong to no area */
   if (advptr->advrroom < 2) {
@@ -601,6 +612,7 @@ gate, 1 for the first and 2 for the second (set when the toll is paid);
 then the flag is cleared and the player walks in.  With any other value
 the gate keeper's demand is shown.
 */
+/* Pass toll gate. */
 STATIC void pass_toll_gate(void) {
   /* the first gate, room 112 to 119 */
   if (advptr->advrroom == 112) {
@@ -632,6 +644,7 @@ classes 3, 4 and 7, which have spell points, get the sheet of 4:1707,
 the others the sheet of 4:1AE6 (without the spell points). Then the
 output is sent and the age class is brought up to date.
 */
+/* Display the statistics screen. */
 void show_statistics_screen(void) {
   /* dead (ghost is 1) */
   if (advptr->ghost == 1) {
@@ -663,6 +676,7 @@ limit (wtmax), the hit point and spell point maximums, the level, and the names
 of alignment, sex, class and place), then one line for each thing the character
 wears or carries.
 */
+/* Print statistics including the spell reserve. */
 STATIC void statistics_with_spell_points(void) {
   /* the vital numbers first */
   setmbk(vmb);
@@ -744,6 +758,7 @@ STATIC void statistics_with_spell_points(void) {
 4:1707 but the vital numbers (message 37) leave out the spell points, and
 the last line says hidden (invtmr over 1) where 4:1707 says invisible.
 */
+/* Print statistics for a character without spell points. */
 STATIC void statistics_no_spell_points(void) {
   /* the vital numbers first */
   setmbk(vmb);
@@ -829,6 +844,7 @@ points that the poison counter still holds, and the counter falls by one
 at each call. Then the dead are given the chance to be revived and the
 output is sent.
 */
+/* Display the health report. */
 void show_health_report(void) {
   /* dead (ghost is 1) */
   if (advptr->ghost == 1) {
@@ -874,6 +890,7 @@ void show_health_report(void) {
 4:2109  Tells the caller how hungry the character is: the food level
 (food) counted down.
 */
+/* Report food level. */
 STATIC void report_food_level(void) {
   setmbk(vmb);
 
@@ -895,6 +912,7 @@ STATIC void report_food_level(void) {
 4:217D  The chat command (the word "/"): says a line to the others in
 the room.
 */
+/* Handle the say command. */
 STATIC void say_command(void) {
   setmbk(vmb);
 
@@ -924,6 +942,7 @@ STATIC void say_command(void) {
 The first word after the command word names the player (a filler word
 such as "to" is dropped first).
 */
+/* Handle the whisper command. */
 STATIC void whisper_command(void) {
   /* drop a filler word (such as "to") from the typed words */
   drop_filler_words();
@@ -971,6 +990,7 @@ STATIC void whisper_command(void) {
 4:2366  The yell command: shouts a line in capitals to the room and, with
 no name, to the rooms next to it.
 */
+/* Handle the yell command. */
 STATIC void yell_command(void) {
   char* line; /* walks the typed line                 */
 
@@ -1015,6 +1035,7 @@ the caller.  The dead (ghost is 1) have none.  A poisoned player
 (poison above 0) also loses hit points for the poison, which counts
 down, and may die of it.
 */
+/* Display the experience. */
 void show_experience(void) {
   /* the dead have no experience */
   if (advptr->ghost == 1) {
@@ -1041,6 +1062,7 @@ other player in the room, or the sysop himself when his own name is
 typed, loses the dead, stone, poison, blindness and the other bad states
 and gets full food, hit points and spell points.
 */
+/* Handle the sysop restore command. */
 STATIC void sysop_restore_command(void) {
   setmbk(vmb);
 
@@ -1110,6 +1132,7 @@ room.  A readable item carried (flag READABL) is read and used up (its
 weight, +0x14 of the item, is taken off the load, weight) and a
 question is put (4:2B05); the same item lying here is described.
 */
+/* Handle the read command. */
 STATIC void read_command(void) {
   /* drop a filler word (such as "the") from the typed words */
   drop_article_words();
@@ -1187,6 +1210,7 @@ STATIC void read_command(void) {
 4:2B05  A question is put to the reader (see the read command): one of
 six messages, chosen by a die of six.
 */
+/* Display the reading question. */
 STATIC void show_reading_question(void) {
   setmbk(vmb);
 
@@ -1218,6 +1242,7 @@ STATIC void show_reading_question(void) {
 10 gold to Name" and "give Name 10 gold") and refuses a statue or a dead
 giver.
 */
+/* Handle the give gold command. */
 STATIC void give_gold_command(void) {
   /* drop a filler word (such as "the") from the typed words */
   drop_article_words();
@@ -1264,6 +1289,7 @@ negative, not more than carried, at most 30000) and the receiver (here,
 not a statue, not dead), then moves the gold.  Each purse changes the
 load carried (weight) by a hundredth of a unit for each piece.
 */
+/* Give gold to player. */
 STATIC void give_gold_to_player(int cnt, /* the word number of the amount */
                                 int who) /* the word number of the receiver */
 {
@@ -1320,6 +1346,7 @@ the better weapons first (each also records its item number, wepkind, or a
 flag word of its own), then the common ones, then a call for the rest.
 Shields are items 35 and 36.
 */
+/* Handle the ready item command. */
 STATIC void ready_item_command(void) /* the ready command                    */
 {
   drop_article_words();
@@ -1678,6 +1705,7 @@ records its item number (wepkind), the weapon, its blow dice and sometimes a
 flag word (missile or magicwep), and the weapons that need both hands refuse a
 shield.
 */
+/* Ready special weapon. */
 STATIC void ready_special_weapon(void) /* readies a special weapon */
 {
   /* item 24: a two-handed weapon: no shield (shield) */
@@ -1808,6 +1836,7 @@ flag word broken is 1 the item is also taken out of the pack and its
 weight (+0x14) taken off the load (weight).  Poison (poison) costs hit
 points on the way, and the player may die of it.
 */
+/* Handle the disarm command. */
 STATIC void disarm_command(void) /* the disarm command                   */
 {
   drop_article_words();
@@ -1883,6 +1912,7 @@ armour, a shield, a glove), then the counter is cleared and the armour class
 (AC) is given back.  Every arm tells the player and ends the command; an
 item that fits no arm is refused.
 */
+/* Handle the remove command. */
 STATIC void remove_command(void) /* the remove command                   */
 {
   drop_article_words();
@@ -2080,6 +2110,7 @@ game rules, the races and places, the spell lists, the bank and so on),
 sends the help text of the one that matches and hands the word on to the
 next routine when none does.
 */
+/* List the general help topics. */
 STATIC void help_general_topics(void) /* the help command                     */
 {
   /* no topic given: the general help */
@@ -2216,6 +2247,7 @@ casting, chanting, the six directions, disarm, drink, drop, examine and
 the list of players.  The help text of the one that matches is sent; a
 word that matches none is handed on to the next routine.
 */
+/* List help topics for banking and travel. */
 STATIC void help_bank_move_topics(void) {
   /* the bank */
   if (sameas(margv[1], "balance")) {
@@ -2312,6 +2344,7 @@ kicks and punch, read, ready, remove, rub, toss, talk, search, wear,
 whisper and yell), sends the help text of the one that matches and hands
 the word on to the next routine when none does.
 */
+/* List command words available in help. */
 STATIC void help_command_word_topics(void) {
   /* look is explained like examine */
   if (sameas(margv[1], "look")) {
@@ -2416,6 +2449,7 @@ the next.  It compares the word with "spells" and the names of the
 spells (curepoison to teleport), sends the help text of the spell that
 matches and hands the word on to the next routine when none does.
 */
+/* List the spell help topics. */
 STATIC void help_spell_topics(void) {
   /* the spells in alphabetical order */
   if (sameas(margv[1], "spells")) {
@@ -2552,6 +2586,7 @@ weight, quests, tolls, pay, shortcuts and the six abilities (strength to
 dexterity), sends the help text of the one that matches and hands the
 word on to the next routine when none does.
 */
+/* List help topics for locations and statistics. */
 STATIC void help_places_stats_topics(void) {
   /* places and the training hall */
   if (sameas(margv[1], "lairs")) {
@@ -2650,6 +2685,7 @@ the town map, light and night, the esper, ranger and crusader classes and
 the pack.  A sysop who types "sysop" or "items" is told the sysop commands
 and the sysop item commands.  One outprf ends every path.
 */
+/* List miscellaneous and operator help topics. */
 STATIC void help_misc_topics_sysop(void) {
   /* no topic given: the general help */
   if (margc == 1) {
@@ -2723,6 +2759,7 @@ STATIC void help_misc_topics_sysop(void) {
 character carries; anything else is refused, as is everything for the dead,
 a statue, a blind character or one in the dark.
 */
+/* Handle the count command. */
 STATIC void count_command(void) {
   /* no word given, then the refusals, then the one thing to count */
   if (margc == 1) {
@@ -2752,6 +2789,7 @@ each use, and the new value is taken off the hit points (a poison that is
 wearing off); the hit points are shown in red.  The character
 is then revived or made a ghost if the hit points have run out.
 */
+/* Report how much gold the player carries. */
 void say_gold_carried(void) {
   setmbk(vmb);
   /* the gold is the long gold */
@@ -2773,6 +2811,7 @@ statue, and takes the single thing named by handing it to the take routine,
 or takes it out of the locker ("get thing from locker" in room 500; the
 locker word is margv[3] while only margc >= 3 is tested, an original quirk).
 */
+/* Handle the get command. */
 STATIC void get_command(void) {
   drop_article_words();
   drop_filler_words();
@@ -2812,6 +2851,7 @@ STATIC void get_command(void) {
 command's locker half).  Refuses the dead and statues; the lockers are in
 room 500 only; three words are needed.
 */
+/* Handle the put command. */
 STATIC void put_command(void) {
   drop_article_words();
   drop_filler_words();
@@ -2837,6 +2877,7 @@ statues, finds the item named in the pack (the item pointer is
 lootptr) and refuses to drop worn armour, a wielded weapon or a worn
 helmet.  Anything else is handed on to the routine that drops it.
 */
+/* Handle the drop command. */
 STATIC void drop_command(void) {
   drop_article_words();
   setmbk(vmb);
@@ -2919,6 +2960,7 @@ its weight taken off the load carried.  A room that already holds 15 items
 destroys the item instead of keeping it; otherwise the item is put in the
 room and the others there are told.
 */
+/* Drop item unless worn. */
 STATIC void drop_item_unless_worn(void) {
   /* weapons 6 to 8 wielded: put it away first */
   if (advptr->weapon == 6 && sameas(margv[1], "handaxe")) {
@@ -3123,6 +3165,7 @@ have one."). The second word must be "locker". A locker already holding
 20 items is full; worn armour and the weapon in hand are refused by name;
 any other item goes on to the routine at 4:7DD5.
 */
+/* Put item in locker. */
 STATIC void put_item_in_locker(void) {
   drop_article_words();
   drop_filler_words();
@@ -3193,6 +3236,7 @@ disappears into the shadows.  Any other item is taken out of the pack,
 put in the locker (put_my_locker_item), its weight taken off the load
 carried, and the player is told "Ok."
 */
+/* Put unworn item in locker. */
 STATIC void put_unworn_item_in_locker(void) {
   /* weapons 6 to 8 wielded: put it away first */
   if (advptr->weapon == 6 && sameas(margv[1], "handaxe")) {
@@ -3381,9 +3425,10 @@ battle message; where several are, with the "monsters block" message.
 gold.  Anything else goes into the pack, the load grows by the item's
 weight and the others in the room are told.
 */
+/* Take item from room. */
 STATIC void take_item_from_room(char* word) {
-  int small_heap = throw_dice(1, 11);
-  int big_heap = throw_dice(1, 100);
+  int small_heap = throw_dice(1, 11);  /* small pile roll from 1 to 11 */
+  int big_heap = throw_dice(1, 100);  /* large pile roll from 1 to 100 */
 
   setmbk(vmb);
   /* is the item here, can it be taken, is there room in the pack */
@@ -3452,6 +3497,7 @@ carry" when the pack already holds 15 items.  Otherwise the item leaves
 the locker for the pack, the load (weight) grows by its weight (+0x14)
 and the player is told "Taken."
 */
+/* Take item from locker. */
 STATIC void take_item_from_locker(char* word) {
   setmbk(vmb);
   if ((lootptr = find_item_in_my_locker(word)) == NULL) {
@@ -3477,8 +3523,9 @@ rooms 70 to 649, and elsewhere one of the items 1 to 24 (the weapons),
 which is named to the player.  Without a second word or a corpse here the
 player is told there is nothing.
 */
+/* Search corpse. */
 STATIC void search_corpse(void) {
-  int roll = throw_dice(1, 101);
+  int roll = throw_dice(1, 101);  /* dice result */
 
   drop_article_words();
   drop_filler_words();
@@ -3526,6 +3573,7 @@ nothing." if it does not (SERNON).  For "corpse" and "room" the same
 refusals apply, and then the corpse is searched (search_corpse) or the
 room is searched for a secret door.
 */
+/* Handle the search command. */
 STATIC void search_command(void) {
   /* drop a, the, an from the command */
   drop_article_words();
@@ -3591,6 +3639,7 @@ then the room is searched for it: "There is no chest here!" (DNOCHST)
 or, if one is here, "The chest is locked." (DCHSTL).  Nothing in this
 command ever opens a chest.
 */
+/* Handle the open command. */
 STATIC void open_command(void) {
   /* drop a, the, an from the command */
   drop_article_words();
@@ -3642,10 +3691,11 @@ activation code that belongs to it, using the same arithmetic as the
 activation-code check in DAWN (1:1CC2).  With no number typed it asks
 for one.
 */
+/* Display the activation code. */
 STATIC void show_activation_code(void) {
-  unsigned long regno;
-  unsigned long code;
-  char* shown;
+  unsigned long regno;  /* registration number */
+  unsigned long code;  /* registration text */
+  char* shown;  /* entries already displayed */
 
   if (margc == 1) {
     prf("What is the Reg#?\r");
@@ -3680,12 +3730,13 @@ entries of 8 bytes; the search narrows the range [low,high] around the
 middle entry and gives up (NULL) when the typed word sorts outside it.
 Returns the entry, or NULL for an unknown word.
 */
+/* Look up command entry. */
 STATIC struct sayer* find_command_entry(char* typed, struct sayer* table,
                                         int entries) {
-  int cmp;
-  struct sayer* low;
-  struct sayer* mid;
-  struct sayer* high;
+  int cmp;  /* comparison result */
+  struct sayer* low;  /* lower search bound */
+  struct sayer* mid;  /* search midpoint */
+  struct sayer* high;  /* upper search bound */
 
   /* the whole table is the first range */
   low = table;
@@ -3721,8 +3772,9 @@ the room's own routine gets the first try, and when it lets the line pass
 the word is looked up in the command table and run; a word nobody knows
 answers "?" after the input is restored.
 */
+/* Dispatch typed commands to the appropriate game routine. */
 void game_input_routine(void) {
-  char* pt2cmd;
+  char* pt2cmd;  /* command table position */
 
   if (margc == 0) {
     /* nothing was typed */
@@ -3751,8 +3803,9 @@ void game_input_routine(void) {
 and runs its routine; the routine's result is ignored.  Returns 1 when the
 word was a command and 0 when it was not.
 */
+/* Match the typed verb and invoke its handler. */
 STATIC int run_typed_command(void) {
-  struct sayer* comptr;
+  struct sayer* comptr;  /* selected command entry */
 
   if ((comptr = find_command_entry(margv[0], theword, 72)) != NULL) {
     (*(comptr->telrout))();
@@ -3769,7 +3822,7 @@ it.  Several words share one routine ("n" and "north", "look" and
 "examine").  The routines of the combat, magic, utility, map, clock and
 miner files are in their own files.
 */
-struct sayer theword[72] = {{"/", say_command},
+struct sayer theword[72] = {{"/", say_command},  /* command word */
                             {"?", help_general_topics},
                             {"attack", fight_command},
                             {"cast", cast_spell_command},

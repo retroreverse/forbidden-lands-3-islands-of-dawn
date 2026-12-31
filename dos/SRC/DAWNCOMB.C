@@ -53,6 +53,7 @@ player (invtmr at 1 or more) comes out of hiding first and the name the
 others see (+0x5A) becomes the real name (+0x1E) again.  The quick-action
 counter (qikkie) is raised after the blow.
 */
+/* Handle the fight command. */
 void fight_command(void) /* the fight command                    */
 {
   /* take the article words out of the input */
@@ -222,6 +223,7 @@ a kill earns the dead player's level plus 50 experience (exp).  With a
 monster and a player of that name there it asks for a more specific name.
 */
 STATIC void
+/* Strike with hand weapon. */
 strike_with_hand_weapon(            /* strike the named monster or player   */
                         char* what) /*   the name typed after the command   */
 {
@@ -659,6 +661,7 @@ more specific name.  Unlike the hand-weapon blow there are no repeated
 blows for a warrior.
 */
 STATIC void
+/* Shoot monster or player. */
 shoot_monster_or_player(            /* shoot the named monster or player    */
                         char* what) /*   the name typed after the command   */
 {
@@ -1011,6 +1014,7 @@ experience (exp).  With a monster and a player of that name there it asks
 for a more specific name.
 */
 STATIC void
+/* Strike with bare hands. */
 strike_with_bare_hands(            /* strike the named monster or player   */
                        char* what) /*   the name typed after the command   */
 {
@@ -1431,6 +1435,7 @@ quarters, still alive but worse, and a last message for a monster at 0 hit
 points or less.  A monster that is not hurt at all gets a message of its
 own.  The text goes out to the player at once.
 */
+/* Describe the injury caused by a melee attack. */
 STATIC void report_swing_wound(void) {
   int a, b;
 
@@ -1464,6 +1469,7 @@ names say): the shot messages in place
 of the swing messages, and SHHND for a monster
 that is not hurt.
 */
+/* Describe the injury caused by a ranged attack. */
 STATIC void report_shot_wound(void) {
   int a, b;
 
@@ -1502,6 +1508,7 @@ rank archery_rank) when it is above 0, else the fighting total (fight_exp, 20
 per fighting rank fight_rank). A player still at rank 0 of the skill gets 20
 more.
 */
+/* Award practice points for a successful attack. */
 STATIC void add_hit_skill_points(void) {
   if (advptr->weapon == 0) {
     if (advptr->class == 8) {
@@ -1536,6 +1543,7 @@ total (the psionic total for an esper with bare hands, else the martial arts
 total with bare hands; with a weapon the archery total when missile is above 0,
 else the fighting total).
 */
+/* Award practice points for a missed attack. */
 STATIC void add_miss_skill_points(void) {
   if (advptr->weapon == 0) {
     if (advptr->class == 8) {
@@ -1559,6 +1567,7 @@ figure (+0x0E).  Any other is worth a random number between two bounds that
 rise with its level (+0x0C): 1 to 100 for level 1, then 20 to 150 ... up to
 1000 to 10000 for a monster above level 20.
 */
+/* Award monster experience. */
 void award_monster_experience(void) {
   /* a monster flagged 0x30 is worth its own figure */
   if (crpsptr->flagbits & 0x30) {
@@ -1645,6 +1654,7 @@ below 50, else d (+0x28 d + 5).  Room 296 and any room that already holds 4
 monsters are refused, and the whole choice is made again (the routine calls
 itself).
 */
+/* Return the defeated creature to play. */
 void put_monster_back_in_game(void) {
   int a, b, c, d, room;
 

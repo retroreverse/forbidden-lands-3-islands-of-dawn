@@ -71,21 +71,25 @@ table because its routine (8:58B1) comes after the table in the file.
 Starts the 15-second timer of the first monster round: when it expires
 the routine at 8:0558 runs.  The module's startup code calls it.
 */
+/* Schedule the timer for monster group 1. */
 void start_monster_round_1_timer(void) { rtkick(15, monster_round_1); }
 
 /*
 Starts the 5-second timer of the second monster round (routine 8:05A7).
 */
+/* Schedule the timer for monster group 2. */
 void start_monster_round_2_timer(void) { rtkick(5, monster_round_2); }
 
 /*
 Starts the 10-second timer of the third monster round (routine 8:0601).
 */
+/* Schedule the timer for monster group 3. */
 void start_monster_round_3_timer(void) { rtkick(10, monster_round_3); }
 
 /*
 Starts the 10-second timer of the fourth monster round (routine 8:0636).
 */
+/* Schedule the timer for monster group 4. */
 void start_monster_round_4_timer(void) { rtkick(10, monster_round_4); }
 
 /*
@@ -95,6 +99,7 @@ each of seven stretches of rooms (66 to 111, 121 to 171, 175 to 245, 252 to
 323, 336 to 370, 371 to 451 and 462 to 516); then the chest is put into each
 of the fourteen rooms in turn (a room record is 100 bytes in the room array).
 */
+/* Put chests in rooms. */
 void put_chests_in_rooms(void) {
   int a = throw_dice(66, 111);
   int b = throw_dice(121, 171);
@@ -110,7 +115,7 @@ void put_chests_in_rooms(void) {
   int l = throw_dice(336, 370);
   int m = throw_dice(371, 451);
   int n = throw_dice(462, 516);
-  int stufno;
+  int stufno;  /* item number */
 
   /* all fourteen rooms are thrown before the first chest is put */
   /* the chest (item 91) is put into every one of the rooms; the */
@@ -154,6 +159,7 @@ three monster makers (one per call, starting over after the last), then
 starts the 10-second timer again.  The counter (the call number) is at
 0000; it is reset to -1 and incremented to 0 after the last maker.
 */
+/* Run the attacks and movement for monster group 1. */
 STATIC void monster_round_1(void) {
   static int monster_round_1_chg; /* the call number */
   switch (monster_round_1_chg) {
@@ -181,6 +187,7 @@ The second monster round.  Each time its timer expires it runs one of two
 monster makers (8:58B1 and 8:4927, one per call, starting over after the
 second), then starts the 100-second timer again.  The counter is at 0002.
 */
+/* Run the attacks and movement for monster group 2. */
 STATIC void monster_round_2(void) {
   static int monster_round_2_chg; /* the call number */
   setmbk(vmb);                    /* use the game texts */
@@ -205,6 +212,7 @@ STATIC void monster_round_2(void) {
 The third monster round: runs the monster maker at 8:4F1A, then starts
 the 900-second timer again.
 */
+/* Run the attacks and movement for monster group 3. */
 STATIC void monster_round_3(void) {
   setmbk(vmb); /* use the game texts */
   wake_monster_and_drop_items();
@@ -217,6 +225,7 @@ The fourth monster round.  Each time its timer expires it runs the next of
 four monster makers (one per call, starting over after the last), then
 starts the 5-second timer again.  The counter is at 0004.
 */
+/* Run the attacks and movement for monster group 4. */
 STATIC void monster_round_4(void) {
   static int monster_round_4_chg; /* the call number */
   switch (monster_round_4_chg) {
@@ -267,6 +276,7 @@ revived or made a ghost.
 A monster whose +0x26 is 1 has a proper name: its texts (the ones numbered
 one higher) leave out the "The".
 */
+/* Resolve the monster attack on the player. */
 void monster_attacks_player(struct advent* plr) {
   int a = throw_dice(1, 101);  /* the monster gets through on 25 */
   int b = throw_dice(1, 101);  /* held against the player's skill */
@@ -476,6 +486,7 @@ that it has just come in (the name, +0x00 of its table entry, is the text's
 argument); the players of the second room are told that it went away, and
 that room's monster count (+0x0E) is set to 0.
 */
+/* Move monster 44 between rooms. */
 STATIC void move_monster_44_between_rooms(void) {
   static int move44_step = 1; /* the call number */
   setmbk(vmb);                /* use the game texts */
@@ -592,6 +603,7 @@ The same kind of move for entry 82 of the monster table, over twelve steps
 (the counter at 19:0008, 1 to 12, then starting over).  Steps 2 and 7 repeat
 steps 12 and 1 exactly.
 */
+/* Move monster 82 between rooms. */
 STATIC void move_monster_82_between_rooms(void) {
   static int move82_step = 1; /* the call number */
   setmbk(vmb);                /* use the game texts */
@@ -733,6 +745,7 @@ name, +0x00 of its table entry, is the text's argument); the players of the
 second room are told that it went away, and that room's monster count
 (+0x0E) is set to 0.  Steps 3 and 6 repeat steps 1 and 2.
 */
+/* Move monster 224 between rooms. */
 STATIC void move_monster_224_between_rooms(void) {
   static int move224_step = 1; /* the call number */
   setmbk(vmb);                 /* use the game texts */
@@ -820,6 +833,7 @@ set to 4) and 4 stuns (stuntmr up by 2, the room is told). Last, the fight is
 marked (monnum set to 1). A monster whose +0x26 is 1 has a proper name: its
 texts (the ones numbered one higher) leave out the "The".
 */
+/* Resolve the spell caster attack on the player. */
 STATIC void spell_caster_attacks_player(struct advent* plr) {
   int a = throw_dice(1, 101);
   int z = throw_dice(1, 7);
@@ -936,6 +950,7 @@ the player is revived or made a ghost, and the fight is marked (monnum set to
 1). A monster whose +0x26 is 1 has a proper name: its texts (the ones numbered
 one higher) leave out the "The".
 */
+/* Resolve the dragon attack on the player. */
 STATIC void dragon_attacks_player(struct advent* plr) {
   int n;
   int d;
@@ -1065,6 +1080,7 @@ Last, the player is revived or made a ghost and the fight is marked (monnum set
 to 1). A monster whose +0x26 is 1 has a proper name: its texts (the ones
 numbered one higher) leave out the "The".
 */
+/* Resolve the hydra attack on the player. */
 STATIC void hydra_attacks_player(struct advent* plr) {
   int n;
   int d;
@@ -1197,6 +1213,7 @@ stuns (stuntmr up by 2, the room is told) on a b of 950 or more if hit points
 are left.  Last, the player is revived or made a ghost, and the fight is
 marked (monnum set to 1).
 */
+/* Resolve the martial arts monster attack against the player. */
 STATIC void martial_arts_monster_attack(struct advent* plr) {
   int n;
   int d;
@@ -1324,6 +1341,7 @@ stuns (stuntmr up by 2, the room is told) on a b of 950 or more if hit points
 are left.  Last, the player is revived or made a ghost, and the fight is
 marked (monnum set to 1).
 */
+/* Resolve the bird monster attack against the player. */
 STATIC void bird_monster_attack(struct advent* plr) {
   int n;
   int d;
@@ -1451,6 +1469,7 @@ monster's level). Last, the player is revived or made a ghost, and the fight is
 marked (monnum set to 1). The blocked texts have a version without the "The"
 for a monster whose +0x26 is 1, a proper name.
 */
+/* Resolve the poisonous monster attack against the player. */
 STATIC void poisonous_monster_attack(struct advent* plr) {
   int a = throw_dice(1, 101);
   int b = throw_dice(1, 1001);
@@ -1614,6 +1633,7 @@ points (hitpts) and stuns (stuntmr up by 2, the room is told) on a b of 950
 or more if hit points are left.  Last, the player is revived or made a
 ghost, and the fight is marked (monnum set to 1).
 */
+/* Resolve the giant monster attack against the player. */
 STATIC void giant_monster_attack(struct advent* plr) {
   int n;
   int d;
@@ -1726,6 +1746,7 @@ dark room "fell down from above") and, when the player's word feather is 0,
 crushes: 1000 more hit points and a revive at once. Every blow ends with the
 player revived or made a ghost, and the fight is marked (monnum set to 1).
 */
+/* Resolve the wyrm monster attack against the player. */
 STATIC void wyrm_monster_attack(struct advent* plr) {
   int n;
   int d;
@@ -1865,6 +1886,7 @@ After a bite the player is revived or made a ghost and the fight is marked
 is 1 reflects it (the fight is marked) and any other is stoned (stone set to 1,
 the room is told, the fight is marked 0).
 */
+/* Resolve the medusa monster attack against the player. */
 STATIC void medusa_monster_attack(struct advent* plr) {
   int n;
   int d;
@@ -1975,9 +1997,10 @@ calls it; the call number (the counter at 19:000C, 1 to 7, then starting
 over) decides the room.  A monster is put only if the room holds no
 monster yet (+0x0E, the monster count of the room).
 */
+/* Add an entry to challenger monster slots. */
 STATIC void put_challenger_monster(void) {
   static int challenge_no = 1; /* the call number */
-  int room;
+  int room;  /* room identifier or record */
 
   setmbk(vmb); /* use the game texts */
   if (challenge_no == 1) {
@@ -2056,8 +2079,9 @@ after the other, that something is happening, when room 370 holds exactly
 one monster (+0x0E); the texts are the four steps of a flapping sound
 (FLAPSE, FLAPS, FLAPSW and FLAPH).  A timer routine calls it.
 */
+/* Send the sound of flapping to rooms near 370. */
 STATIC void flap_sounds_near_room_370(void) {
-  int room = 370;
+  int room = 370;  /* room identifier or record */
 
   malptr = advrrms + room;
   setmbk(vmb); /* use the game texts */
@@ -2078,8 +2102,9 @@ The same kind of report for room 335: when it holds exactly one monster,
 the four steps of a clanging sound (CLANGSW, CLANGW, CLANGNW and CLANGH)
 are told to the rooms 331, 332, 333 and 335.
 */
+/* Send the clanging sound to rooms near 335. */
 STATIC void clang_sounds_near_room_335(void) {
-  int room = 335;
+  int room = 335;  /* room identifier or record */
 
   malptr = advrrms + room;
   setmbk(vmb); /* use the game texts */
@@ -2099,8 +2124,9 @@ STATIC void clang_sounds_near_room_335(void) {
 When room 451 holds exactly one monster (+0x0E), tells the eight rooms 443
 to 450 the text ICESC, one after the other, and room 451 the text ICEHER.
 */
+/* Send the scraping sound to rooms near 451. */
 STATIC void ice_scrape_sounds_near_451(void) {
-  int room = 451;
+  int room = 451;  /* room identifier or record */
 
   malptr = advrrms + room;
   setmbk(vmb); /* use the game texts */
@@ -2131,9 +2157,10 @@ When room 460 holds exactly one monster (+0x0E), tells room 370 one of four
 texts (TOSUD1 to TOSUD4), by the call number (the counter at 19:000E, 1 to
 4, then starting over).
 */
+/* Relay the prisoner cries to room 370. */
 STATIC void prisoner_cries_to_room_370(void) {
   static int cry_no = 1; /* the call number */
-  int room = 460;
+  int room = 460;  /* room identifier or record */
 
   malptr = advrrms + room;
   setmbk(vmb); /* use the game texts */
@@ -2172,13 +2199,14 @@ order: giant (room 118), vampire (219), medusa (155), wyrm (451), dragon
 step 8 two more monsters, 258 and 259, in the same room), then single
 monsters in rooms 274, 360 and 323.
 */
+/* Wake monster and drop items. */
 STATIC void wake_monster_and_drop_items(void) {
   static int wake_step = 1; /* the call number */
   int b;
   int c;
   int e;
-  int rm;
-  int rm2;
+  int rm;  /* room number */
+  int rm2;  /* second room number */
   int a = throw_dice(0, 26);
   int d;
 
@@ -2370,7 +2398,7 @@ monster's own number; the record at index 161 holds the number
 counter 7F44 of the routine 8:58B1 and the monster pointer 7F46 that
 the routines set to the monster they are working on.
 */
-struct creep creeps[603] = {
+struct creep creeps[603] = {  /* monster records */
     /* 0 */ {"weasel", 0, 10, 10, -1, 1, 15L, 9, 1,  3,  0, 0,
              1,        0, 0,  0,  0,  2, 0,   0, 38, 65, 0, 2L},
     /* 1 */ {"rat", 0, 5, 5, -1, 1, 25L, 6, 1,  3,  1, 0,
@@ -3883,9 +3911,10 @@ calls it; the call number (the counter at 19:7F44, 1 to 4, then
 starting over) decides the room.  A monster is put only if the room holds
 no monster yet (+0x0E, the monster count of the room).
 */
+/* Add an entry to elemental monster slots. */
 STATIC void put_elemental_monster(void) {
   static int elemental_no = 1; /* the call number */
-  int room;
+  int room;  /* room identifier or record */
 
   setmbk(vmb); /* use the game texts */
   if (elemental_no == 1) {
@@ -3937,4 +3966,4 @@ routines above see it as an external variable (the original reaches it
 through its own segment).  It is a far pointer into the monster table that
 the routines set to the monster they are working on.
 */
-struct creep* crpsptr;
+struct creep* crpsptr;  /* selected monster */

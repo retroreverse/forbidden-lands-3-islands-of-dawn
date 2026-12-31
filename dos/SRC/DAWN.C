@@ -47,18 +47,18 @@ of the code start at 04C1, behind the variables without a value).
 by the input routine), 0 in the demo.  Other files test it to limit the
 demo.
 */
-int is_registered = 0;
+int is_registered = 0;  /* module registration status */
 
 /*
 0002  The highest value of the player record's word score seen so far,
 kept by the input routine together with the user ID that reached it.
 */
-unsigned int top_value = 0;
+unsigned int top_value = 0;  /* leading score */
 
 /* 0004  the user ID that holds the top value; "No one" until someone does */
-char top_holder[30] = "No one";
+char top_holder[30] = "No one";  /* current record holder */
 
-struct module dawn_module = {
+struct module dawn_module = {  /* host callback table */
     /* 0022  module interface block         */
     "",                  /*   description, from CPTDAWN.MDF at    */
                          /*   start-up                            */
@@ -80,24 +80,24 @@ indexes them.  They are 005F to 048A; the texts are in the literal pool.
 */
 
 /* 005F  place names (lands, isles and regions of the game) */
-char* place_names[16] = {
+char* place_names[16] = {  /* place labels by index */
     "Falchon",    "Grimyre",     "Stygia",           "Eyrie",
     "Aquaton",    "Scariton",    "Olympus",          "Galgotha",
     "Hades",      "Hefestion",   "Dalmora",          "Rocky Tor",
     "Deep Cleft", "Solice Isle", "the Morai Swamps", "the Black Eyrie"};
 
 /* 009F  glove names */
-char* glove_names[3] = {"", "gloves", "gauntlets"};
+char* glove_names[3] = {"", "gloves", "gauntlets"};  /* glove labels by index */
 
 /* 00AB  sex names: 1 male, 2 female */
-char* sexx[3] = {"", "male", "female"};
+char* sexx[3] = {"", "male", "female"};  /* gender descriptions */
 
 /* 00B7  class names */
-char* class_names[9] = {"",       "warrior", "monk",     "priest", "wizard",
+char* class_names[9] = {"",       "warrior", "monk",     "priest", "wizard",  /* class labels by index */
                         "ranger", "god",     "crusader", "esper"};
 
 /* 00DB  names of the kinds of creature and person */
-char* kind_names[55] = {"",
+char* kind_names[55] = {"",  /* kind labels by index */
                         "fighter",
                         "tailor",
                         "blacksmith",
@@ -154,23 +154,23 @@ char* kind_names[55] = {"",
                         "bartender"};
 
 /* 01B7  alignment names */
-char* alines[5] = {"good", "lawful", "neutral", "chaotic", "evil"};
+char* alines[5] = {"good", "lawful", "neutral", "chaotic", "evil"};  /* alignment names */
 
 /* 01CB  armour names */
-char* armours[13] = {"",          "a tunic",  "clothmail",  "splintmail",
+char* armours[13] = {"",          "a tunic",  "clothmail",  "splintmail",  /* armor names */
                      "scalemail", "ringmail", "chainmail",  "platemail",
                      "scales",    "a robe",   "silvermail", "a cloak",
                      "a cape"};
 
 /* 01FF  shield names */
-char* shealds[3] = {"", "shield", "buckler"};
+char* shealds[3] = {"", "shield", "buckler"};  /* shield names */
 
 /* 020B  age names: 1 very young ... 6 ancient */
-char* olds[7] = {"",    "very young", "young",  "middle-aged",
+char* olds[7] = {"",    "very young", "young",  "middle-aged",  /* age descriptions */
                  "old", "very old",   "ancient"};
 
 /* 0227  weapon names: 0 is the bare hands */
-char* wepons[35] = {
+char* wepons[35] = {  /* weapon names */
     "your hands",   "dagger",     "shortsword", "staff",        "sling",
     "club",         "handaxe",    "knife",      "shortbow",     "whip",
     "longsword",    "hammer",     "mace",       "spear",        "trident",
@@ -180,27 +180,27 @@ char* wepons[35] = {
     "lockpick",     "broadsword", "wakizashi",  "mirror",       "bottle"};
 
 /* 02B3  cloak names */
-char* cloak_names[6] = {"", "vestment", "robe", "cape", "cloak", "fur"};
+char* cloak_names[6] = {"", "vestment", "robe", "cape", "cloak", "fur"};  /* cloak labels by index */
 
 /* 02CB  area names (the part of the islands a room is in) */
-char* area_names[7] = {"Isle of Dawn", "Island of Luna", "Solice Isle",
+char* area_names[7] = {"Isle of Dawn", "Island of Luna", "Solice Isle",  /* area labels by index */
                        "Keys of Dusk", "Isle of Night",  "Reefs of Death",
                        "Unknown"};
 
 /* 02E7  ranks of the fighting skill, from "Untrained" up to "Master" */
-char* fight_ranks[15] = {"Untrained", "Awkward", "Mediocre",   "Capable",
+char* fight_ranks[15] = {"Untrained", "Awkward", "Mediocre",   "Capable",  /* fight titles by skill level */
                          "Competent", "Skilled", "Proficient", "Expert",
                          "Gifted",    "Amazing", "Brilliant",  "Deadly",
                          "Genius",    "Godlike", "Master"};
 
 /* 0323  ranks of the archery skill */
-char* archery_ranks[15] = {"Untrained", "Awkward", "Mediocre",     "Capable",
+char* archery_ranks[15] = {"Untrained", "Awkward", "Mediocre",     "Capable",  /* archery titles by skill level */
                            "Competent", "Skilled", "Proficient",   "Expert",
                            "Gifted",    "Amazing", "Brilliant",    "Deadly",
                            "Genius",    "Godlike", "Master Archer"};
 
 /* 035F  ranks of the wizard skill */
-char* wizard_ranks[15] = {"Untrained",
+char* wizard_ranks[15] = {"Untrained",  /* wizard titles by skill level */
                           "Supplicant",
                           "Apprentice",
                           "Apprentice of Water",
@@ -217,25 +217,25 @@ char* wizard_ranks[15] = {"Untrained",
                           "Archmage"};
 
 /* 039B  ranks of the thief skill */
-char* thief_ranks[15] = {"Untrained", "Tentative", "Mediocre",     "Competent",
+char* thief_ranks[15] = {"Untrained", "Tentative", "Mediocre",     "Competent",  /* thief titles by skill level */
                          "Agile",     "Graceful",  "Adroit",       "Slick",
                          "Stealthy",  "Cunning",   "Dextrous",     "Wondrous",
                          "Mystical",  "Masterful", "Master Ranger"};
 
 /* 03D7  ranks of the priest skill */
-char* priest_ranks[15] = {
+char* priest_ranks[15] = {  /* priest titles by skill level */
     "Untrained",   "Initiate", "Novice",   "Brother",       "Monk",
     "Friar",       "Curate",   "Priest",   "Senior Priest", "Cleric",
     "High Cleric", "Bishop",   "Cardinal", "Proconsul",     "High Priest"};
 
 /* 0413  ranks of the martial-arts skill */
-char* martial_ranks[15] = {
+char* martial_ranks[15] = {  /* martial titles by skill level */
     "Untrained",  "White Belt", "Yellow Belt", "Blue Belt", "Red Belt",
     "Brown Belt", "Black Belt", "1st Dan",     "2nd Dan",   "3rd Dan",
     "4th Dan",    "5th Dan",    "6th Dan",     "7th Dan",   "Sensei"};
 
 /* 044F  ranks of the psionic skill */
-char* psionic_ranks[15] = {
+char* psionic_ranks[15] = {  /* psionic titles by skill level */
     "Untrained",  "Clumsy",   "Mediocre", "Competent", "Kinetic",
     "Telepathic", "Forceful", "Psionic",  "Empathic",  "Brilliant",
     "Stunning",   "Genius",   "Mystic",   "Savant",    "Master Savant"};
@@ -275,9 +275,10 @@ areas, builds the world from the room file CPTDAWN.RMS, starts the
 timers and the monster routines and seeds the random numbers from the
 clock.
 */
+/* Register the module and initialize the world and channel records. */
 void EXPORT init__dawn(void) /* module start-up                      */
 {
-  int chan;
+  int chan;  /* terminal number */
 
   stzcpy(dawn_module.descrp, gmdnam("CPTDAWN.MDF"), MNMSIZ);
   module_number = register_module(&dawn_module);
@@ -326,6 +327,7 @@ on the user's state (usrptr->substt):
      24, 25    the help pages of the islands
 Returns 1 to stay in the module, 0 to leave it.
 */
+/* Dispatch input according to the current character state. */
 STATIC int dawn_input(void) /*   returns 1 to stay in the module    */
 {
   /* this module's texts and player file, and the user's record */
@@ -647,11 +649,12 @@ set to zero.  The sex is taken from the account: male (index 1, no flag)
 or female (index 2, the flag bit 1 set in flags).
 Called by the input routine in state 5.
 */
+/* Set the starting attributes for a new character. */
 STATIC void fill_new_player_record(/* fill in the record of a new character*/
                                    struct advent* adv) /*   the record, of
                                                           channel adv->station*/
 {
-  int qik;
+  int qik;  /* quick action state */
 
   /* the account of the channel that the record belongs to */
   qik = adv->station;
@@ -787,6 +790,7 @@ back from numbers.
 nploots of them in gploots) from pointers into item numbers, ready to be
 saved.
 */
+/* Replace pack pointers with item numbers for storage. */
 STATIC void inventory_to_numbers(void) {
   int i;
 
@@ -799,6 +803,7 @@ STATIC void inventory_to_numbers(void) {
 1:1663  The same for the second list, the current player's locker: the
 count is nlocker and the item pointers are in locker.
 */
+/* Convert the second inventory to stored item numbers. */
 STATIC void inventory2_to_numbers(void) {
   int i;
 
@@ -811,6 +816,7 @@ STATIC void inventory2_to_numbers(void) {
 1:16B7  Turns the carried items of the current player (the first list)
 back from item numbers into pointers to the item table.
 */
+/* Resolve stored item numbers to live pack entries. */
 STATIC void inventory_to_pointers(void) {
   int i;
 
@@ -823,6 +829,7 @@ STATIC void inventory_to_pointers(void) {
 1:16FC  The same for the second list: the locker's items are turned back
 from numbers into pointers.
 */
+/* Restore pointers in the second inventory. */
 STATIC void inventory2_to_pointers(void) {
   int i;
 
@@ -841,6 +848,7 @@ the flag and the quick action are cleared, both lists of carried items go
 back to item numbers and the record is written to the player file.  At the
 end the record is cleared and marked "not in a room".
 */
+/* Clean up a character after a lost connection. */
 STATIC void dawn_hangup(void) {
   /* the user's record and the room of the second room number */
   advptr = &advarr[usrnum];
@@ -872,6 +880,7 @@ STATIC void dawn_hangup(void) {
 1:185F  The account-deletion routine of the module block: deletes the
 player record that belongs to the deleted user-id.
 */
+/* Remove the character belonging to the deleted account. */
 STATIC void dawn_delete_account(char* userid) {
   setbtv(vbb);
   if (obtbtv(NULL, userid, 0, 5)) {
@@ -883,6 +892,7 @@ STATIC void dawn_delete_account(char* userid) {
 1:189A  The shut-down routine of the module block: closes the player file
 and the two message files.
 */
+/* Close the files and free game storage at shutdown. */
 STATIC void dawn_shutdown(void) {
   clsbtv(vbb);
   clsmsg(vmb);
@@ -895,6 +905,7 @@ items are held as pointers is cleared, the character name is reset to
 "abcdef", the record is read again from the player file and written back,
 and the record is cleared.
 */
+/* Rebuild the character record for a fresh start. */
 STATIC void remake_player_record(void) {
   advptr = &advarr[usrnum];
   setbtv(vbb);
@@ -911,6 +922,7 @@ STATIC void remake_player_record(void) {
 1:1985  True when the user typed a single short word: the first argument is
 not longer than one character and there is no second argument.
 */
+/* Test for a single short input token. */
 STATIC int is_one_short_word(void) {
   if (strlen(margv[0]) > 1 || margc > 1) {
     return (0);
@@ -921,6 +933,7 @@ STATIC int is_one_short_word(void) {
 /*
 1:19BD  True when the user typed "exit" or a word that starts with X.
 */
+/* Recognize a request to leave the dialogue. */
 STATIC int answer_is_exit(void) {
   if (sameas(margv[0], "exit") || toupper(*margv[0]) == 'X') {
     return (1);
@@ -937,6 +950,7 @@ for x and exit with 1:19BD before it calls this routine, so the x and X
 cases that go back to the opening menu, state 1, are not reached from
 there.)
 */
+/* Display the help page. */
 STATIC void show_help_page(void) {
   /* a question mark: the list of topics */
   if (*margv[0] == '?') {
@@ -1023,6 +1037,7 @@ the best so far becomes the best (its user-id, the key at +0x00, is copied
 to +0x3C and kept in top_holder).  Then "<user-id> is the Best Player of
 the game!" is shown.
 */
+/* Display the best player. */
 STATIC void show_best_player(void) {
   int i;
 
@@ -1047,6 +1062,7 @@ STATIC void show_best_player(void) {
 player's word score becomes the best value and the user-id is kept in
 top_holder.
 */
+/* Look up best player. */
 STATIC void find_best_player(void) {
   int i;
 
@@ -1071,11 +1087,12 @@ activation code the sysop entered in the module's text options (CPTDCODE)
 with the code that belongs to this system's registration number (bturno).
 Returns 1 when they are the same, 0 when they are not.
 */
+/* Determine whether the module is registered. */
 STATIC int check_activation_code(void) {
-  char* entered;
-  char* expected;
-  unsigned long regno;
-  unsigned long code;
+  char* entered;  /* supplied input */
+  char* expected;  /* expected result */
+  unsigned long regno;  /* registration number */
+  unsigned long code;  /* registration text */
 
   /* the code entered in the text options, and the registration number */
   entered = stgopt(CPTDCODE);

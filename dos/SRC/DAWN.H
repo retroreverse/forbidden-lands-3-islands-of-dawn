@@ -355,126 +355,126 @@ the demo (set at 1:0817 after the check 1:1CC2), tested by the 34 demo
 limits, 34 uses in
 DAWNCOMM,DAWNMAP,DAWNMINE,DAWNROUT,DAWNTIME,DAWNUTL,DAWNZAP
 */
-extern int is_registered;
+extern int is_registered;  /* module registration status */
 
 /*
 +0x005F: the place names (lands and regions: "Falchon", "Grimyre" ...),
 16 far text pointers, 9 uses in DAWNCOMM,DAWNROUT
 */
-extern char* place_names[16];
+extern char* place_names[16];  /* place labels by index */
 
 /*
 +0x009F: the glove names, 3 far text pointers ("", "gloves",
 "gauntlets"), 2 uses in DAWNROUT,DAWNUTL
 */
-extern char* glove_names[3];
+extern char* glove_names[3];  /* glove labels by index */
 
 /*
 +0x00AB: the sex names, 3 far text pointers, 9 uses in DAWNCOMM,DAWNROUT
 */
-extern char* sexx[3];
+extern char* sexx[3];  /* gender descriptions */
 
 /*
 +0x00B7: the class names, 9 far text pointers ("", "warrior", "monk",
 "priest", "wizard" ...), 8 uses in DAWNCOMM,DAWNROUT,DAWNTIME
 */
-extern char* class_names[9];
+extern char* class_names[9];  /* class labels by index */
 
 /*
 +0x00DB: the names of the kinds of creature and person, 55 far text
 pointers ("fighter", "tailor" ... "bartender"), 2 uses in DAWNROUT
 */
-extern char* kind_names[55];
+extern char* kind_names[55];  /* kind labels by index */
 
 /*
 +0x01B7: the alignment names, 5 far text pointers ("good" ... "evil"),
 12 uses in DAWNCOMM,DAWNROUT
 */
-extern char* alines[5];
+extern char* alines[5];  /* alignment names */
 
 /*
 +0x01CB: the armour names, 13 far text pointers ("", "a tunic" ... "a
 cape"), 10 uses in DAWNROUT,DAWNUTL
 */
-extern char* armours[13];
+extern char* armours[13];  /* armor names */
 
 /*
 +0x01FF: the shield names, 3 far text pointers ("", "shield",
 "buckler"), 2 uses in DAWNROUT
 */
-extern char* shealds[3];
+extern char* shealds[3];  /* shield names */
 
 /*
 +0x020B: the age names, 7 far text pointers ("", "very young" ...
 "ancient"), 7 uses in DAWNROUT
 */
-extern char* olds[7];
+extern char* olds[7];  /* age descriptions */
 
 /*
 +0x0227: the weapon names, 35 far text pointers ("your hands", "dagger"
 ... "bottle"), 45 uses in DAWNCOMB,DAWNCOMM,DAWNMONS,DAWNROUT
 */
-extern char* wepons[35];
+extern char* wepons[35];  /* weapon names */
 
 /*
 +0x02B3: the cloak names, 6 far text pointers ("", "vestment", "robe",
 "cape", "cloak", "fur"), 7 uses in DAWNROUT,DAWNUTL
 */
-extern char* cloak_names[6];
+extern char* cloak_names[6];  /* cloak labels by index */
 
 /*
 +0x02CB: the area names, 7 far text pointers ("Isle of Dawn" ...
 "Unknown"), 1 uses in DAWNTIME
 */
-extern char* area_names[7];
+extern char* area_names[7];  /* area labels by index */
 
 /*
 +0x02E7: the ranks of the fighting skill, 15 far text pointers
 ("Untrained" ... "Master"), 1 uses in DAWNUTL
 */
-extern char* fight_ranks[15];
+extern char* fight_ranks[15];  /* fight titles by skill level */
 
 /*
 +0x0323: the ranks of the archery skill, 15 far text pointers
 ("Untrained" ... "Master Archer"), 1 uses in DAWNUTL
 */
-extern char* archery_ranks[15];
+extern char* archery_ranks[15];  /* archery titles by skill level */
 
 /*
 +0x035F: the ranks of the wizard skill, 15 far text pointers
 ("Untrained", "Supplicant", "Apprentice" ...), 1 uses in DAWNUTL
 */
-extern char* wizard_ranks[15];
+extern char* wizard_ranks[15];  /* wizard titles by skill level */
 
 /*
 +0x039B: the ranks of the thief skill, 15 far text pointers
 ("Untrained", "Tentative" ...), 1 uses in DAWNUTL
 */
-extern char* thief_ranks[15];
+extern char* thief_ranks[15];  /* thief titles by skill level */
 
 /*
 +0x03D7: the ranks of the priest skill, 15 far text pointers
 ("Untrained", "Initiate", "Novice" ...), 1 uses in DAWNUTL
 */
-extern char* priest_ranks[15];
+extern char* priest_ranks[15];  /* priest titles by skill level */
 
 /*
 +0x0413: the ranks of the martial-arts skill, 15 far text pointers
 ("Untrained", "White Belt" ...), 1 uses in DAWNUTL
 */
-extern char* martial_ranks[15];
+extern char* martial_ranks[15];  /* martial titles by skill level */
 
 /*
 +0x044F: the ranks of the psionic skill, 15 far text pointers
 ("Untrained", "Clumsy" ...), 1 uses in DAWNUTL
 */
-extern char* psionic_ranks[15];
+extern char* psionic_ranks[15];  /* psionic titles by skill level */
 
 /*
 +0x048B: the Btrieve file pointer of CPTDPLYR.DAT, the result of opnbtv
 at 1:06F3, 3 uses in DAWNMINE,DAWNROUT
 */
-extern BTVFILE* vbb;
+extern BTVFILE* vbb;  /* player database handle */
 
 /*
 +0x0493: an int counter (the index of a monster in a room's list of
@@ -482,7 +482,7 @@ monsters: the loop variable of the monster searches, left at the index of
 the monster found), read and set in UTL, ROUT, COMB and MINE, 35 uses in
 DAWNCOMB,DAWNMINE,DAWNUTL,DAWNZAP
 */
-extern int crpno;
+extern int crpno;  /* monster slot */
 
 /*
 +0x0497: an int counter (the index of an item in a pack, a locker or a
@@ -490,69 +490,69 @@ room's list of items: the loop variable of the item searches, left at the
 index of the item found), read and set in COMM, MAP and MINE, 90 uses in
 DAWNCOMM,DAWNMAP,DAWNMINE,DAWNROUT,DAWNUTL,DAWNZAP
 */
-extern int lootno;
+extern int lootno;  /* item slot */
 
 /*
 +0x049D: the message file CPTDRMS.MCV (room texts): the argument of
 setmbk, opened by opnmsg at 1:06E4, 32 uses in DAWNMINE,DAWNUTL
 */
-extern FILE* vlmb;
+extern FILE* vlmb;  /* room description catalog */
 
 /*
 +0x04A1: the message file CPTDTXT.MCV (game texts): the argument of
 setmbk, opened by opnmsg at 1:06D1, 205 uses in DAWNCOMB,DAWNCOMM,DAWNMAP,
 DAWNMINE,DAWNMONS,DAWNROUT,DAWNTIME,DAWNUTL,DAWNZAP
 */
-extern FILE* vmb;
+extern FILE* vmb;  /* game text catalog */
 
 /*
 +0x04A5: a room pointer, set to &rooms[n] (04B1 plus n times 100) and
 passed to the room helpers (the monster adder 2:16C9), 222 uses in
 DAWNCOMB,DAWNCOMM,DAWNMONS,DAWNTIME
 */
-extern struct advrroom* malptr;
+extern struct advrroom* malptr;  /* secondary room pointer */
 
 /*
 +0x04A9: a second room pointer, set the same way and passed to the room
 helpers (the item adder 2:169C), 116 uses in
 DAWNCOMB,DAWNMAP,DAWNMINE,DAWNROUT,DAWNZAP
 */
-extern struct advrroom* oadvlptr;
+extern struct advrroom* oadvlptr;  /* other room record */
 
 /*
 +0x04AD: the current room, a far pointer into the room array, read with
 les at 97 sites, 107 uses in
 DAWNCOMB,DAWNCOMM,DAWNMINE,DAWNROUT,DAWNTIME,DAWNUTL,DAWNZAP
 */
-extern struct advrroom* advlptr;
+extern struct advrroom* advlptr;  /* current room record */
 
 /*
 +0x04B1: the room array, a far pointer to the 100-byte room records
 (stride 100 at 117 sites), 192 uses in DAWNCOMB,DAWNCOMM,DAWNMAP,DAWNMINE,
 DAWNMONS,DAWNROUT,DAWNTIME,DAWNUTL,DAWNZAP
 */
-extern struct advrroom* advrrms;
+extern struct advrroom* advrrms;  /* room records by number */
 
 /*
 +0x04B5: a second player pointer, the target of a spell or blow (reads
 gold and thief_exp), 639 uses in
 DAWNCOMB,DAWNCOMM,DAWNROUT,DAWNUTL,DAWNZAP
 */
-extern struct advent* oadvtr;
+extern struct advent* oadvtr;  /* target character */
 
 /*
 +0x04B9: the current player record, a far pointer set per input (5,157
 sites), 5157 uses in DAWNCOMB,DAWNCOMM,DAWNMAP,DAWNMINE,DAWNMONS,
 DAWNROUT,DAWNTIME,DAWNUTL,DAWNZAP
 */
-extern struct advent* advptr;
+extern struct advent* advptr;  /* current character */
 
 /*
 +0x04BD: the player array, a far pointer to one 616-byte record per
 channel (alczer(nterms*0x268) at 1:0712), 18 uses in
 DAWNMINE,DAWNTIME,DAWNUTL
 */
-extern struct advent* advarr;
+extern struct advent* advarr;  /* character records by channel */
 
 #endif
 
@@ -564,13 +564,13 @@ extern struct advent* advarr;
 +0x0012: the monster table, 603 records of 54 bytes (the first 0x12
 bytes of the segment hold function statics), 8 uses in DAWNCOMB,DAWNMAP
 */
-extern struct creep creeps[603];
+extern struct creep creeps[603];  /* monster records */
 
 /*
 +0x7F46: a monster pointer, a far pointer into the monster table, read
 at 347 sites, 396 uses in DAWNCOMB,DAWNMINE,DAWNROUT,DAWNTIME,DAWNZAP
 */
-extern struct creep* crpsptr;
+extern struct creep* crpsptr;  /* selected monster */
 
 #endif
 
@@ -582,13 +582,13 @@ extern struct creep* crpsptr;
 of CPTDRMS.MCV, far routine pointer}, 9 uses in
 DAWNCOMM,DAWNMINE,DAWNUTL
 */
-extern struct alocrou locrou[651];
+extern struct alocrou locrou[651];  /* room description and handler table */
 
 /*
 +0x0F42: a room-routine pointer, a far pointer into the table, used by
 the command dispatcher 4:93F0, 2 uses in DAWNCOMM
 */
-extern struct alocrou* roomptr;
+extern struct alocrou* roomptr;  /* room being processed */
 
 #endif
 
@@ -600,13 +600,13 @@ extern struct alocrou* roomptr;
 +0x1C), 355 uses in DAWN,DAWNCOMB,DAWNCOMM,DAWNMAP,DAWNMINE,DAWNMONS,DAW
 NROUT,DAWNUTL,DAWNZAP
 */
-extern struct loot loots[121];
+extern struct loot loots[121];  /* item records */
 
 /*
 +0x0F20: an item pointer, a far pointer into the item table, read at 81
 sites, 354 uses in DAWNCOMM,DAWNMAP,DAWNMINE,DAWNROUT,DAWNUTL,DAWNZAP
 */
-extern struct loot* lootptr;
+extern struct loot* lootptr;  /* selected item */
 
 #endif
 

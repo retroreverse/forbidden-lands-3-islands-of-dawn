@@ -25,12 +25,13 @@
 The empty item routine, named by every item that does nothing special
 (106 of the 121).
 */
+/* Leave the player unchanged for items without a use action. */
 STATIC void item_do_nothing(void) {}
 
 /*
 The item table, 121 records of 32 bytes, first in its data segment.
 */
-struct loot loots[121] =
+struct loot loots[121] =  /* item records */
     {/* offset 0000 of its data segment */
      /*  0 */ {"tigereye", 1, LOOT00, LOOT00, 6, item_do_nothing},
      /*  1 */ {"quartz", 1, LOOT01, LOOT01, 6, item_do_nothing},
